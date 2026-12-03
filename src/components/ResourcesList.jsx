@@ -3,7 +3,7 @@ import { useEffect, useState } from "react";
 import { apiFetch } from "../utils/api.js";
 import ResourceForm from "./forms/ResourceForm.jsx";
 
-export default function ResourcesList({ currentUser }) {
+export default function ResourcesList({ currentUser, onboarding = false, onComplete }) {
   const [resources, setResources] = useState([]);
   const [errorMessage, setErrorMessage] = useState("");
   const [isLoading, setIsLoading] = useState(true);
@@ -67,13 +67,13 @@ export default function ResourcesList({ currentUser }) {
 
   return (
     <main>
-      <h1>Resources</h1>
+      {!onboarding && <h1>Spaces</h1>}
 
       {errorMessage && <p className="error">{errorMessage}</p>}
 
       {isOwner && (
         <button type="button" onClick={handleNewResource}>
-          {showResourceForm && !editingResource ? "Cancel" : "New Resource"}
+          {showResourceForm && !editingResource ? "Cancel" : "New Space"}
         </button>
       )}
 
@@ -101,9 +101,23 @@ export default function ResourcesList({ currentUser }) {
             </div>
           ))
         ) : (
-          <p>No resources yet.</p>
+          <p>No spaces yet.</p>
         )}
       </div>
+      {onboarding && (
+        <div className="onboarding-actions">
+          <button
+            type="button"
+            className="onboarding-primary"
+            disabled={resources.length === 0 || showResourceForm || Boolean(errorMessage)}
+            onClick={onComplete}
+          >
+            Continue →
+          </button>
+
+          {resources.length === 0 && <p className="onboarding-hint">Add at least one space to continue.</p>}
+        </div>
+      )}
     </main>
   );
 }

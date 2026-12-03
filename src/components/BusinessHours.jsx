@@ -46,7 +46,7 @@ function validateSchedule(schedule) {
   return null;
 }
 
-export default function BusinessHours({ currentUser }) {
+export default function BusinessHours({ currentUser, onboarding = false, onComplete }) {
   const isOwner = currentUser?.role === "owner";
   const [schedule, setSchedule] = useState(initialSchedule);
   const dayRefs = useRef({});
@@ -202,9 +202,7 @@ export default function BusinessHours({ currentUser }) {
 
     try {
       const workingHours = schedule.flatMap((day) =>
-        day.isOpen
-          ? day.ranges.map(({ opens_at, closes_at }) => ({ day_of_week: day.value, opens_at, closes_at }))
-          : []
+        day.isOpen ? day.ranges.map(({ opens_at, closes_at }) => ({ day_of_week: day.value, opens_at, closes_at })) : []
       );
 
       // One request; the server swaps the whole week in a transaction.
@@ -216,6 +214,7 @@ export default function BusinessHours({ currentUser }) {
       setSavedRecords(records);
       setSchedule(buildSchedule(records));
       setSuccessMessage("Business hours updated.");
+      onComplete?.();
     } catch (requestError) {
       setError(requestError.validationErrors?.[0]?.message || requestError.message);
     } finally {
@@ -235,7 +234,7 @@ export default function BusinessHours({ currentUser }) {
   if (!isOwner) {
     return (
       <section className="business-hours">
-        <h2>Business Hours</h2>
+        {!onboarding && <h2>Business Hours</h2>}
 
         {error && (
           <p className="error" role="alert">
@@ -365,7 +364,7 @@ export default function BusinessHours({ currentUser }) {
         ))}
 
         <button type="submit" disabled={isSaving}>
-          {isSaving ? "Saving..." : "Save Business Hours"}
+          {isSaving ? "Saving..." : onboarding ? "Save & Continue" : "Save Business Hours"}
         </button>
       </form>
     </section>

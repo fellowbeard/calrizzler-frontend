@@ -83,7 +83,7 @@ describe("AppointmentForm", () => {
 
     await user.selectOptions(await screen.findByLabelText("Client"), "1");
     await user.click(await screen.findByLabelText(/Consultation/));
-    await user.selectOptions(screen.getByLabelText("Resource"), "3");
+    await user.selectOptions(screen.getByLabelText("Space"), "3");
     fireEvent.change(screen.getByLabelText("Appointment Date"), { target: { value: "2027-01-15" } });
 
     // 10:00 AM is a candidate slot but already booked, so it is shown disabled.

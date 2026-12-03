@@ -286,7 +286,7 @@ export default function AppointmentForm({
     }
 
     if (!resourceId) {
-      setError("Select a resource.");
+      setError("Select a space.");
       return;
     }
 
@@ -408,10 +408,10 @@ export default function AppointmentForm({
 
       {selectedServiceIds.length > 0 && <p>Service total: {formatDuration(selectedServiceDurationTotal)}</p>}
 
-      <label htmlFor="resource">Resource</label>
+      <label htmlFor="resource">Space</label>
 
       <select id="resource" value={resourceId} onChange={handleResourceChange}>
-        <option value="">Select a resource</option>
+        <option value="">Select a space</option>
 
         {resources.map((resource) => (
           <option key={resource.id} value={resource.id}>

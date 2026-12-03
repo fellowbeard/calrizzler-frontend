@@ -73,7 +73,7 @@ export default function AppointmentsList({ currentUser, currentAccount }) {
                 ? `${appointment.client.first_name} ${appointment.client.last_name}`
                 : "No client";
 
-              const resourceName = appointment.resource?.name || appointment.resource_name || "No resource";
+              const resourceName = appointment.resource?.name || appointment.resource_name || "No space";
 
               const isEditing = editingAppointment?.id === appointment.id;
 

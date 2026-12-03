@@ -2,7 +2,7 @@ import { useState } from "react";
 
 import { apiFetch } from "../utils/api.js";
 
-export default function InviteUser() {
+export default function InviteUser({ onboarding = false, onComplete }) {
   const [email, setEmail] = useState("");
   const [error, setError] = useState("");
   const [successMessage, setSuccessMessage] = useState("");
@@ -37,7 +37,7 @@ export default function InviteUser() {
 
   return (
     <section>
-      <h2>Invite User</h2>
+      {!onboarding && <h2>Invite User</h2>}
 
       {error && <p className="error">{error}</p>}
       {successMessage && <p>{successMessage}</p>}
@@ -47,8 +47,24 @@ export default function InviteUser() {
           <label htmlFor="invite_email">Email</label>
           <input id="invite_email" type="email" value={email} onChange={(event) => setEmail(event.target.value)} />
         </div>
-        <button type="submit">{isSending ? "Sending..." : "Send Invitation"}</button>
+        <button type="submit" disabled={isSending}>
+          {isSending ? "Sending..." : "Send Invitation"}
+        </button>
       </form>
+      {onboarding && (
+        <div className="onboarding-actions">
+          <button
+            type="button"
+            className="onboarding-primary"
+            disabled={isSending || Boolean(email.trim())}
+            onClick={onComplete}
+          >
+            Continue →
+          </button>
+
+          <p className="onboarding-hint">You can always invite more team members later.</p>
+        </div>
+      )}
     </section>
   );
 }

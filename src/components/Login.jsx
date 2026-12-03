@@ -50,6 +50,9 @@ export default function Login({ setCurrentUser }) {
       <p>
         <Link to="/forgot-password">Forgot password?</Link>
       </p>
+      <p>
+        New to Calrizzler? <Link to="/register">Create an account</Link>
+      </p>
     </main>
   );
 }
