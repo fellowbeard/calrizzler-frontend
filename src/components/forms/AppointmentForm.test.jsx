@@ -16,11 +16,40 @@ vi.mock("react-router-dom", () => ({
   useNavigate: () => navigate,
 }));
 
+function renderAppointmentForm(props = {}) {
+  return render(
+    <AppointmentForm currentUser={{ id: 10 }} currentAccount={{ timezone: "America/New_York" }} {...props} />
+  );
+}
+
+async function fillAppointmentForm(user, clientId = "1") {
+  await screen.findByRole("option", { name: "Jane Doe" });
+
+  await user.selectOptions(screen.getByLabelText("Client"), clientId);
+  await user.click(await screen.findByLabelText(/Consultation/));
+  await user.selectOptions(screen.getByLabelText("Space"), "3");
+
+  fireEvent.change(screen.getByLabelText("Appointment Date"), {
+    target: { value: "2027-01-15" },
+  });
+
+  await screen.findByRole("option", { name: "10:30 AM" });
+
+  await user.selectOptions(screen.getByLabelText("Available Time"), "2027-01-15T10:30");
+}
+
 describe("AppointmentForm", () => {
+  let appointmentError;
+  let clientError;
+
   beforeEach(() => {
     cleanup();
     vi.clearAllMocks();
-    apiFetch.mockImplementation((url) => {
+
+    appointmentError = null;
+    clientError = null;
+
+    apiFetch.mockImplementation((url, options) => {
       if (url === "/api/v1/dashboard") {
         return Promise.resolve({
           clients: [{ id: 1, first_name: "Jane", last_name: "Doe" }],
@@ -28,38 +57,14 @@ describe("AppointmentForm", () => {
       }
 
       if (url === "/api/v1/services") {
-        return Promise.resolve([{ id: 2, title: "Consultation", price: 100, duration_minutes: 45 }]);
-      }
-
-      if (url === "/api/v1/resources") {
-        return Promise.resolve([{ id: 3, name: "Room A" }]);
-      }
-
-      return Promise.resolve({});
-    });
-  });
-
-  it("shows a validation message when submitted without a client", async () => {
-    const user = userEvent.setup();
-
-    render(<AppointmentForm currentUser={{ id: 10 }} currentAccount={{ timezone: "America/New_York" }} />);
-
-    await screen.findByRole("option", { name: "Jane Doe" });
-    await user.click(screen.getByRole("button", { name: "Create Appointment" }));
-
-    expect(screen.getByText("Select a client.")).toBeTruthy();
-    expect(apiFetch).toHaveBeenCalledTimes(3);
-  });
-
-  it("submits a valid appointment and navigates to the client", async () => {
-    const user = userEvent.setup();
-    apiFetch.mockImplementation((url, options) => {
-      if (url === "/api/v1/dashboard") {
-        return Promise.resolve({ clients: [{ id: 1, first_name: "Jane", last_name: "Doe" }] });
-      }
-
-      if (url === "/api/v1/services") {
-        return Promise.resolve([{ id: 2, title: "Consultation", price: 100, duration_minutes: 45 }]);
+        return Promise.resolve([
+          {
+            id: 2,
+            title: "Consultation",
+            price: 100,
+            duration_minutes: 45,
+          },
+        ]);
       }
 
       if (url === "/api/v1/resources") {
@@ -74,27 +79,201 @@ describe("AppointmentForm", () => {
         });
       }
 
-      expect(url).toBe("/api/v1/appointments");
-      expect(options.method).toBe("POST");
-      return Promise.resolve({ id: 20 });
+      if (url === "/api/v1/clients" && options?.method === "POST") {
+        if (clientError) {
+          return Promise.reject(clientError);
+        }
+
+        return Promise.resolve({ id: 5 });
+      }
+
+      if (url.startsWith("/api/v1/appointments") && ["POST", "PATCH"].includes(options?.method)) {
+        if (appointmentError) {
+          return Promise.reject(appointmentError);
+        }
+
+        return Promise.resolve({ id: 20 });
+      }
+
+      return Promise.resolve({});
     });
+  });
 
-    render(<AppointmentForm currentUser={{ id: 10 }} currentAccount={{ timezone: "America/New_York" }} />);
+  it("shows a validation message when submitted without a client", async () => {
+    const user = userEvent.setup();
 
-    await user.selectOptions(await screen.findByLabelText("Client"), "1");
-    await user.click(await screen.findByLabelText(/Consultation/));
-    await user.selectOptions(screen.getByLabelText("Space"), "3");
-    fireEvent.change(screen.getByLabelText("Appointment Date"), { target: { value: "2027-01-15" } });
+    renderAppointmentForm();
 
-    // 10:00 AM is a candidate slot but already booked, so it is shown disabled.
-    expect((await screen.findByRole("option", { name: "10:00 AM — Unavailable" })).disabled).toBe(true);
-    await user.selectOptions(screen.getByLabelText("Available Time"), "2027-01-15T10:30");
+    await screen.findByRole("option", { name: "Jane Doe" });
     await user.click(screen.getByRole("button", { name: "Create Appointment" }));
 
-    expect(apiFetch).toHaveBeenCalledWith(
-      "/api/v1/appointments",
-      expect.objectContaining({ method: "POST" })
-    );
+    expect(screen.getByText("Select a client.")).toBeTruthy();
+    expect(apiFetch).toHaveBeenCalledTimes(3);
+  });
+
+  it("submits a valid appointment and navigates to the client", async () => {
+    const user = userEvent.setup();
+
+    renderAppointmentForm();
+    await fillAppointmentForm(user);
+
+    expect(
+      screen.getByRole("option", {
+        name: "10:00 AM — Unavailable",
+      }).disabled
+    ).toBe(true);
+
+    await user.click(screen.getByRole("button", { name: "Create Appointment" }));
+
+    expect(apiFetch).toHaveBeenCalledWith("/api/v1/appointments", expect.objectContaining({ method: "POST" }));
+
     expect(navigate).toHaveBeenCalledWith("/clients/1");
+  });
+
+  it("displays appointment service validation errors", async () => {
+    const user = userEvent.setup();
+
+    appointmentError = {
+      message: "Validation failed.",
+      validationErrors: [
+        {
+          field: "appointment_services",
+          type: "invalid",
+          message: "is invalid",
+        },
+      ],
+    };
+
+    renderAppointmentForm();
+    await fillAppointmentForm(user);
+
+    await user.click(screen.getByRole("button", { name: "Create Appointment" }));
+
+    expect(await screen.findByText("Services: is invalid")).toBeTruthy();
+
+    expect(navigate).not.toHaveBeenCalled();
+  });
+
+  it("displays multiple backend validation errors", async () => {
+    const user = userEvent.setup();
+
+    appointmentError = {
+      message: "Validation failed.",
+      validationErrors: [
+        {
+          field: "appointment_services",
+          message: "is invalid",
+        },
+        {
+          field: "resource",
+          message: "is already booked",
+        },
+      ],
+    };
+
+    renderAppointmentForm();
+    await fillAppointmentForm(user);
+
+    await user.click(screen.getByRole("button", { name: "Create Appointment" }));
+
+    const alert = await screen.findByRole("alert");
+
+    expect(alert.textContent).toContain("Services: is invalid");
+    expect(alert.textContent).toContain("Space: is already booked");
+    expect(navigate).not.toHaveBeenCalled();
+  });
+
+  it("preserves the friendly past appointment error", async () => {
+    const user = userEvent.setup();
+
+    appointmentError = {
+      message: "Validation failed.",
+      validationErrors: [
+        {
+          field: "scheduled_at",
+          message: "cannot be scheduled in the past",
+        },
+      ],
+    };
+
+    renderAppointmentForm();
+    await fillAppointmentForm(user);
+
+    await user.click(screen.getByRole("button", { name: "Create Appointment" }));
+
+    expect(
+      await screen.findByText("You cannot schedule an appointment in the past. Please select a future date and time.")
+    ).toBeTruthy();
+
+    expect(navigate).not.toHaveBeenCalled();
+  });
+
+  it("displays the general error when validation details are absent", async () => {
+    const user = userEvent.setup();
+
+    appointmentError = {
+      message: "Unable to save appointment.",
+    };
+
+    renderAppointmentForm();
+    await fillAppointmentForm(user);
+
+    await user.click(screen.getByRole("button", { name: "Create Appointment" }));
+
+    expect(await screen.findByText("Unable to save appointment.")).toBeTruthy();
+
+    expect(navigate).not.toHaveBeenCalled();
+  });
+
+  it("displays validation errors when creating a new client", async () => {
+    const user = userEvent.setup();
+
+    clientError = {
+      message: "Validation failed.",
+      validationErrors: [
+        {
+          field: "email",
+          message: "has already been taken",
+        },
+      ],
+    };
+
+    renderAppointmentForm();
+    await fillAppointmentForm(user, "new");
+
+    await user.type(screen.getByLabelText("First Name"), "New");
+    await user.type(screen.getByLabelText("Last Name"), "Client");
+    await user.type(screen.getByLabelText("Email"), "new@example.com");
+
+    await user.click(screen.getByRole("button", { name: "Create Appointment" }));
+
+    expect(await screen.findByText("Email: has already been taken")).toBeTruthy();
+
+    expect(apiFetch).not.toHaveBeenCalledWith("/api/v1/appointments", expect.objectContaining({ method: "POST" }));
+
+    expect(navigate).not.toHaveBeenCalled();
+  });
+
+  it("allows appointment submission to be retried after a backend failure", async () => {
+    const user = userEvent.setup();
+
+    appointmentError = {
+      message: "Unable to save appointment.",
+    };
+
+    renderAppointmentForm();
+    await fillAppointmentForm(user);
+
+    await user.click(screen.getByRole("button", { name: "Create Appointment" }));
+
+    await screen.findByText("Unable to save appointment.");
+
+    appointmentError = null;
+
+    await user.click(screen.getByRole("button", { name: "Create Appointment" }));
+
+    expect(navigate).toHaveBeenCalledWith("/clients/1");
+
+    expect(screen.queryByText("Unable to save appointment.")).toBeNull();
   });
 });
