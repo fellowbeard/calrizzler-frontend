@@ -6,6 +6,8 @@ import { toDateTimeLocalValue } from "../../utils/timezone.js";
 import { formatDuration } from "../../utils/duration.js";
 import { formatTime } from "../../utils/hours.js";
 
+const MINUTE_OPTIONS = Array.from({ length: 60 }, (_, index) => index);
+
 function formatAppointmentError(requestError) {
   const fieldLabels = {
     appointment_services: "Services",
@@ -107,6 +109,10 @@ export default function AppointmentForm({
   );
 
   const parsedDuration = Number(durationMinutes);
+  const durationHours = Math.floor(parsedDuration / 60);
+  const remainingMinutes = parsedDuration % 60;
+
+  const hourOptions = Array.from({ length: Math.max(12, durationHours) + 1 }, (_, index) => index);
 
   const hasValidAvailabilityInputs =
     !isEditing &&
@@ -221,20 +227,25 @@ export default function AppointmentForm({
     setSelectedServiceIds(updatedServiceIds);
 
     if (!isDurationOverridden) {
-      setDurationMinutes(calculateDuration(updatedServiceIds));
-    }
+      const nextDuration = calculateDuration(updatedServiceIds);
 
-    if (!isEditing) {
-      setScheduledAt("");
-      setAvailabilityResult(null);
+      setDurationMinutes(nextDuration);
+
+      if (!isEditing && nextDuration !== parsedDuration) {
+        setScheduledAt("");
+        setAvailabilityResult(null);
+      }
     }
   }
 
-  function handleDurationChange(event) {
-    setDurationMinutes(event.target.value);
-    setIsDurationOverridden(true);
+  function handleDurationChange(hours, minutes) {
+    const nextDuration = hours * 60 + minutes;
 
-    if (!isEditing) {
+    setDurationMinutes(nextDuration);
+    setIsDurationOverridden(true);
+    setError("");
+
+    if (!isEditing && nextDuration !== parsedDuration) {
       setScheduledAt("");
       setAvailabilityResult(null);
     }
@@ -244,7 +255,7 @@ export default function AppointmentForm({
     setDurationMinutes(selectedServiceDurationTotal);
     setIsDurationOverridden(false);
 
-    if (!isEditing) {
+    if (!isEditing && selectedServiceDurationTotal !== parsedDuration) {
       setScheduledAt("");
       setAvailabilityResult(null);
     }
@@ -448,17 +459,37 @@ export default function AppointmentForm({
         ))}
       </select>
 
-      <label htmlFor="duration_minutes">Total Appointment Duration</label>
+      <fieldset>
+        <legend>Total Appointment Duration</legend>
 
-      <input
-        id="duration_minutes"
-        type="number"
-        min="0"
-        step="1"
-        value={durationMinutes}
-        onChange={handleDurationChange}
-        placeholder="Total time in minutes"
-      />
+        <label htmlFor="appointment-duration-hours">Hours</label>
+
+        <select
+          id="appointment-duration-hours"
+          value={durationHours}
+          onChange={(event) => handleDurationChange(Number(event.target.value), remainingMinutes)}
+        >
+          {hourOptions.map((hour) => (
+            <option key={hour} value={hour}>
+              {hour}
+            </option>
+          ))}
+        </select>
+
+        <label htmlFor="appointment-duration-minutes">Minutes</label>
+
+        <select
+          id="appointment-duration-minutes"
+          value={remainingMinutes}
+          onChange={(event) => handleDurationChange(durationHours, Number(event.target.value))}
+        >
+          {MINUTE_OPTIONS.map((minute) => (
+            <option key={minute} value={minute}>
+              {minute}
+            </option>
+          ))}
+        </select>
+      </fieldset>
 
       {durationMinutes !== "" && <p>Appointment duration: {formatDuration(durationMinutes)}</p>}
 

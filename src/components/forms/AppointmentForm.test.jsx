@@ -1,6 +1,6 @@
 // @vitest-environment jsdom
 
-import { cleanup, fireEvent, render, screen } from "@testing-library/react";
+import { cleanup, fireEvent, render, screen, waitFor } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 import AppointmentForm from "./AppointmentForm.jsx";
@@ -15,6 +15,27 @@ vi.mock("../../utils/api.js", () => ({
 vi.mock("react-router-dom", () => ({
   useNavigate: () => navigate,
 }));
+
+const existingAppointment = {
+  id: 20,
+  client_id: 1,
+  resource_id: 3,
+  scheduled_at: "2027-01-15T15:30:00Z",
+  status: "scheduled",
+  notes: "",
+  duration_minutes: 45,
+  duration_overridden: false,
+  services: [{ id: 2 }],
+};
+
+function expectDuration(hours, minutes) {
+  expect(screen.getByLabelText("Hours").value).toBe(String(hours));
+  expect(screen.getByLabelText("Minutes").value).toBe(String(minutes));
+}
+
+function availabilityRequests() {
+  return apiFetch.mock.calls.filter(([url]) => url.startsWith("/api/v1/availability"));
+}
 
 function renderAppointmentForm(props = {}) {
   return render(
@@ -63,6 +84,12 @@ describe("AppointmentForm", () => {
             title: "Consultation",
             price: 100,
             duration_minutes: 45,
+          },
+          {
+            id: 4,
+            title: "Treatment",
+            price: 150,
+            duration_minutes: 90,
           },
         ]);
       }
@@ -275,5 +302,320 @@ describe("AppointmentForm", () => {
     expect(navigate).toHaveBeenCalledWith("/clients/1");
 
     expect(screen.queryByText("Unable to save appointment.")).toBeNull();
+  });
+
+  describe("appointment duration", () => {
+    it("calculates the duration of a selected service", async () => {
+      const user = userEvent.setup();
+
+      renderAppointmentForm();
+
+      await user.click(await screen.findByLabelText(/Consultation/));
+
+      expectDuration(0, 45);
+
+      expect(screen.getByText("Appointment duration: 45 min")).toBeTruthy();
+    });
+
+    it("calculates the combined duration of multiple services", async () => {
+      const user = userEvent.setup();
+
+      renderAppointmentForm();
+
+      await user.click(await screen.findByLabelText(/Consultation/));
+      await user.click(screen.getByLabelText(/Treatment/));
+
+      expectDuration(2, 15);
+    });
+
+    it("recalculates the duration when a service is removed", async () => {
+      const user = userEvent.setup();
+
+      renderAppointmentForm();
+
+      await user.click(await screen.findByLabelText(/Consultation/));
+      await user.click(screen.getByLabelText(/Treatment/));
+      await user.click(screen.getByLabelText(/Consultation/));
+
+      expectDuration(1, 30);
+    });
+
+    it("allows a manual duration override", async () => {
+      const user = userEvent.setup();
+
+      renderAppointmentForm();
+
+      await user.click(await screen.findByLabelText(/Consultation/));
+
+      await user.selectOptions(screen.getByLabelText("Hours"), "2");
+      await user.selectOptions(screen.getByLabelText("Minutes"), "30");
+
+      expectDuration(2, 30);
+
+      expect(screen.getByText("Appointment duration: 2 hr 30 min")).toBeTruthy();
+
+      expect(screen.getByRole("button", { name: /Use Service Total/ })).toBeTruthy();
+    });
+
+    it("preserves the manual override when services change", async () => {
+      const user = userEvent.setup();
+
+      renderAppointmentForm();
+
+      await user.click(await screen.findByLabelText(/Consultation/));
+
+      await user.selectOptions(screen.getByLabelText("Hours"), "3");
+      await user.selectOptions(screen.getByLabelText("Minutes"), "0");
+
+      await user.click(screen.getByLabelText(/Treatment/));
+
+      expectDuration(3, 0);
+
+      await user.click(screen.getByLabelText(/Consultation/));
+
+      expectDuration(3, 0);
+    });
+
+    it("restores the calculated service duration", async () => {
+      const user = userEvent.setup();
+
+      renderAppointmentForm();
+
+      await user.click(await screen.findByLabelText(/Consultation/));
+
+      await user.selectOptions(screen.getByLabelText("Hours"), "2");
+
+      await user.click(screen.getByRole("button", { name: /Use Service Total/ }));
+
+      expectDuration(0, 45);
+
+      expect(screen.queryByRole("button", { name: /Use Service Total/ })).toBeNull();
+    });
+
+    it("refreshes availability when the duration changes", async () => {
+      const user = userEvent.setup();
+
+      renderAppointmentForm();
+
+      await fillAppointmentForm(user);
+
+      const requestCount = availabilityRequests().length;
+
+      await user.selectOptions(screen.getByLabelText("Hours"), "1");
+
+      expectDuration(1, 45);
+      expect(screen.getByLabelText("Available Time").value).toBe("");
+
+      await waitFor(() => {
+        expect(availabilityRequests()).toHaveLength(requestCount + 1);
+      });
+
+      const [url] = availabilityRequests().at(-1);
+      const params = new URLSearchParams(url.split("?")[1]);
+
+      expect(params.get("duration_minutes")).toBe("105");
+      expect(params.get("resource_id")).toBe("3");
+      expect(params.get("date")).toBe("2027-01-15");
+
+      await screen.findByRole("option", { name: "10:30 AM" });
+
+      expect(screen.getByLabelText("Available Time").disabled).toBe(false);
+    });
+
+    it("preserves availability when services change without changing the overridden duration", async () => {
+      const user = userEvent.setup();
+
+      renderAppointmentForm();
+
+      await fillAppointmentForm(user);
+
+      await user.selectOptions(screen.getByLabelText("Hours"), "2");
+
+      await screen.findByRole("option", { name: "10:30 AM" });
+
+      await user.selectOptions(screen.getByLabelText("Available Time"), "2027-01-15T10:30");
+
+      const requestCount = availabilityRequests().length;
+
+      await user.click(screen.getByLabelText(/Treatment/));
+
+      expectDuration(2, 45);
+      expect(availabilityRequests()).toHaveLength(requestCount);
+
+      expect(screen.getByLabelText("Available Time").value).toBe("2027-01-15T10:30");
+
+      expect(screen.getByLabelText("Available Time").disabled).toBe(false);
+    });
+
+    it("preserves availability when restoring an unchanged service duration", async () => {
+      const user = userEvent.setup();
+
+      renderAppointmentForm();
+
+      await fillAppointmentForm(user);
+
+      await user.selectOptions(screen.getByLabelText("Hours"), "1");
+      await user.selectOptions(screen.getByLabelText("Hours"), "0");
+
+      await screen.findByRole("option", { name: "10:30 AM" });
+
+      await user.selectOptions(screen.getByLabelText("Available Time"), "2027-01-15T10:30");
+
+      const requestCount = availabilityRequests().length;
+
+      await user.click(screen.getByRole("button", { name: /Use Service Total/ }));
+
+      expectDuration(0, 45);
+      expect(availabilityRequests()).toHaveLength(requestCount);
+
+      expect(screen.getByLabelText("Available Time").value).toBe("2027-01-15T10:30");
+
+      expect(screen.getByLabelText("Available Time").disabled).toBe(false);
+    });
+
+    it("submits the overridden duration when creating an appointment", async () => {
+      const user = userEvent.setup();
+
+      renderAppointmentForm();
+
+      await fillAppointmentForm(user);
+
+      await user.selectOptions(screen.getByLabelText("Hours"), "2");
+      await user.selectOptions(screen.getByLabelText("Minutes"), "30");
+
+      await screen.findByRole("option", { name: "10:30 AM" });
+
+      await user.selectOptions(screen.getByLabelText("Available Time"), "2027-01-15T10:30");
+
+      await user.click(screen.getByRole("button", { name: "Create Appointment" }));
+
+      const request = apiFetch.mock.calls.find(
+        ([url, options]) => url === "/api/v1/appointments" && options?.method === "POST"
+      );
+
+      expect(request).toBeTruthy();
+
+      const payload = JSON.parse(request[1].body);
+
+      expect(payload.appointment.duration_minutes).toBe(150);
+      expect(payload.appointment.duration_overridden).toBe(true);
+    });
+
+    it("initializes an existing appointment with its saved duration", async () => {
+      renderAppointmentForm({
+        existingAppointment: {
+          ...existingAppointment,
+          duration_minutes: 150,
+          duration_overridden: true,
+        },
+      });
+
+      await screen.findByLabelText(/Consultation/);
+
+      expectDuration(2, 30);
+      expect(availabilityRequests()).toHaveLength(0);
+    });
+
+    it("preserves the scheduled time when editing the duration", async () => {
+      const user = userEvent.setup();
+      const onAppointmentUpdated = vi.fn();
+
+      renderAppointmentForm({
+        existingAppointment,
+        onAppointmentUpdated,
+      });
+
+      await screen.findByLabelText(/Consultation/);
+
+      const originalTime = screen.getByLabelText("Scheduled At").value;
+
+      await user.selectOptions(screen.getByLabelText("Hours"), "2");
+      await user.selectOptions(screen.getByLabelText("Minutes"), "30");
+
+      expect(screen.getByLabelText("Scheduled At").value).toBe(originalTime);
+      expect(availabilityRequests()).toHaveLength(0);
+
+      await user.click(screen.getByRole("button", { name: "Update Appointment" }));
+
+      const request = apiFetch.mock.calls.find(
+        ([url, options]) => url === "/api/v1/appointments/20" && options?.method === "PATCH"
+      );
+
+      expect(request).toBeTruthy();
+
+      const payload = JSON.parse(request[1].body);
+
+      expect(payload.appointment.duration_minutes).toBe(150);
+      expect(payload.appointment.duration_overridden).toBe(true);
+      expect(payload.appointment.scheduled_at).toBe(originalTime);
+      expect(onAppointmentUpdated).toHaveBeenCalled();
+    });
+
+    it("allows saving an existing appointment with zero duration", async () => {
+      const user = userEvent.setup();
+      const onAppointmentUpdated = vi.fn();
+
+      renderAppointmentForm({
+        existingAppointment,
+        onAppointmentUpdated,
+      });
+
+      await screen.findByLabelText(/Consultation/);
+
+      await user.selectOptions(screen.getByLabelText("Minutes"), "0");
+
+      expectDuration(0, 0);
+
+      await user.click(screen.getByRole("button", { name: "Update Appointment" }));
+
+      const request = apiFetch.mock.calls.find(
+        ([url, options]) => url === "/api/v1/appointments/20" && options?.method === "PATCH"
+      );
+
+      expect(request).toBeTruthy();
+
+      const payload = JSON.parse(request[1].body);
+
+      expect(payload.appointment.duration_minutes).toBe(0);
+      expect(payload.appointment.duration_overridden).toBe(true);
+      expect(onAppointmentUpdated).toHaveBeenCalled();
+    });
+
+    it("reopens a zero-duration appointment correctly", async () => {
+      renderAppointmentForm({
+        existingAppointment: {
+          ...existingAppointment,
+          duration_minutes: 0,
+          duration_overridden: true,
+        },
+      });
+
+      await screen.findByLabelText(/Consultation/);
+
+      expectDuration(0, 0);
+
+      expect(screen.getByRole("button", { name: /Use Service Total/ })).toBeTruthy();
+    });
+
+    it("does not fetch availability for a new zero-duration appointment", async () => {
+      const user = userEvent.setup();
+
+      renderAppointmentForm();
+
+      await fillAppointmentForm(user);
+
+      const requestCount = availabilityRequests().length;
+
+      await user.selectOptions(screen.getByLabelText("Minutes"), "0");
+
+      expectDuration(0, 0);
+      expect(availabilityRequests()).toHaveLength(requestCount);
+      expect(screen.getByLabelText("Available Time").disabled).toBe(true);
+      expect(screen.getByLabelText("Available Time").value).toBe("");
+
+      await user.click(screen.getByRole("button", { name: "Create Appointment" }));
+
+      expect(apiFetch).not.toHaveBeenCalledWith("/api/v1/appointments", expect.objectContaining({ method: "POST" }));
+    });
   });
 });
