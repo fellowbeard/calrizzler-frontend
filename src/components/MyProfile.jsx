@@ -1,5 +1,8 @@
 import { useEffect, useState } from "react";
+
 import { apiFetch } from "../utils/api.js";
+
+const MINIMUM_PASSWORD_LENGTH = 15;
 
 export default function MyProfile({ currentUser, setCurrentUser }) {
   const [profile, setProfile] = useState({
@@ -9,13 +12,16 @@ export default function MyProfile({ currentUser, setCurrentUser }) {
     phone: "",
     bio: "",
   });
+
   const [avatarFile, setAvatarFile] = useState(null);
   const [avatarUrl, setAvatarUrl] = useState(null);
+
   const [passwords, setPasswords] = useState({
     current_password: "",
     password: "",
     password_confirmation: "",
   });
+
   const [isLoading, setIsLoading] = useState(true);
   const [savingSection, setSavingSection] = useState(null);
   const [profileError, setProfileError] = useState("");
@@ -37,6 +43,7 @@ export default function MyProfile({ currentUser, setCurrentUser }) {
           phone: user.phone || "",
           bio: user.bio || "",
         });
+
         setAvatarUrl(user.avatar_url || null);
       })
       .catch((error) => {
@@ -53,16 +60,26 @@ export default function MyProfile({ currentUser, setCurrentUser }) {
 
   function handleProfileChange(event) {
     const { name, value } = event.target;
-    setProfile((previous) => ({ ...previous, [name]: value }));
+
+    setProfile((previous) => ({
+      ...previous,
+      [name]: value,
+    }));
   }
 
   function handlePasswordChange(event) {
     const { name, value } = event.target;
-    setPasswords((previous) => ({ ...previous, [name]: value }));
+
+    setPasswords((previous) => ({
+      ...previous,
+      [name]: value,
+    }));
   }
 
   async function handleProfileSave(event) {
     event.preventDefault();
+
+    if (savingSection !== null) return;
 
     setSavingSection("profile");
     setProfileError("");
@@ -89,7 +106,7 @@ export default function MyProfile({ currentUser, setCurrentUser }) {
       setAvatarFile(null);
       setProfileSuccess("Profile updated successfully.");
     } catch (error) {
-      setProfileError(error.validationErrors?.[0]?.message || error.message);
+      setProfileError(error.validationErrors?.[0]?.message || error.message || "Unable to update profile.");
     } finally {
       setSavingSection(null);
     }
@@ -98,15 +115,27 @@ export default function MyProfile({ currentUser, setCurrentUser }) {
   async function handlePasswordSave(event) {
     event.preventDefault();
 
-    setSavingSection("password");
+    if (savingSection !== null) return;
+
     setPasswordError("");
     setPasswordSuccess("");
 
-    if (passwords.password !== passwords.password_confirmation) {
-      setPasswordError("New passwords do not match.");
-      setSavingSection(null);
+    if (!passwords.current_password) {
+      setPasswordError("Enter your current password.");
       return;
     }
+
+    if (passwords.password.length < MINIMUM_PASSWORD_LENGTH) {
+      setPasswordError("Password must be at least 15 characters.");
+      return;
+    }
+
+    if (passwords.password !== passwords.password_confirmation) {
+      setPasswordError("Passwords do not match.");
+      return;
+    }
+
+    setSavingSection("password");
 
     try {
       await apiFetch(`/api/v1/users/${currentUser.id}`, {
@@ -119,9 +148,10 @@ export default function MyProfile({ currentUser, setCurrentUser }) {
         password: "",
         password_confirmation: "",
       });
+
       setPasswordSuccess("Password updated successfully.");
     } catch (error) {
-      setPasswordError(error.validationErrors?.[0]?.message || error.message);
+      setPasswordError(error.validationErrors?.[0]?.message || error.message || "Unable to update password.");
     } finally {
       setSavingSection(null);
     }
@@ -147,6 +177,7 @@ export default function MyProfile({ currentUser, setCurrentUser }) {
             {profileError}
           </p>
         )}
+
         {profileSuccess && <p role="status">{profileSuccess}</p>}
 
         {avatarUrl && (
@@ -155,7 +186,10 @@ export default function MyProfile({ currentUser, setCurrentUser }) {
             alt="Your profile avatar"
             width="100"
             height="100"
-            style={{ objectFit: "cover", borderRadius: "50%" }}
+            style={{
+              objectFit: "cover",
+              borderRadius: "50%",
+            }}
           />
         )}
 
@@ -209,6 +243,7 @@ export default function MyProfile({ currentUser, setCurrentUser }) {
             {passwordError}
           </p>
         )}
+
         {passwordSuccess && <p role="status">{passwordSuccess}</p>}
 
         <form onSubmit={handlePasswordSave}>
@@ -234,8 +269,12 @@ export default function MyProfile({ currentUser, setCurrentUser }) {
               autoComplete="new-password"
               value={passwords.password}
               onChange={handlePasswordChange}
+              aria-describedby="password-requirements"
+              minLength={MINIMUM_PASSWORD_LENGTH}
               required
             />
+
+            <small id="password-requirements">Password must be at least 15 characters.</small>
           </div>
 
           <div>

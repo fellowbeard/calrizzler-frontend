@@ -30,14 +30,14 @@ function accountToForm(account) {
   };
 }
 
-export default function BusinessInformation({ currentUser, setCurrentAccount }) {
+export default function BusinessInformation({ currentUser, setCurrentAccount, onboarding = false, onComplete }) {
   const isOwner = currentUser?.role === "owner";
 
   const [account, setAccount] = useState(null);
   const [form, setForm] = useState(EMPTY_FORM);
   const [businessHours, setBusinessHours] = useState([]);
 
-  const [isEditing, setIsEditing] = useState(false);
+  const [isEditing, setIsEditing] = useState(onboarding);
   const [isLoading, setIsLoading] = useState(true);
   const [isSaving, setIsSaving] = useState(false);
 
@@ -147,6 +147,7 @@ export default function BusinessInformation({ currentUser, setCurrentAccount }) 
 
       setIsEditing(false);
       setSuccessMessage("Business information updated.");
+      onComplete?.();
     } catch (requestError) {
       setError(
         requestError.validationErrors?.[0]?.message || requestError.message || "Unable to update business information."
@@ -166,11 +167,8 @@ export default function BusinessInformation({ currentUser, setCurrentAccount }) 
 
   if (!account) {
     return (
-      <main>
-        <h1>Business Information</h1>
-        <p className="error" role="alert">
-          {error || "Unable to load business information."}
-        </p>
+      <main className={onboarding ? "onboarding-business-information" : undefined}>
+        {!onboarding && <h1>Business Information</h1>}
       </main>
     );
   }
@@ -392,39 +390,42 @@ export default function BusinessInformation({ currentUser, setCurrentAccount }) 
             )}
 
             <button type="submit" disabled={isSaving}>
-              {isSaving ? "Saving..." : "Save Changes"}
+              {isSaving ? "Saving..." : onboarding ? "Save & Continue" : "Save Changes"}
             </button>
 
-            <button type="button" onClick={handleCancelEditing} disabled={isSaving}>
-              Cancel
-            </button>
+            {!onboarding && (
+              <button type="button" onClick={handleCancelEditing} disabled={isSaving}>
+                Cancel
+              </button>
+            )}
           </form>
         )}
       </section>
+      {!onboarding && (
+        <section>
+          <h2>Business Hours</h2>
 
-      <section>
-        <h2>Business Hours</h2>
+          {DAYS.map((day) => {
+            const ranges = businessHours.filter((record) => Number(record.day_of_week) === day.value);
 
-        {DAYS.map((day) => {
-          const ranges = businessHours.filter((record) => Number(record.day_of_week) === day.value);
+            return (
+              <div key={day.value}>
+                <strong>{day.label}: </strong>
 
-          return (
-            <div key={day.value}>
-              <strong>{day.label}: </strong>
+                {ranges.length === 0 ? "Closed" : formatRanges(ranges)}
+              </div>
+            );
+          })}
 
-              {ranges.length === 0 ? "Closed" : formatRanges(ranges)}
-            </div>
-          );
-        })}
-
-        {isOwner && (
-          <p>
-            <Link to="/settings/business-hours">
-              {businessHours.length > 0 ? "Update Business Hours" : "Add Business Hours"}
-            </Link>
-          </p>
-        )}
-      </section>
+          {isOwner && (
+            <p>
+              <Link to="/settings/business-hours">
+                {businessHours.length > 0 ? "Update Business Hours" : "Add Business Hours"}
+              </Link>
+            </p>
+          )}
+        </section>
+      )}
     </main>
   );
 }

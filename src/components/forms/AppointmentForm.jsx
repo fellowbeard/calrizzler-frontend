@@ -6,6 +6,46 @@ import { toDateTimeLocalValue } from "../../utils/timezone.js";
 import { formatDuration } from "../../utils/duration.js";
 import { formatTime } from "../../utils/hours.js";
 
+function formatAppointmentError(requestError) {
+  const fieldLabels = {
+    appointment_services: "Services",
+    service: "Service",
+    services: "Services",
+    service_ids: "Services",
+    client: "Client",
+    client_id: "Client",
+    resource: "Space",
+    resource_id: "Space",
+    scheduled_at: "Appointment time",
+    duration_minutes: "Duration",
+    price_at_booking: "Booking price",
+    status: "Status",
+    notes: "Notes",
+    first_name: "First name",
+    last_name: "Last name",
+    email: "Email",
+    phone: "Phone",
+  };
+
+  const messages = (requestError.validationErrors ?? [])
+    .filter(({ message }) => typeof message === "string" && message.trim())
+    .map(({ field, message }) => {
+      if (field === "scheduled_at" && message === "cannot be scheduled in the past") {
+        return "You cannot schedule an appointment in the past. Please select a future date and time.";
+      }
+
+      if (field === "base" || !field) {
+        return message;
+      }
+
+      const label = fieldLabels[field] || field.replaceAll("_", " ");
+
+      return `${label}: ${message}`;
+    });
+
+  return [...new Set(messages)].join("; ") || requestError.message || "Appointment could not be saved.";
+}
+
 export default function AppointmentForm({
   currentUser,
   currentAccount,
@@ -286,7 +326,7 @@ export default function AppointmentForm({
     }
 
     if (!resourceId) {
-      setError("Select a resource.");
+      setError("Select a space.");
       return;
     }
 
@@ -317,7 +357,7 @@ export default function AppointmentForm({
           navigate(`/clients/${createdClient.id}`);
         })
         .catch((requestError) => {
-          setError(requestError.message);
+          setError(formatAppointmentError(requestError));
         });
 
       return;
@@ -333,19 +373,7 @@ export default function AppointmentForm({
         navigate(`/clients/${clientId}`);
       })
       .catch((requestError) => {
-        const pastAppointmentError = requestError.validationErrors?.some(
-          (validationError) =>
-            validationError.field === "scheduled_at" && validationError.message === "cannot be scheduled in the past"
-        );
-
-        if (pastAppointmentError) {
-          setError("You cannot schedule an appointment in the past. Please select a future date and time.");
-          return;
-        }
-
-        setError(
-          requestError.validationErrors?.[0]?.message || requestError.message || "Appointment could not be saved."
-        );
+        setError(formatAppointmentError(requestError));
       });
   }
 
@@ -408,10 +436,10 @@ export default function AppointmentForm({
 
       {selectedServiceIds.length > 0 && <p>Service total: {formatDuration(selectedServiceDurationTotal)}</p>}
 
-      <label htmlFor="resource">Resource</label>
+      <label htmlFor="resource">Space</label>
 
       <select id="resource" value={resourceId} onChange={handleResourceChange}>
-        <option value="">Select a resource</option>
+        <option value="">Select a space</option>
 
         {resources.map((resource) => (
           <option key={resource.id} value={resource.id}>
