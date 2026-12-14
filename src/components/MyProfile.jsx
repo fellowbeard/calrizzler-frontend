@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 
 import { apiFetch } from "../utils/api.js";
 
@@ -28,6 +28,11 @@ export default function MyProfile({ currentUser, setCurrentUser }) {
   const [profileSuccess, setProfileSuccess] = useState("");
   const [passwordError, setPasswordError] = useState("");
   const [passwordSuccess, setPasswordSuccess] = useState("");
+
+  const savingRef = useRef(false);
+  const avatarInputRef = useRef(null);
+
+  const isSaving = savingSection !== null;
 
   useEffect(() => {
     let active = true;
@@ -79,35 +84,51 @@ export default function MyProfile({ currentUser, setCurrentUser }) {
   async function handleProfileSave(event) {
     event.preventDefault();
 
-    if (savingSection !== null) return;
+    if (savingRef.current) return;
 
+    savingRef.current = true;
     setSavingSection("profile");
     setProfileError("");
     setProfileSuccess("");
 
-    const formData = new FormData();
-
-    Object.entries(profile).forEach(([key, value]) => {
-      formData.append(`user[${key}]`, value);
-    });
-
-    if (avatarFile) {
-      formData.append("user[avatar]", avatarFile);
-    }
-
     try {
+      const formData = new FormData();
+
+      Object.entries(profile).forEach(([key, value]) => {
+        formData.append(`user[${key}]`, value);
+      });
+
+      if (avatarFile) {
+        formData.append("user[avatar]", avatarFile);
+      }
+
       const updatedUser = await apiFetch(`/api/v1/users/${currentUser.id}`, {
         method: "PATCH",
         body: formData,
       });
 
       setCurrentUser(updatedUser);
+
+      setProfile({
+        first_name: updatedUser.first_name || "",
+        last_name: updatedUser.last_name || "",
+        email: updatedUser.email || "",
+        phone: updatedUser.phone || "",
+        bio: updatedUser.bio || "",
+      });
+
       setAvatarUrl(updatedUser.avatar_url || null);
       setAvatarFile(null);
+
+      if (avatarInputRef.current) {
+        avatarInputRef.current.value = "";
+      }
+
       setProfileSuccess("Profile updated successfully.");
     } catch (error) {
       setProfileError(error.validationErrors?.[0]?.message || error.message || "Unable to update profile.");
     } finally {
+      savingRef.current = false;
       setSavingSection(null);
     }
   }
@@ -115,7 +136,7 @@ export default function MyProfile({ currentUser, setCurrentUser }) {
   async function handlePasswordSave(event) {
     event.preventDefault();
 
-    if (savingSection !== null) return;
+    if (savingRef.current) return;
 
     setPasswordError("");
     setPasswordSuccess("");
@@ -135,6 +156,7 @@ export default function MyProfile({ currentUser, setCurrentUser }) {
       return;
     }
 
+    savingRef.current = true;
     setSavingSection("password");
 
     try {
@@ -153,6 +175,7 @@ export default function MyProfile({ currentUser, setCurrentUser }) {
     } catch (error) {
       setPasswordError(error.validationErrors?.[0]?.message || error.message || "Unable to update password.");
     } finally {
+      savingRef.current = false;
       setSavingSection(null);
     }
   }
@@ -193,43 +216,85 @@ export default function MyProfile({ currentUser, setCurrentUser }) {
           />
         )}
 
-        <form onSubmit={handleProfileSave}>
+        <form onSubmit={handleProfileSave} aria-busy={savingSection === "profile"}>
           <div>
             <label htmlFor="avatar">Profile Photo</label>
+
             <input
+              ref={avatarInputRef}
               id="avatar"
               type="file"
               accept="image/jpeg,image/png,image/webp"
               onChange={(event) => setAvatarFile(event.target.files?.[0] || null)}
+              disabled={isSaving}
             />
           </div>
 
           <div>
             <label htmlFor="first_name">First Name</label>
-            <input id="first_name" name="first_name" value={profile.first_name} onChange={handleProfileChange} />
+
+            <input
+              id="first_name"
+              name="first_name"
+              value={profile.first_name}
+              onChange={handleProfileChange}
+              disabled={isSaving}
+            />
           </div>
 
           <div>
             <label htmlFor="last_name">Last Name</label>
-            <input id="last_name" name="last_name" value={profile.last_name} onChange={handleProfileChange} />
+
+            <input
+              id="last_name"
+              name="last_name"
+              value={profile.last_name}
+              onChange={handleProfileChange}
+              disabled={isSaving}
+            />
           </div>
 
           <div>
             <label htmlFor="email">Email</label>
-            <input id="email" name="email" type="email" value={profile.email} onChange={handleProfileChange} required />
+
+            <input
+              id="email"
+              name="email"
+              type="email"
+              value={profile.email}
+              onChange={handleProfileChange}
+              disabled={isSaving}
+              required
+            />
           </div>
 
           <div>
             <label htmlFor="phone">Phone</label>
-            <input id="phone" name="phone" type="tel" value={profile.phone} onChange={handleProfileChange} />
+
+            <input
+              id="phone"
+              name="phone"
+              type="tel"
+              value={profile.phone}
+              onChange={handleProfileChange}
+              disabled={isSaving}
+            />
           </div>
 
           <div>
             <label htmlFor="bio">Bio</label>
-            <textarea id="bio" name="bio" value={profile.bio} onChange={handleProfileChange} rows={4} />
+
+            <textarea
+              id="bio"
+              name="bio"
+              value={profile.bio}
+              onChange={handleProfileChange}
+              rows={4}
+              disabled={isSaving}
+            />
           </div>
 
-          <button type="submit" disabled={savingSection !== null}>
+          <button type="submit" disabled={isSaving}>
             {savingSection === "profile" ? "Saving..." : "Save Profile"}
           </button>
         </form>
@@ -246,9 +311,10 @@ export default function MyProfile({ currentUser, setCurrentUser }) {
 
         {passwordSuccess && <p role="status">{passwordSuccess}</p>}
 
-        <form onSubmit={handlePasswordSave}>
+        <form onSubmit={handlePasswordSave} aria-busy={savingSection === "password"}>
           <div>
             <label htmlFor="current_password">Current Password</label>
+
             <input
               id="current_password"
               name="current_password"
@@ -256,12 +322,14 @@ export default function MyProfile({ currentUser, setCurrentUser }) {
               autoComplete="current-password"
               value={passwords.current_password}
               onChange={handlePasswordChange}
+              disabled={isSaving}
               required
             />
           </div>
 
           <div>
             <label htmlFor="password">New Password</label>
+
             <input
               id="password"
               name="password"
@@ -271,6 +339,7 @@ export default function MyProfile({ currentUser, setCurrentUser }) {
               onChange={handlePasswordChange}
               aria-describedby="password-requirements"
               minLength={MINIMUM_PASSWORD_LENGTH}
+              disabled={isSaving}
               required
             />
 
@@ -279,6 +348,7 @@ export default function MyProfile({ currentUser, setCurrentUser }) {
 
           <div>
             <label htmlFor="password_confirmation">Confirm New Password</label>
+
             <input
               id="password_confirmation"
               name="password_confirmation"
@@ -286,11 +356,12 @@ export default function MyProfile({ currentUser, setCurrentUser }) {
               autoComplete="new-password"
               value={passwords.password_confirmation}
               onChange={handlePasswordChange}
+              disabled={isSaving}
               required
             />
           </div>
 
-          <button type="submit" disabled={savingSection !== null}>
+          <button type="submit" disabled={isSaving}>
             {savingSection === "password" ? "Updating..." : "Change Password"}
           </button>
         </form>

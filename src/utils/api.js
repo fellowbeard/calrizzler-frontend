@@ -35,17 +35,33 @@ async function parseJson(response) {
   }
 }
 
-// The API always reports failures as { error: { code, message, details } }.
-// `details` is a hash of field => messages for validation errors, otherwise null.
+// Supports both structured Rails errors and flat Rack::Attack errors.
 function buildApiError(response, data) {
-  const details = data?.error?.details ?? null;
+  const error = data?.error;
+  const structuredError = error && typeof error === "object";
+  const details = structuredError ? (error.details ?? null) : null;
+
+  const code =
+    (structuredError ? error.code : error) || (response.status === 429 ? "too_many_requests" : "request_failed");
+
+  const message =
+    (structuredError ? error.message : data?.message) ||
+    (response.status === 429 ? "Too many requests. Please try again later." : response.statusText || "Request failed.");
+
+  const retryAfter = data?.retry_after_seconds ?? response.headers.get("Retry-After");
+
+  const retryAfterSeconds =
+    retryAfter !== null && retryAfter !== undefined && Number.isFinite(Number(retryAfter)) && Number(retryAfter) >= 0
+      ? Number(retryAfter)
+      : null;
 
   return {
     status: response.status,
-    code: data?.error?.code || "request_failed",
-    message: data?.error?.message || response.statusText || "Request failed.",
+    code,
+    message,
     details,
     validationErrors: normalizeValidationErrors(details),
+    retryAfterSeconds,
   };
 }
 

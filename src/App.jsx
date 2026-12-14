@@ -43,9 +43,9 @@ function App() {
 
   const requiresOnboarding = isOwner && hasCurrentAccount && currentAccount.onboarding_required === true;
 
-  const isPublicAuthPage = ["/", "/register", "/accept-invitation", "/forgot-password", "/reset-password"].includes(
-    location.pathname
-  );
+  const isRecoveryPage = ["/accept-invitation", "/forgot-password", "/reset-password"].includes(location.pathname);
+
+  const isPublicAuthPage = isRecoveryPage || ["/", "/register"].includes(location.pathname);
 
   const isOnboardingPage = location.pathname === "/onboarding";
 
@@ -96,11 +96,11 @@ function App() {
     };
   }, [currentUser, accountRetry]);
 
-  if (isAuthLoading) {
+  if (isAuthLoading && !isRecoveryPage) {
     return <p>Loading...</p>;
   }
 
-  if (currentUser && !hasCurrentAccount) {
+  if (currentUser && !hasCurrentAccount && !isRecoveryPage) {
     if (accountError) {
       return (
         <main>
@@ -134,7 +134,7 @@ function App() {
     return <p>Loading your business...</p>;
   }
 
-  if (requiresOnboarding && !isOnboardingPage) {
+  if (requiresOnboarding && !isOnboardingPage && !isRecoveryPage) {
     return <Navigate to="/onboarding" replace />;
   }
 

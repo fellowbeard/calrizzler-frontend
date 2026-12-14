@@ -1,8 +1,11 @@
 // @vitest-environment jsdom
 
-import { cleanup, render, screen } from "@testing-library/react";
+import { act, cleanup, render, screen, waitFor } from "@testing-library/react";
+
 import userEvent from "@testing-library/user-event";
+
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
+
 import { MemoryRouter, useLocation } from "react-router-dom";
 
 import App from "./App.jsx";
@@ -44,6 +47,18 @@ vi.mock("./components/InviteUser.jsx", () => ({
   default: () => <p>Invitation form</p>,
 }));
 
+vi.mock("./components/AcceptInvitation.jsx", () => ({
+  default: () => <h1>Accept Invitation</h1>,
+}));
+
+vi.mock("./components/ForgotPassword.jsx", () => ({
+  default: () => <h1>Forgot Password</h1>,
+}));
+
+vi.mock("./components/ResetPassword.jsx", () => ({
+  default: () => <h1>Reset Password</h1>,
+}));
+
 const owner = {
   id: 1,
   account_id: 10,
@@ -57,6 +72,27 @@ const staff = {
   id: 2,
   role: "staff",
 };
+
+const recoveryRoutes = [
+  {
+    path: "/accept-invitation?token=invite-token",
+    pathname: "/accept-invitation",
+    search: "?token=invite-token",
+    heading: "Accept Invitation",
+  },
+  {
+    path: "/forgot-password",
+    pathname: "/forgot-password",
+    search: "",
+    heading: "Forgot Password",
+  },
+  {
+    path: "/reset-password?token=reset-token",
+    pathname: "/reset-password",
+    search: "?token=reset-token",
+    heading: "Reset Password",
+  },
+];
 
 function buildAccount(step) {
   return {
@@ -84,10 +120,26 @@ function mockSession(currentUser, currentAccount) {
   });
 }
 
+function deferredRequest() {
+  let resolve;
+
+  const promise = new Promise((resolvePromise) => {
+    resolve = resolvePromise;
+  });
+
+  return { promise, resolve };
+}
+
 function CurrentLocation() {
   const location = useLocation();
 
-  return <output data-testid="current-location">{location.pathname}</output>;
+  return (
+    <>
+      <output data-testid="current-location">{location.pathname}</output>
+
+      <output data-testid="current-search">{location.search}</output>
+    </>
+  );
 }
 
 function renderApp(path = "/") {
@@ -99,19 +151,38 @@ function renderApp(path = "/") {
   );
 }
 
+function expectRecoveryPage(route) {
+  expect(
+    screen.getByRole("heading", {
+      name: route.heading,
+    })
+  ).toBeTruthy();
+
+  expect(screen.getByTestId("current-location").textContent).toBe(route.pathname);
+
+  expect(screen.getByTestId("current-search").textContent).toBe(route.search);
+
+  expect(
+    screen.queryByRole("navigation", {
+      name: "Main navigation",
+    })
+  ).toBeNull();
+}
+
+beforeEach(() => {
+  localStorage.clear();
+  vi.resetAllMocks();
+
+  vi.spyOn(window, "scrollTo").mockImplementation(() => {});
+});
+
+afterEach(() => {
+  cleanup();
+  vi.restoreAllMocks();
+  localStorage.clear();
+});
+
 describe("App onboarding routing", () => {
-  beforeEach(() => {
-    localStorage.clear();
-    vi.resetAllMocks();
-    vi.spyOn(window, "scrollTo").mockImplementation(() => {});
-  });
-
-  afterEach(() => {
-    cleanup();
-    vi.restoreAllMocks();
-    localStorage.clear();
-  });
-
   it("redirects a new owner to the welcome screen", async () => {
     mockSession(owner, buildAccount(0));
 
@@ -153,7 +224,11 @@ describe("App onboarding routing", () => {
 
     renderApp("/appointments");
 
-    expect(await screen.findByRole("heading", { name: "Spaces" })).toBeTruthy();
+    expect(
+      await screen.findByRole("heading", {
+        name: "Spaces",
+      })
+    ).toBeTruthy();
 
     expect(screen.getByTestId("current-location").textContent).toBe("/onboarding");
   });
@@ -247,5 +322,141 @@ describe("App onboarding routing", () => {
       method: "PATCH",
       body: JSON.stringify({ current_step: 6 }),
     });
+  });
+});
+
+describe("App public authentication routing", () => {
+  it.each(recoveryRoutes)("allows logged-out users to access $pathname", (route) => {
+    renderApp(route.path);
+
+    expectRecoveryPage(route);
+
+    expect(apiFetch).not.toHaveBeenCalled();
+  });
+
+  it.each(recoveryRoutes)("allows owners with incomplete onboarding to access $pathname", async (route) => {
+    mockSession(owner, buildAccount(2));
+
+    renderApp(route.path);
+
+    await waitFor(() => {
+      expect(apiFetch).toHaveBeenCalledWith("/api/v1/account");
+    });
+
+    await act(async () => {});
+
+    expectRecoveryPage(route);
+
+    expect(
+      screen.queryByRole("heading", {
+        name: "Business Hours",
+      })
+    ).toBeNull();
+
+    expect(localStorage.getItem("token")).toBe("test-token");
+  });
+
+  it.each(recoveryRoutes)("renders $pathname while authentication restoration is pending", async (route) => {
+    const request = deferredRequest();
+
+    localStorage.setItem("token", "test-token");
+
+    apiFetch.mockImplementation((url) => {
+      if (url === "/api/v1/me") {
+        return request.promise;
+      }
+
+      if (url === "/api/v1/account") {
+        return Promise.resolve(buildAccount(2));
+      }
+
+      return Promise.reject(new Error(`Unexpected API request: ${url}`));
+    });
+
+    renderApp(route.path);
+
+    expect(apiFetch).toHaveBeenCalledWith("/api/v1/me");
+
+    expect(apiFetch).not.toHaveBeenCalledWith("/api/v1/account");
+
+    expectRecoveryPage(route);
+
+    await act(async () => {
+      request.resolve(owner);
+    });
+
+    expect(apiFetch).toHaveBeenCalledWith("/api/v1/account");
+
+    expectRecoveryPage(route);
+  });
+
+  it.each(recoveryRoutes)("preserves $pathname when account loading fails", async (route) => {
+    localStorage.setItem("token", "test-token");
+
+    apiFetch.mockImplementation((url) => {
+      if (url === "/api/v1/me") {
+        return Promise.resolve(owner);
+      }
+
+      if (url === "/api/v1/account") {
+        return Promise.reject(new Error("Unable to load your business."));
+      }
+
+      return Promise.reject(new Error(`Unexpected API request: ${url}`));
+    });
+
+    renderApp(route.path);
+
+    await waitFor(() => {
+      expect(apiFetch).toHaveBeenCalledWith("/api/v1/account");
+    });
+
+    await act(async () => {});
+
+    expectRecoveryPage(route);
+
+    expect(
+      screen.queryByRole("button", {
+        name: "Try Again",
+      })
+    ).toBeNull();
+  });
+});
+
+describe("App protected authentication routing", () => {
+  it("prevents logged-out users from accessing the dashboard", () => {
+    renderApp("/userdashboard");
+
+    expect(screen.getByText("Please log in first.")).toBeTruthy();
+
+    expect(
+      screen.queryByRole("heading", {
+        name: "User Dashboard",
+      })
+    ).toBeNull();
+
+    expect(
+      screen.queryByRole("navigation", {
+        name: "Main navigation",
+      })
+    ).toBeNull();
+
+    expect(apiFetch).not.toHaveBeenCalled();
+  });
+
+  it("prevents staff from accessing owner-only staff management", async () => {
+    mockSession(staff, buildAccount(null));
+
+    renderApp("/settings/staff");
+
+    expect(await screen.findByText("You do not have permission to manage staff.")).toBeTruthy();
+
+    expect(
+      screen.queryByRole("heading", {
+        name: "Staff Management",
+      })
+    ).toBeNull();
+
+    expect(apiFetch).not.toHaveBeenCalledWith("/api/v1/users");
   });
 });
