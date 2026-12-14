@@ -57,13 +57,13 @@ export default function ResourceForm({
             nameErrors
               .map(({ message }) =>
                 message === "has already been taken"
-                  ? "A resource with this name already exists."
-                  : `Resource name ${message}.`
+                  ? "A space with this name already exists."
+                  : `Space name ${message}.`
               )
               .join(" ")
           );
         } else {
-          setError(error.validationErrors?.[0]?.message || error.message || "Resource could not be saved.");
+          setError(error.validationErrors?.[0]?.message || error.message || "Space could not be saved.");
         }
       });
   }
@@ -79,15 +79,15 @@ export default function ResourceForm({
         setResource(blankResource);
       })
       .catch((error) => {
-        setError(error.message || "Resource could not be deleted.");
+        setError(error.message || "Space could not be deleted.");
       });
   }
 
   return (
     <form onSubmit={handleSubmit}>
-      <h3>{isEditing ? "Edit resource" : "New Resource"}</h3>
+      <h3>{isEditing ? "Edit space" : "New Space"}</h3>
 
-      <label htmlFor="resource-name">Resource Name</label>
+      <label htmlFor="resource-name">Space Name</label>
       <input
         id="resource-name"
         name="name"
@@ -98,11 +98,11 @@ export default function ResourceForm({
 
       {error && <p className="error">{error}</p>}
 
-      <button type="submit">{isEditing ? "Update Resource" : "Save Resource"}</button>
+      <button type="submit">{isEditing ? "Update Space" : "Save Space"}</button>
 
       {isEditing && (
         <button type="button" onClick={handleDelete}>
-          Delete Resource
+          Delete Space
         </button>
       )}
     </form>

@@ -1158,3 +1158,275 @@ button.appointment-list-row:focus-visible {
   border-color: #FF6B1A;
 }
 
+/* ---------------------------------------------------------
+   Account Onboarding
+--------------------------------------------------------- */
+
+.onboarding-page {
+  width: min(100%, 820px);
+  margin: 0 auto;
+  padding: 2rem 1.5rem 3rem;
+  box-sizing: border-box;
+}
+
+.onboarding-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-bottom: 1.5rem;
+}
+
+.onboarding-brand {
+  color: var(--orange);
+  font-size: 1.8rem;
+  font-weight: 700;
+  letter-spacing: -1.5px;
+}
+
+.onboarding-step-count {
+  font-size: 0.8rem;
+  opacity: 0.8;
+}
+
+.onboarding-progress {
+  display: flex;
+  gap: 6px;
+  margin-bottom: 2rem;
+}
+
+.onboarding-progress-segment {
+  flex: 1;
+  height: 6px;
+  border-radius: 999px;
+  background: var(--border);
+  transition: background-color 200ms ease;
+}
+
+.onboarding-progress-segment.is-active {
+  background: var(--orange);
+}
+
+.onboarding-card {
+  padding: clamp(1.25rem, 5vw, 2.5rem);
+  border: 1px solid var(--border);
+  border-radius: 24px;
+  background: var(--surface);
+  box-shadow: var(--shadow);
+}
+
+.onboarding-step-header {
+  margin-bottom: 2rem;
+}
+
+.onboarding-step-header h1 {
+  margin: 0 0 1rem;
+  font-size: clamp(1.8rem, 4vw, 2.5rem);
+  line-height: 1.2;
+  letter-spacing: -1px;
+}
+
+.onboarding-step-header p {
+  font-size: 0.95rem;
+  line-height: 1.6;
+}
+
+.onboarding-welcome {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+}
+
+.onboarding-welcome p {
+  line-height: 1.7;
+}
+
+.onboarding-checklist {
+  display: flex;
+  flex-direction: column;
+  gap: 0.9rem;
+  width: fit-content;
+  margin: 0.5rem auto 1rem;
+  padding: 0;
+  list-style: none;
+  text-align: left;
+}
+
+.onboarding-checklist li {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.onboarding-checklist li::before {
+  content: "✓";
+  display: grid;
+  place-items: center;
+  flex: 0 0 28px;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: var(--midnight-blue);
+  color: var(--antique-white);
+  font-size: 0.8rem;
+}
+
+.onboarding-primary,
+.onboarding-card button[type="submit"] {
+  padding: 0.9rem 1.5rem;
+  border: 0;
+  border-radius: 12px;
+  background: var(--orange);
+  color: var(--black);
+  font-weight: 700;
+  cursor: pointer;
+  transition: background-color 180ms ease;
+}
+
+.onboarding-primary:not(:disabled):hover,
+.onboarding-card button[type="submit"]:not(:disabled):hover {
+  background: var(--yellow);
+}
+
+.onboarding-card button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.onboarding-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  margin-top: 2rem;
+}
+
+.onboarding-hint {
+  font-size: 0.8rem;
+  line-height: 1.5;
+  opacity: 0.8;
+}
+
+.onboarding-business-information form {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  text-align: left;
+}
+
+.onboarding-business-information form > div {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+}
+
+.onboarding-card input:not([type="checkbox"]):not([type="radio"]),
+.onboarding-card select,
+.onboarding-card textarea {
+  max-width: 100%;
+  padding: 0.7rem 0.85rem;
+  box-sizing: border-box;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: var(--bg);
+  color: var(--text);
+}
+
+.onboarding-business-information input,
+.onboarding-business-information select {
+  width: 100%;
+}
+
+.onboarding-card .business-hours {
+  width: 100%;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: transparent;
+}
+
+.onboarding-card .service-list-main {
+  flex-wrap: wrap;
+}
+
+.onboarding-card .resources-list,
+.onboarding-card .services-list {
+  margin-top: 1.5rem;
+}
+
+@media (max-width: 600px) {
+  .onboarding-page {
+    padding: 1rem;
+  }
+
+  .onboarding-card {
+    border-radius: 16px;
+  }
+
+  .onboarding-brand {
+    font-size: 1.5rem;
+  }
+
+  .onboarding-card .business-hours-range {
+    flex-wrap: wrap;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .onboarding-page * {
+    transition: none !important;
+  }
+}
+
+.onboarding-step-content {
+  border: 0;
+  padding: 0;
+  margin: 0;
+  min-width: 0;
+}
+
+.onboarding-step-content:disabled {
+  opacity: 0.65;
+}
+
+.onboarding-header-actions {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+.onboarding-logout {
+  border: 0;
+  padding: 0;
+  margin: 0;
+  min-width: 0;
+}
+
+.onboarding-logout button {
+  background: transparent;
+  border: 1px solid currentColor;
+  border-radius: 8px;
+  color: inherit;
+  padding: 0.5rem 0.85rem;
+  font: inherit;
+  font-size: 0.85rem;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.onboarding-logout button:hover:not(:disabled) {
+  color: #ff6b1a;
+}
+
+.onboarding-logout button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+@media (max-width: 600px) {
+  .onboarding-header-actions {
+    gap: 0.5rem;
+    flex-wrap: wrap;
+    justify-content: flex-end;
+  }
+}
+

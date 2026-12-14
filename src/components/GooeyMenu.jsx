@@ -35,7 +35,7 @@ export default function GooeyMenu({ setCurrentUser, setCurrentAccount }) {
       to: "/services",
     },
     {
-      label: "Resources",
+      label: "Spaces",
       icon: "R",
       to: "/resources",
     },

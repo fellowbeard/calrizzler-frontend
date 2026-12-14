@@ -1,6 +1,9 @@
-import { useState } from "react";
+import { useRef, useState } from "react";
 import { Link, useSearchParams } from "react-router-dom";
+
 import { apiFetch } from "../utils/api.js";
+
+const MINIMUM_PASSWORD_LENGTH = 15;
 
 export default function ResetPassword() {
   const [searchParams] = useSearchParams();
@@ -11,23 +14,29 @@ export default function ResetPassword() {
   const [message, setMessage] = useState("");
   const [error, setError] = useState("");
   const [isSubmitting, setIsSubmitting] = useState(false);
+  const [isInvalidToken, setIsInvalidToken] = useState(false);
+
+  const submittingRef = useRef(false);
 
   async function handleSubmit(event) {
     event.preventDefault();
 
+    if (submittingRef.current || !token || isInvalidToken || message) return;
+
     setError("");
     setMessage("");
+
+    if (password.length < MINIMUM_PASSWORD_LENGTH) {
+      setError("Password must be at least 15 characters.");
+      return;
+    }
 
     if (password !== passwordConfirmation) {
       setError("Passwords do not match.");
       return;
     }
 
-    if (!token) {
-      setError("This password reset link is invalid.");
-      return;
-    }
-
+    submittingRef.current = true;
     setIsSubmitting(true);
 
     try {
@@ -45,8 +54,15 @@ export default function ResetPassword() {
       setPassword("");
       setPasswordConfirmation("");
     } catch (error) {
-      setError(error.message || "Unable to reset password.");
+      if (error.code === "invalid_token") {
+        setIsInvalidToken(true);
+        setPassword("");
+        setPasswordConfirmation("");
+      }
+
+      setError(error.validationErrors?.[0]?.message || error.message || "Unable to reset password.");
     } finally {
+      submittingRef.current = false;
       setIsSubmitting(false);
     }
   }
@@ -55,30 +71,49 @@ export default function ResetPassword() {
     <main>
       <h2>Reset Password</h2>
 
-      {error && <p role="alert">{error}</p>}
+      {error && (
+        <p className="error" role="alert">
+          {error}
+        </p>
+      )}
+
       {message && <p role="status">{message}</p>}
 
-      {!token ? (
-        <p>This password reset link is missing a token. Please request a new link.</p>
+      {!token || isInvalidToken ? (
+        <>
+          {!token && <p role="alert">This password reset link is missing a token.</p>}
+
+          <p>
+            <Link to="/forgot-password">Request a New Reset Link</Link>
+          </p>
+        </>
       ) : message ? null : (
-        <form onSubmit={handleSubmit}>
+        <form onSubmit={handleSubmit} aria-busy={isSubmitting}>
           <label htmlFor="password">New Password</label>
+
           <input
             id="password"
             type="password"
             value={password}
             onChange={(event) => setPassword(event.target.value)}
             autoComplete="new-password"
+            aria-describedby="password-requirements"
+            minLength={MINIMUM_PASSWORD_LENGTH}
+            disabled={isSubmitting}
             required
           />
 
+          <small id="password-requirements">Password must be at least 15 characters.</small>
+
           <label htmlFor="passwordConfirmation">Confirm New Password</label>
+
           <input
             id="passwordConfirmation"
             type="password"
             value={passwordConfirmation}
             onChange={(event) => setPasswordConfirmation(event.target.value)}
             autoComplete="new-password"
+            disabled={isSubmitting}
             required
           />
 

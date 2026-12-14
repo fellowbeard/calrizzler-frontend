@@ -4,7 +4,7 @@ import { apiFetch } from "../utils/api.js";
 import { formatDuration } from "../utils/duration.js";
 import ServiceForm from "./forms/ServiceForm.jsx";
 
-export default function ServicesList({ currentUser }) {
+export default function ServicesList({ currentUser, onboarding = false, onComplete }) {
   const servicesRef = useRef(null);
 
   const [services, setServices] = useState([]);
@@ -131,7 +131,7 @@ export default function ServicesList({ currentUser }) {
 
   return (
     <main ref={servicesRef}>
-      <h1>Services</h1>
+      {!onboarding && <h1>Services</h1>}
 
       {errorMessage && <p className="error">{errorMessage}</p>}
 
@@ -184,7 +184,7 @@ export default function ServicesList({ currentUser }) {
         )}
       </div>
 
-      {isOwner && (
+      {isOwner && !onboarding && (
         <section className="archived-services">
           <button type="button" onClick={() => setShowArchivedServices((current) => !current)}>
             {showArchivedServices ? "Hide Archived Services" : "Show Archived Services"}
@@ -222,6 +222,20 @@ export default function ServicesList({ currentUser }) {
             </div>
           )}
         </section>
+      )}
+      {onboarding && (
+        <div className="onboarding-actions">
+          <button
+            type="button"
+            className="onboarding-primary"
+            disabled={services.length === 0 || showServiceForm || Boolean(errorMessage)}
+            onClick={onComplete}
+          >
+            Continue →
+          </button>
+
+          {services.length === 0 && <p className="onboarding-hint">Add at least one service to continue.</p>}
+        </div>
       )}
     </main>
   );

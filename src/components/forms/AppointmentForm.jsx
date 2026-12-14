@@ -6,6 +6,48 @@ import { toDateTimeLocalValue } from "../../utils/timezone.js";
 import { formatDuration } from "../../utils/duration.js";
 import { formatTime } from "../../utils/hours.js";
 
+const MINUTE_OPTIONS = Array.from({ length: 60 }, (_, index) => index);
+
+function formatAppointmentError(requestError) {
+  const fieldLabels = {
+    appointment_services: "Services",
+    service: "Service",
+    services: "Services",
+    service_ids: "Services",
+    client: "Client",
+    client_id: "Client",
+    resource: "Space",
+    resource_id: "Space",
+    scheduled_at: "Appointment time",
+    duration_minutes: "Duration",
+    price_at_booking: "Booking price",
+    status: "Status",
+    notes: "Notes",
+    first_name: "First name",
+    last_name: "Last name",
+    email: "Email",
+    phone: "Phone",
+  };
+
+  const messages = (requestError.validationErrors ?? [])
+    .filter(({ message }) => typeof message === "string" && message.trim())
+    .map(({ field, message }) => {
+      if (field === "scheduled_at" && message === "cannot be scheduled in the past") {
+        return "You cannot schedule an appointment in the past. Please select a future date and time.";
+      }
+
+      if (field === "base" || !field) {
+        return message;
+      }
+
+      const label = fieldLabels[field] || field.replaceAll("_", " ");
+
+      return `${label}: ${message}`;
+    });
+
+  return [...new Set(messages)].join("; ") || requestError.message || "Appointment could not be saved.";
+}
+
 export default function AppointmentForm({
   currentUser,
   currentAccount,
@@ -67,6 +109,10 @@ export default function AppointmentForm({
   );
 
   const parsedDuration = Number(durationMinutes);
+  const durationHours = Math.floor(parsedDuration / 60);
+  const remainingMinutes = parsedDuration % 60;
+
+  const hourOptions = Array.from({ length: Math.max(12, durationHours) + 1 }, (_, index) => index);
 
   const hasValidAvailabilityInputs =
     !isEditing &&
@@ -181,20 +227,25 @@ export default function AppointmentForm({
     setSelectedServiceIds(updatedServiceIds);
 
     if (!isDurationOverridden) {
-      setDurationMinutes(calculateDuration(updatedServiceIds));
-    }
+      const nextDuration = calculateDuration(updatedServiceIds);
 
-    if (!isEditing) {
-      setScheduledAt("");
-      setAvailabilityResult(null);
+      setDurationMinutes(nextDuration);
+
+      if (!isEditing && nextDuration !== parsedDuration) {
+        setScheduledAt("");
+        setAvailabilityResult(null);
+      }
     }
   }
 
-  function handleDurationChange(event) {
-    setDurationMinutes(event.target.value);
-    setIsDurationOverridden(true);
+  function handleDurationChange(hours, minutes) {
+    const nextDuration = hours * 60 + minutes;
 
-    if (!isEditing) {
+    setDurationMinutes(nextDuration);
+    setIsDurationOverridden(true);
+    setError("");
+
+    if (!isEditing && nextDuration !== parsedDuration) {
       setScheduledAt("");
       setAvailabilityResult(null);
     }
@@ -204,7 +255,7 @@ export default function AppointmentForm({
     setDurationMinutes(selectedServiceDurationTotal);
     setIsDurationOverridden(false);
 
-    if (!isEditing) {
+    if (!isEditing && selectedServiceDurationTotal !== parsedDuration) {
       setScheduledAt("");
       setAvailabilityResult(null);
     }
@@ -286,7 +337,7 @@ export default function AppointmentForm({
     }
 
     if (!resourceId) {
-      setError("Select a resource.");
+      setError("Select a space.");
       return;
     }
 
@@ -317,7 +368,7 @@ export default function AppointmentForm({
           navigate(`/clients/${createdClient.id}`);
         })
         .catch((requestError) => {
-          setError(requestError.message);
+          setError(formatAppointmentError(requestError));
         });
 
       return;
@@ -333,19 +384,7 @@ export default function AppointmentForm({
         navigate(`/clients/${clientId}`);
       })
       .catch((requestError) => {
-        const pastAppointmentError = requestError.validationErrors?.some(
-          (validationError) =>
-            validationError.field === "scheduled_at" && validationError.message === "cannot be scheduled in the past"
-        );
-
-        if (pastAppointmentError) {
-          setError("You cannot schedule an appointment in the past. Please select a future date and time.");
-          return;
-        }
-
-        setError(
-          requestError.validationErrors?.[0]?.message || requestError.message || "Appointment could not be saved."
-        );
+        setError(formatAppointmentError(requestError));
       });
   }
 
@@ -408,10 +447,10 @@ export default function AppointmentForm({
 
       {selectedServiceIds.length > 0 && <p>Service total: {formatDuration(selectedServiceDurationTotal)}</p>}
 
-      <label htmlFor="resource">Resource</label>
+      <label htmlFor="resource">Space</label>
 
       <select id="resource" value={resourceId} onChange={handleResourceChange}>
-        <option value="">Select a resource</option>
+        <option value="">Select a space</option>
 
         {resources.map((resource) => (
           <option key={resource.id} value={resource.id}>
@@ -420,17 +459,37 @@ export default function AppointmentForm({
         ))}
       </select>
 
-      <label htmlFor="duration_minutes">Total Appointment Duration</label>
+      <fieldset>
+        <legend>Total Appointment Duration</legend>
 
-      <input
-        id="duration_minutes"
-        type="number"
-        min="0"
-        step="1"
-        value={durationMinutes}
-        onChange={handleDurationChange}
-        placeholder="Total time in minutes"
-      />
+        <label htmlFor="appointment-duration-hours">Hours</label>
+
+        <select
+          id="appointment-duration-hours"
+          value={durationHours}
+          onChange={(event) => handleDurationChange(Number(event.target.value), remainingMinutes)}
+        >
+          {hourOptions.map((hour) => (
+            <option key={hour} value={hour}>
+              {hour}
+            </option>
+          ))}
+        </select>
+
+        <label htmlFor="appointment-duration-minutes">Minutes</label>
+
+        <select
+          id="appointment-duration-minutes"
+          value={remainingMinutes}
+          onChange={(event) => handleDurationChange(durationHours, Number(event.target.value))}
+        >
+          {MINUTE_OPTIONS.map((minute) => (
+            <option key={minute} value={minute}>
+              {minute}
+            </option>
+          ))}
+        </select>
+      </fieldset>
 
       {durationMinutes !== "" && <p>Appointment duration: {formatDuration(durationMinutes)}</p>}
 
