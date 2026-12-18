@@ -113,3 +113,23 @@ textarea:focus-visible {
     forced-color-adjust: auto;
   }
 }
+
+/* Reduced motion ------------------------------------------------------ */
+
+/*
+ * One rule for the whole app, so components don't each need a
+ * prefers-reduced-motion block. `!important` in the base layer beats
+ * normal declarations in every later layer.
+ */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0s !important;
+    animation-delay: 0s !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0s !important;
+    transition-delay: 0s !important;
+    scroll-behavior: auto !important;
+  }
+}

@@ -17,7 +17,7 @@
   border: 1px solid var(--border);
   border-radius: 16px;
 
-  background: var(--surface);
+  background: var(--card-bg);
   color: var(--text);
 
   font-family: var(--sans);
@@ -296,31 +296,8 @@
 --------------------------------------------------------- */
 
 @media (prefers-color-scheme: dark) {
-  .services-page .services-card,
-  .service-form {
-    background: var(--midnight-blue);
-    border-color: var(--royal-blue);
-  }
-
-  .services-page .services-card {
-    border-left-color: var(--antique-white);
-  }
-
-  .services-page .services-card-price {
-    color: var(--yellow);
-  }
-
-  .services-page .services-card-archived {
-    background: var(--bg);
-    border-left-color: var(--royal-blue);
-  }
-
   .service-form .service-duration-summary {
     background: var(--deep-teal);
-  }
-
-  .service-form :is(input, select, textarea) {
-    color-scheme: dark;
   }
 }
 
@@ -401,17 +378,6 @@
 
   .services-page .services-secondary-button {
     margin-left: auto;
-  }
-}
-
-/* ---------------------------------------------------------
-   Reduced motion
---------------------------------------------------------- */
-
-@media (prefers-reduced-motion: reduce) {
-  .services-page *,
-  .service-form * {
-    transition: none;
   }
 }
 

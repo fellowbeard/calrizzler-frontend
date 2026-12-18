@@ -25,6 +25,11 @@
   --purple: #8b00ff;
   --white: #ffffff;
 
+  /* Supporting neutrals and tints */
+  --stone: #d8d8d2;
+  --pink-light: #ffb4c2;
+  --teal-muted: #526767;
+
   /* Semantic colors ---------------------------------------------------- */
 
   --text: var(--deep-teal);
@@ -33,7 +38,7 @@
   --bg: var(--antique-white);
   --surface: var(--white);
 
-  --border: #d8d8d2;
+  --border: var(--stone);
   --code-bg: #ebeae4;
 
   --accent: var(--royal-blue);
@@ -57,6 +62,10 @@
   --warning-text: #a33f00;
   --success-text: var(--deep-teal);
 
+  /* The round ✓ badge next to success messages. */
+  --success-badge-bg: var(--deep-teal);
+  --success-badge-text: var(--antique-white);
+
   /* Accessible functional colors -------------------------------------- */
 
   --control-border: var(--deep-teal);
@@ -65,12 +74,16 @@
 
   /* Cards: the bordered panels used by every list/settings page. */
   --card-bg: var(--surface);
-  --card-border: var(--border);
+  --card-accent: var(--deep-teal); /* the thick left border on list cards */
+  --card-accent-muted: var(--deep-teal); /* ...on archived/inactive cards */
+
+  /* Emphasised values inside cards, e.g. a service's price. */
+  --accent-text: var(--deep-teal);
 
   /* Inverse surfaces (teal panels with light text, e.g. duration summary). */
   --inverse-border: #739292;
   --inverse-bg: #102e2e;
-  --inverse-error-text: #ffb4c2;
+  --inverse-error-text: var(--pink-light);
 
   /* Elevation ---------------------------------------------------------- */
 
@@ -117,13 +130,17 @@
     --error-text: var(--inverse-error-text);
     --warning-text: var(--orange);
     --success-text: var(--yellow);
+    --success-badge-bg: var(--yellow);
+    --success-badge-text: var(--midnight-blue);
 
     --control-border: var(--antique-white);
     --focus-ring: var(--yellow);
     --link-color: var(--yellow);
 
     --card-bg: var(--midnight-blue);
-    --card-border: var(--royal-blue);
+    --card-accent: var(--antique-white);
+    --card-accent-muted: var(--royal-blue);
+    --accent-text: var(--yellow);
 
     --shadow:
       rgb(0 0 0 / 40%) 0 10px 15px -3px,

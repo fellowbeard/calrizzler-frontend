@@ -19,7 +19,7 @@
   border: 1px solid var(--border);
   border-radius: 16px;
 
-  background: var(--surface);
+  background: var(--card-bg);
   color: var(--text);
 }
 
@@ -121,7 +121,7 @@
   border-radius: 50%;
 
   background: var(--deep-teal);
-  color: var(--antique-white);
+  color: var(--success-badge-text);
 
   transition: background-color 150ms ease;
 }
@@ -323,7 +323,7 @@
 }
 
 .profile-page .profile-form-success {
-  color: var(--deep-teal);
+  color: var(--success-text);
 }
 
 /* ---------------------------------------------------------
@@ -345,22 +345,11 @@
 --------------------------------------------------------- */
 
 @media (prefers-color-scheme: dark) {
-  .profile-page .profile-form-section {
-    background: var(--midnight-blue);
-    border-color: var(--royal-blue);
-  }
-
-  .profile-page
-    .profile-form-field
-    :is(input, textarea) {
-    color-scheme: dark;
-  }
 
   .profile-page .profile-avatar-camera {
     border-color: var(--midnight-blue);
 
     background: var(--antique-white);
-    color: var(--midnight-blue);
   }
 
   .profile-page .profile-form-success {
@@ -389,16 +378,6 @@
 
   .profile-page .profile-primary-button {
     width: 100%;
-  }
-}
-
-/* ---------------------------------------------------------
-   Reduced motion
---------------------------------------------------------- */
-
-@media (prefers-reduced-motion: reduce) {
-  .profile-page * {
-    transition: none;
   }
 }
 
@@ -449,7 +428,7 @@
   border-radius: 0;
 
   background: transparent;
-  color: var(--deep-teal);
+  color: var(--success-text);
 
   font-size: 1rem;
   font-weight: 700;
@@ -467,22 +446,11 @@
 
   border-radius: 50%;
 
-  background: var(--deep-teal);
-  color: var(--antique-white);
+  background: var(--success-badge-bg);
+  color: var(--success-badge-text);
 
   font-size: 1.1rem;
   font-weight: 700;
-}
-
-@media (prefers-color-scheme: dark) {
-  .profile-page .profile-form-success {
-    color: var(--yellow);
-  }
-
-  .profile-page .profile-form-success span {
-    background: var(--yellow);
-    color: var(--midnight-blue);
-  }
 }
 
 @media (max-width: 600px) {

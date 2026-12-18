@@ -37,7 +37,7 @@
   border: 1px solid var(--border);
   border-radius: 16px;
 
-  background: var(--surface);
+  background: var(--card-bg);
 }
 
 .invite-user.invite-user-onboarding {
@@ -205,10 +205,10 @@
   padding: 20px 24px;
 
   border: 1px solid var(--border);
-  border-left: 5px solid var(--deep-teal);
+  border-left: 5px solid var(--card-accent);
   border-radius: 14px;
 
-  background: var(--surface);
+  background: var(--card-bg);
 }
 
 .staff-page .staff-card-header {
@@ -305,11 +305,11 @@
 }
 
 .staff-page .staff-status-active {
-  color: var(--deep-teal);
+  color: var(--success-text);
 }
 
 .staff-page .staff-status-inactive {
-  color: #a33f00;
+  color: var(--warning-text);
 }
 
 /* ---------------------------------------------------------
@@ -396,7 +396,7 @@
   border: 0;
 
   background: transparent;
-  color: var(--deep-teal);
+  color: var(--success-text);
 
   font-size: 1rem;
   font-weight: 700;
@@ -419,8 +419,8 @@
 
   border-radius: 50%;
 
-  background: var(--deep-teal);
-  color: var(--antique-white);
+  background: var(--success-badge-bg);
+  color: var(--success-badge-text);
 
   font-size: 1.1rem;
   font-weight: 700;
@@ -454,7 +454,7 @@
   border: 1px solid var(--border);
   border-radius: 14px;
 
-  background: var(--surface);
+  background: var(--card-bg);
 
   text-align: center;
 }
@@ -473,46 +473,6 @@
 .invite-user :is(button, input):focus-visible {
   outline: 3px solid var(--focus-ring);
   outline-offset: 3px;
-}
-
-/* ---------------------------------------------------------
-   Dark mode
---------------------------------------------------------- */
-
-@media (prefers-color-scheme: dark) {
-  .staff-page .staff-card,
-  .staff-page .staff-empty,
-  .invite-user:not(.invite-user-onboarding) {
-    background: var(--midnight-blue);
-    border-color: var(--royal-blue);
-  }
-
-  .staff-page .staff-card {
-    border-left-color: var(--antique-white);
-  }
-
-  .staff-page .staff-role select {
-    color-scheme: dark;
-  }
-
-  .staff-page .staff-status-active {
-    color: var(--yellow);
-  }
-
-  .staff-page .staff-status-inactive {
-    color: var(--orange);
-  }
-
-  .staff-page .staff-success,
-  .invite-user .staff-success {
-    color: var(--yellow);
-  }
-
-  .staff-page .staff-success span,
-  .invite-user .staff-success span {
-    background: var(--yellow);
-    color: var(--midnight-blue);
-  }
 }
 
 /* ---------------------------------------------------------
@@ -571,17 +531,6 @@
 
   .staff-page .staff-self {
     align-self: flex-start;
-  }
-}
-
-/* ---------------------------------------------------------
-   Reduced motion
---------------------------------------------------------- */
-
-@media (prefers-reduced-motion: reduce) {
-  .staff-page *,
-  .invite-user * {
-    transition: none;
   }
 }
 

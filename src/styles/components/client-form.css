@@ -40,7 +40,7 @@
   border: 1px solid var(--border);
   border-radius: 16px;
 
-  background: var(--surface);
+  background: var(--card-bg);
 }
 
 .client-form .client-form-section h2,
@@ -249,21 +249,6 @@
 }
 
 /* ---------------------------------------------------------
-   Dark mode
---------------------------------------------------------- */
-
-@media (prefers-color-scheme: dark) {
-  .client-form .client-form-section {
-    background: var(--midnight-blue);
-    border-color: var(--royal-blue);
-  }
-
-  .client-form .client-form-field input {
-    color-scheme: dark;
-  }
-}
-
-/* ---------------------------------------------------------
    Responsive layout
 --------------------------------------------------------- */
 
@@ -294,20 +279,6 @@
 
   .client-form .client-form-actions button {
     width: 100%;
-  }
-}
-
-/* ---------------------------------------------------------
-   Reduced motion
---------------------------------------------------------- */
-
-@media (prefers-reduced-motion: reduce) {
-  .client-form
-    :is(
-      .client-form-primary,
-      .client-form-secondary
-    ) {
-    transition: none;
   }
 }
 

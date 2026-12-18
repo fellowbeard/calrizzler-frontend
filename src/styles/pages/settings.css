@@ -62,10 +62,10 @@
   padding: 20px;
 
   border: 1px solid var(--border);
-  border-left: 5px solid var(--deep-teal);
+  border-left: 5px solid var(--card-accent);
   border-radius: 14px;
 
-  background: var(--surface);
+  background: var(--card-bg);
   color: var(--text-h);
 
   text-decoration: none;
@@ -107,7 +107,7 @@
 
 .settings-page .settings-icon-staff {
   background: var(--purple);
-  color: #ffffff;
+  color: var(--white);
 }
 
 .settings-page .settings-icon-business {
@@ -170,19 +170,6 @@
 }
 
 /* ---------------------------------------------------------
-   Dark mode
---------------------------------------------------------- */
-
-@media (prefers-color-scheme: dark) {
-  .settings-page .settings-directory-link {
-    background: var(--midnight-blue);
-
-    border-color: var(--royal-blue);
-    border-left-color: var(--antique-white);
-  }
-}
-
-/* ---------------------------------------------------------
    Mobile layout
 --------------------------------------------------------- */
 
@@ -229,16 +216,6 @@
   .settings-page .settings-directory-icon {
     width: 40px;
     height: 40px;
-  }
-}
-
-/* ---------------------------------------------------------
-   Reduced motion
---------------------------------------------------------- */
-
-@media (prefers-reduced-motion: reduce) {
-  .settings-page .settings-directory-link {
-    transition: none;
   }
 }
 

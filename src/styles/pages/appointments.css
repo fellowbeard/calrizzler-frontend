@@ -163,7 +163,7 @@
   border-left: 5px solid var(--purple);
   border-radius: 14px;
 
-  background: var(--surface);
+  background: var(--card-bg);
   color: var(--text-h);
 
   overflow-wrap: anywhere;
@@ -172,7 +172,7 @@
 }
 
 .appointments-page .appointment-disclosure-past {
-  border-left-color: var(--deep-teal);
+  border-left-color: var(--card-accent);
 }
 
 .appointments-page .appointment-summary {
@@ -430,20 +430,6 @@
   outline-offset: 4px;
 }
 
-/* ---------------------------------------------------------
-   Dark mode
---------------------------------------------------------- */
-
-@media (prefers-color-scheme: dark) {
-  .appointments-page .appointment-disclosure {
-    background: var(--midnight-blue);
-  }
-
-  .appointments-page .appointment-disclosure-past {
-    border-left-color: var(--antique-white);
-  }
-}
-
 @media (max-width: 600px) {
 
   .appointments-page-header {
@@ -504,23 +490,6 @@
 
   .appointments-page .appointment-edit-button {
     width: 100%;
-  }
-}
-
-/* ---------------------------------------------------------
-   Reduced motion
---------------------------------------------------------- */
-
-@media (prefers-reduced-motion: reduce) {
-  .appointments-page
-    :is(
-      .appointments-new-button,
-      .appointments-filter,
-      .appointment-disclosure,
-      .appointment-card-chevron,
-      .appointment-edit-button
-    ) {
-    transition: none;
   }
 }
 

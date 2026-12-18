@@ -17,7 +17,7 @@
   border: 1px solid var(--border);
   border-radius: 14px;
 
-  background: var(--surface);
+  background: var(--card-bg);
 }
 
 .client-detail-section {
@@ -424,7 +424,7 @@
   border-left: 5px solid var(--deep-teal);
   border-radius: 14px;
 
-  background: var(--surface);
+  background: var(--card-bg);
 }
 
 .client-detail-history-upcoming {
@@ -606,7 +606,7 @@
   border: 1px solid var(--border);
   border-radius: 14px;
 
-  background: var(--surface);
+  background: var(--card-bg);
   color: var(--text);
 
   font-size: 0.9rem;
@@ -621,7 +621,7 @@
 
   margin: 0;
 
-  color: var(--deep-teal);
+  color: var(--success-text);
 
   font-size: 1rem;
   font-weight: 700;
@@ -639,8 +639,8 @@
 
   border-radius: 50%;
 
-  background: var(--deep-teal);
-  color: var(--antique-white);
+  background: var(--success-badge-bg);
+  color: var(--success-badge-text);
 
   font-size: 1.1rem;
 }
@@ -676,12 +676,6 @@
 /* Dark mode */
 
 @media (prefers-color-scheme: dark) {
-  .client-detail-panel,
-  .client-detail-history-card,
-  .client-detail-empty {
-    background: var(--midnight-blue);
-    border-color: var(--royal-blue);
-  }
 
   .client-detail-note,
   .client-detail-history-past {
@@ -699,15 +693,6 @@
 
   .client-detail-avatar {
     border-color: var(--antique-white);
-  }
-
-  .client-detail-success {
-    color: var(--yellow);
-  }
-
-  .client-detail-success span {
-    background: var(--yellow);
-    color: var(--midnight-blue);
   }
 }
 
@@ -802,14 +787,6 @@
 
   .client-detail-section-header h2 {
     font-size: 1rem;
-  }
-}
-
-/* Reduced motion */
-
-@media (prefers-reduced-motion: reduce) {
-  .client-detail-chevron {
-    transition: none;
   }
 }
 

@@ -163,19 +163,6 @@
 }
 
 /* ---------------------------------------------------------
-   Reduced motion
---------------------------------------------------------- */
-
-@media (prefers-reduced-motion: reduce) {
-  .auth-page *,
-  .auth-page *::before,
-  .auth-page *::after {
-    animation: none;
-    transition: none;
-  }
-}
-
-/* ---------------------------------------------------------
    Forced colors / high contrast mode
 --------------------------------------------------------- */
 

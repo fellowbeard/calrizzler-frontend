@@ -28,7 +28,7 @@
   border: 1px solid var(--border);
   border-radius: 16px;
 
-  background: var(--surface);
+  background: var(--card-bg);
 }
 
 .business-information-onboarding .business-section {
@@ -242,11 +242,11 @@
 .business-primary,
 .business-primary:visited {
   background: var(--purple);
-  color: #fff;
+  color: var(--white);
 }
 
 .business-primary:hover:not(:disabled) {
-  color: #fff;
+  color: var(--white);
   box-shadow: 0 0 0 2px var(--text-h);
 }
 
@@ -269,7 +269,7 @@
 
   margin: 0 auto 0 0;
 
-  color: var(--deep-teal);
+  color: var(--success-text);
   font-size: 1rem;
   font-weight: 700;
 }
@@ -285,8 +285,8 @@
 
   border-radius: 50%;
 
-  background: var(--deep-teal);
-  color: var(--antique-white);
+  background: var(--success-badge-bg);
+  color: var(--success-badge-text);
 
   font-size: 1.1rem;
 }
@@ -326,30 +326,6 @@
 ):disabled {
   opacity: 0.6;
   cursor: not-allowed;
-}
-
-/* Dark mode */
-
-@media (prefers-color-scheme: dark) {
-  .business-information-page:not(
-    .business-information-onboarding
-  ) .business-section {
-    background: var(--midnight-blue);
-    border-color: var(--royal-blue);
-  }
-
-  .business-field select {
-    color-scheme: dark;
-  }
-
-  .business-success {
-    color: var(--yellow);
-  }
-
-  .business-success span {
-    background: var(--yellow);
-    color: var(--midnight-blue);
-  }
 }
 
 /* Mobile layout */
@@ -428,7 +404,7 @@
 
   padding: 20px 24px;
 
-  border-left: 5px solid var(--deep-teal);
+  border-left: 5px solid var(--card-accent);
   border-radius: 14px;
 }
 
@@ -522,7 +498,7 @@
   width: 24px;
   height: 26px;
 
-  color: var(--deep-teal);
+  color: var(--success-text);
 }
 
 .business-contact-details {
@@ -581,27 +557,7 @@
 .business-information-page
 .business-hours-summary-row
 .business-hours-closed {
-  color: #a33f00;
-}
-
-/* Dark mode */
-
-@media (prefers-color-scheme: dark) {
-  .business-information-page:not(
-    .business-information-onboarding
-  ) .business-summary-card {
-    border-left-color: var(--antique-white);
-  }
-
-  .business-contact-icon {
-    color: var(--yellow);
-  }
-
-  .business-information-page
-  .business-hours-summary-row
-  .business-hours-closed {
-    color: var(--orange);
-  }
+  color: var(--warning-text);
 }
 
 /* Responsive layout */

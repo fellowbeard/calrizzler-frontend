@@ -37,11 +37,11 @@
   --text: var(--antique-white);
   --text-h: var(--antique-white);
   --control-border: var(--antique-white);
-  --border: #739292;
+  --border: var(--inverse-border);
   --focus-ring: var(--yellow);
   --accent-bg: rgb(255 255 255 / 10%);
-  --bg: #102e2e;
-  --error-text: #ffb4c2;
+  --bg: var(--inverse-bg);
+  --error-text: var(--inverse-error-text);
 
   color: var(--antique-white);
 }
@@ -66,7 +66,7 @@
 
 .client-detail-page .client-detail-note {
   background: var(--antique-white);
-  border-color: #d8d8d2;
+  border-color: var(--stone);
   border-left-color: var(--deep-teal);
 
   --text: var(--deep-teal);
@@ -74,8 +74,8 @@
   --control-border: var(--deep-teal);
   --focus-ring: var(--royal-blue);
   --accent-bg: rgb(26 64 64 / 8%);
-  --bg: #ffffff;
-  --error-text: #b4233d;
+  --bg: var(--white);
+  --error-text: var(--danger);
 
   color: var(--deep-teal);
 }
@@ -98,6 +98,6 @@
 
 @media (prefers-color-scheme: light) {
   .client-detail-page .client-detail-note {
-    background: #ffffff;
+    background: var(--white);
   }
 }

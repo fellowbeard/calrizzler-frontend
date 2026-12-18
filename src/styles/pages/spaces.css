@@ -47,7 +47,7 @@
   border-radius: 12px;
 
   background: var(--purple);
-  color: #ffffff;
+  color: var(--white);
 
   font: inherit;
   font-weight: 700;
@@ -111,10 +111,10 @@
   padding: 14px 18px;
 
   border: 1px solid var(--border);
-  border-left: 5px solid var(--deep-teal);
+  border-left: 5px solid var(--card-accent);
   border-radius: 14px;
 
-  background: var(--surface);
+  background: var(--card-bg);
   color: var(--text-h);
 }
 

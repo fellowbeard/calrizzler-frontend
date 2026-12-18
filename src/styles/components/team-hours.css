@@ -289,9 +289,3 @@
     padding: 16px;
   }
 }
-
-@media (prefers-reduced-motion: reduce) {
-  .team-hours-chevron {
-    transition: none;
-  }
-}

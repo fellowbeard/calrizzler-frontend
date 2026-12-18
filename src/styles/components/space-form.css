@@ -17,7 +17,7 @@
   border: 1px solid var(--border);
   border-radius: 16px;
 
-  background: var(--surface);
+  background: var(--card-bg);
   color: var(--text);
 
   font-family: var(--sans);
@@ -168,7 +168,7 @@
 
 .space-form .space-form-primary {
   background: var(--purple);
-  color: #ffffff;
+  color: var(--white);
 }
 
 .space-form .space-form-primary:hover:not(:disabled) {
@@ -208,26 +208,6 @@
 .space-form :is(input, button):focus-visible {
   outline: 3px solid var(--focus-ring);
   outline-offset: 3px;
-}
-
-/* ---------------------------------------------------------
-   Spaces and Space Form — dark mode
---------------------------------------------------------- */
-
-@media (prefers-color-scheme: dark) {
-  .spaces-page .spaces-card,
-  .space-form {
-    background: var(--midnight-blue);
-    border-color: var(--royal-blue);
-  }
-
-  .spaces-page .spaces-card {
-    border-left-color: var(--antique-white);
-  }
-
-  .space-form .space-form-field input {
-    color-scheme: dark;
-  }
 }
 
 /* ---------------------------------------------------------
@@ -279,17 +259,6 @@
 
   .space-form .space-form-actions button {
     width: 100%;
-  }
-}
-
-/* ---------------------------------------------------------
-   Reduced motion
---------------------------------------------------------- */
-
-@media (prefers-reduced-motion: reduce) {
-  .spaces-page *,
-  .space-form * {
-    transition: none;
   }
 }
 

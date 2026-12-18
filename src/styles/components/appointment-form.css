@@ -36,7 +36,7 @@
   padding: 24px;
   border: 1px solid var(--border);
   border-radius: 16px;
-  background: var(--surface);
+  background: var(--card-bg);
 }
 
 .appointment-form .appointment-form-section h3,
@@ -290,21 +290,6 @@
   background: var(--accent-bg);
 }
 
-/* Dark mode */
-
-@media (prefers-color-scheme: dark) {
-  .appointment-form .appointment-form-section {
-    background: var(--midnight-blue);
-    border-color: var(--royal-blue);
-  }
-
-  .appointment-form input,
-  .appointment-form select,
-  .appointment-form textarea {
-    color-scheme: dark;
-  }
-}
-
 /* Responsive layout */
 
 @media (max-width: 600px) {
@@ -326,12 +311,6 @@
 
   .appointment-form .appointment-form-actions button {
     width: 100%;
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .appointment-form * {
-    transition: none;
   }
 }
 
@@ -368,13 +347,13 @@
   .appointment-new-client {
   background: var(--antique-white);
 
-  --bg: #ffffff;
+  --bg: var(--white);
   --text: var(--deep-teal);
   --text-h: var(--black);
   --control-border: var(--deep-teal);
-  --border: #d8d8d2;
+  --border: var(--stone);
   --focus-ring: var(--royal-blue);
-  --error-text: #b4233d;
+  --error-text: var(--danger);
 
   color: var(--deep-teal);
 }
@@ -391,12 +370,12 @@
   background: var(--purple);
   border-color: var(--purple);
 
-  --text: #ffffff;
-  --text-h: #ffffff;
+  --text: var(--white);
+  --text-h: var(--white);
   --control-border: var(--antique-white);
   --focus-ring: var(--yellow);
 
-  color: #ffffff;
+  color: var(--white);
 }
 
 .appointment-form .appointment-space-section.is-selected select {
@@ -416,10 +395,10 @@
   --text-h: var(--antique-white);
   --control-border: var(--antique-white);
   --focus-ring: var(--yellow);
-  --border: #739292;
-  --bg: #102e2e;
+  --border: var(--inverse-border);
+  --bg: var(--inverse-bg);
   --accent-bg: rgb(255 255 255 / 10%);
-  --error-text: #ffb4c2;
+  --error-text: var(--inverse-error-text);
 
   color: var(--antique-white);
 }
@@ -499,18 +478,12 @@
   color: var(--antique-white);
 }
 
-@media (prefers-reduced-motion: reduce) {
-  .appointment-form .appointment-duration-edit {
-    transition: none;
-  }
-}
-
 /* Manual duration override */
 
 .appointment-form
   .appointment-duration-section
   .appointment-duration-override {
-  background: #102e2e;
+  background: var(--inverse-bg);
   border-color: var(--border);
 }
 
@@ -549,16 +522,16 @@
 /* Optional notes — permanently white */
 
 .appointment-form .appointment-notes-section {
-  background: #ffffff;
-  border-color: #d8d8d2;
+  background: var(--white);
+  border-color: var(--stone);
 
   --text: var(--deep-teal);
   --text-h: var(--black);
   --control-border: var(--deep-teal);
   --focus-ring: var(--royal-blue);
-  --border: #d8d8d2;
+  --border: var(--stone);
   --bg: var(--antique-white);
-  --error-text: #b4233d;
+  --error-text: var(--danger);
 
   color: var(--deep-teal);
 }
@@ -570,7 +543,7 @@
 }
 
 .appointment-form .appointment-notes-section textarea::placeholder {
-  color: #526767;
+  color: var(--teal-muted);
   opacity: 1;
 }
 

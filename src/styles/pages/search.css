@@ -75,10 +75,10 @@
   padding: 20px 24px;
 
   border: 1px solid var(--border);
-  border-left: 5px solid var(--deep-teal);
+  border-left: 5px solid var(--card-accent);
   border-radius: 14px;
 
-  background: var(--surface);
+  background: var(--card-bg);
 }
 
 .search-filters h2,
@@ -134,8 +134,6 @@
 
   font: inherit;
   font-size: 0.95rem;
-
-  color-scheme: light;
 }
 
 .search-filter-actions {
@@ -304,10 +302,10 @@ border-color: var(--hot-pink);
   padding: 14px 18px;
 
   border: 1px solid var(--border);
-  border-left: 5px solid var(--deep-teal);
+  border-left: 5px solid var(--card-accent);
   border-radius: 14px;
 
-  background: var(--surface);
+  background: var(--card-bg);
   color: var(--text-h);
 
   text-decoration: none;
@@ -350,10 +348,10 @@ border-color: var(--hot-pink);
   min-width: 0;
 
   border: 1px solid var(--border);
-  border-left: 5px solid var(--deep-teal);
+  border-left: 5px solid var(--card-accent);
   border-radius: 14px;
 
-  background: var(--surface);
+  background: var(--card-bg);
 }
 
 .search-result-upcoming {
@@ -444,7 +442,7 @@ border-color: var(--hot-pink);
 }
 
 .search-service-price {
-  color: var(--deep-teal);
+  color: var(--success-text);
   font-weight: 700;
 }
 
@@ -519,14 +517,6 @@ border-color: var(--hot-pink);
 /* Dark mode */
 
 @media (prefers-color-scheme: dark) {
-  .search-filters,
-  .search-client-card,
-  .search-result-card {
-    border-color: var(--royal-blue);
-    border-left-color: var(--antique-white);
-
-    background: var(--midnight-blue);
-  }
 
   .search-result-upcoming {
     border-left-color: var(--purple);
@@ -534,15 +524,6 @@ border-color: var(--hot-pink);
 
   .search-client-avatar {
     border-color: var(--antique-white);
-  }
-
-  .search-service-price {
-    color: var(--yellow);
-  }
-
-  .search-filter-field input,
-  .search-filter-field select {
-    color-scheme: dark;
   }
 }
 
@@ -579,14 +560,6 @@ border-color: var(--hot-pink);
 
   .search-empty {
     padding: 28px 16px;
-  }
-}
-
-/* Reduced motion */
-
-@media (prefers-reduced-motion: reduce) {
-  .search-card-chevron {
-    transition: none;
   }
 }
 

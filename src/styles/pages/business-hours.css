@@ -71,10 +71,10 @@
   min-width: 0;
 
   border: 1px solid var(--border);
-  border-left: 5px solid var(--deep-teal);
+  border-left: 5px solid var(--card-accent);
   border-radius: 14px;
 
-  background: var(--surface);
+  background: var(--card-bg);
 }
 
 .business-hours-card-summary {
@@ -134,7 +134,7 @@
 }
 
 .business-hours-editor .business-hours-closed {
-  color: #a33f00;
+  color: var(--warning-text);
   font-weight: 500;
 }
 
@@ -361,7 +361,7 @@
   border: 1px solid var(--border);
   border-radius: 14px;
 
-  background: var(--surface);
+  background: var(--card-bg);
 }
 
 .business-hours-readonly-row {
@@ -390,7 +390,7 @@
 
   margin: 0;
 
-  color: var(--deep-teal);
+  color: var(--success-text);
 
   font-size: 1rem;
   font-weight: 700;
@@ -408,8 +408,8 @@
 
   border-radius: 50%;
 
-  background: var(--deep-teal);
-  color: var(--antique-white);
+  background: var(--success-badge-bg);
+  color: var(--success-badge-text);
 
   font-size: 1.1rem;
 }
@@ -444,34 +444,6 @@
 ):focus-visible {
   outline: 3px solid var(--focus-ring);
   outline-offset: 3px;
-}
-
-/* Dark mode */
-
-@media (prefers-color-scheme: dark) {
-  .business-hours-card,
-  .business-hours-readonly {
-    border-color: var(--royal-blue);
-
-    background: var(--midnight-blue);
-  }
-
-  .business-hours-card {
-    border-left-color: var(--antique-white);
-  }
-
-  .business-hours-editor .business-hours-closed {
-    color: var(--orange);
-  }
-
-  .business-hours-feedback-success {
-    color: var(--yellow);
-  }
-
-  .business-hours-feedback-success span {
-    background: var(--yellow);
-    color: var(--midnight-blue);
-  }
 }
 
 /* Onboarding */
@@ -530,14 +502,6 @@
   .business-hours-range-actions
     .business-hours-editor-button {
     width: 100%;
-  }
-}
-
-/* Reduced motion */
-
-@media (prefers-reduced-motion: reduce) {
-  .business-hours-chevron {
-    transition: none;
   }
 }
 

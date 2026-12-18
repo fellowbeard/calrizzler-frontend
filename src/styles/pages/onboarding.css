@@ -172,12 +172,6 @@
   }
 }
 
-@media (prefers-reduced-motion: reduce) {
-  .onboarding-page * {
-    transition: none !important;
-  }
-}
-
 .onboarding-step-content {
   border: 0;
   padding: 0;
@@ -215,7 +209,7 @@
 }
 
 .onboarding-logout button:hover:not(:disabled) {
-  color: #ff6b1a;
+  color: var(--orange);
 }
 
 .onboarding-logout button:disabled {

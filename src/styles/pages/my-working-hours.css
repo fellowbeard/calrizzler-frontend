@@ -23,7 +23,7 @@
   border: 1px solid var(--border);
   border-radius: 16px;
 
-  background: var(--surface);
+  background: var(--card-bg);
 }
 
 .working-hours-page .working-hours-section-title {
@@ -80,7 +80,7 @@
 
   --text: var(--antique-white);
   --text-h: var(--antique-white);
-  --border: #739292;
+  --border: var(--inverse-border);
 
   color: var(--antique-white);
 }
@@ -121,10 +121,10 @@
   min-width: 0;
 
   border: 1px solid var(--border);
-  border-left: 5px solid var(--deep-teal);
+  border-left: 5px solid var(--card-accent);
   border-radius: 14px;
 
-  background: var(--surface);
+  background: var(--card-bg);
 }
 
 .working-hours-page .working-hours-day-summary {
@@ -364,7 +364,7 @@
   border-radius: 12px;
 
   background: var(--purple);
-  color: #ffffff;
+  color: var(--white);
 
   font: inherit;
   font-size: 0.95rem;
@@ -397,7 +397,7 @@
   margin: 0 auto 0 0;
   padding: 0;
 
-  color: var(--deep-teal);
+  color: var(--success-text);
 
   font-size: 1rem;
   font-weight: 700;
@@ -415,8 +415,8 @@
 
   border-radius: 50%;
 
-  background: var(--deep-teal);
-  color: var(--antique-white);
+  background: var(--success-badge-bg);
+  color: var(--success-badge-text);
 
   font-size: 1.1rem;
   font-weight: 700;
@@ -462,31 +462,9 @@
 --------------------------------------------------------- */
 
 @media (prefers-color-scheme: dark) {
-  .working-hours-page .working-hours-section,
-  .working-hours-page .working-hours-day {
-    background: var(--midnight-blue);
-    border-color: var(--royal-blue);
-  }
-
-  .working-hours-page .working-hours-day {
-    border-left-color: var(--antique-white);
-  }
 
   .working-hours-page .working-hours-day-fields {
     border-top-color: var(--royal-blue);
-  }
-
-  .working-hours-page .working-hours-field select {
-    color-scheme: dark;
-  }
-
-  .working-hours-page .working-hours-success {
-    color: var(--yellow);
-  }
-
-  .working-hours-page .working-hours-success span {
-    background: var(--yellow);
-    color: var(--midnight-blue);
   }
 }
 
@@ -546,16 +524,6 @@
   .working-hours-page .working-hours-remove {
     grid-column: 2;
     justify-self: end;
-  }
-}
-
-/* ---------------------------------------------------------
-   Reduced motion
---------------------------------------------------------- */
-
-@media (prefers-reduced-motion: reduce) {
-  .working-hours-page * {
-    transition: none;
   }
 }
 

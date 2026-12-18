@@ -50,22 +50,3 @@
   border-color: var(--midnight-blue);
 }
 }
-
-@media (prefers-reduced-motion: reduce) {
-  :is(
-    .appointment-disclosure,
-    .client-directory-link,
-    .services-card,
-    .spaces-card,
-    .settings-directory-link,
-    .staff-card,
-    .working-hours-day,
-    .business-hours-card,
-    .client-detail-history-card,
-    .search-result-card,
-    .team-hours-panel,
-    .dashboard-client-card
-  ) {
-    transition: none;
-  }
-}

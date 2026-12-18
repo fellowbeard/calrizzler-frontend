@@ -274,11 +274,6 @@
 --------------------------------------------------------- */
 
 @media (prefers-reduced-motion: reduce) {
-  .dashboard-page .dashboard-action,
-  .dashboard-page .dashboard-client-card {
-    animation: none;
-    transition: none;
-  }
 
   .dashboard-page .dashboard-action:active {
     transform: none;
