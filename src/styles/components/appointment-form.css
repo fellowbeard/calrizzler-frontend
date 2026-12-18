@@ -210,16 +210,6 @@
   font-size: 0.85rem;
 }
 
-.appointment-form .appointment-service-total,
-.appointment-form .appointment-duration-summary {
-  padding: 12px 16px;
-  border-radius: 10px;
-  background: var(--midnight-blue);
-  color: var(--antique-white);
-  font-size: 0.9rem;
-  font-weight: 500;
-}
-
 /* Duration */
 
 .appointment-form .appointment-duration-fieldset legend {
@@ -308,11 +298,6 @@
     border-color: var(--royal-blue);
   }
 
-  .appointment-form .appointment-service-total,
-  .appointment-form .appointment-duration-summary {
-    background: var(--deep-teal);
-  }
-
   .appointment-form input,
   .appointment-form select,
   .appointment-form textarea {
@@ -398,13 +383,6 @@
   .appointment-client-section.is-selected
   .appointment-new-client input {
   color-scheme: light;
-}
-
-/* Service total — teal */
-
-.appointment-form .appointment-service-total {
-  background: var(--deep-teal);
-  color: var(--antique-white);
 }
 
 /* Selected space — purple */

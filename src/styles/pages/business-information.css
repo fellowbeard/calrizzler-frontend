@@ -86,11 +86,6 @@
   overflow-wrap: anywhere;
 }
 
-.business-field .business-name {
-  font-size: 1.15rem;
-  font-weight: 700;
-}
-
 .business-address-line {
   display: block;
 }
