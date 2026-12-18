@@ -1,4 +1,5 @@
 import { Link } from "react-router-dom";
+import { ChevronRightIcon } from "./icons.jsx";
 
 function SettingsIcon({ type }) {
   const paths = {
@@ -42,24 +43,6 @@ function SettingsIcon({ type }) {
       aria-hidden="true"
     >
       {paths[type]}
-    </svg>
-  );
-}
-
-function ChevronIcon() {
-  return (
-    <svg
-      width="22"
-      height="22"
-      viewBox="0 0 24 24"
-      fill="none"
-      stroke="currentColor"
-      strokeWidth="2.5"
-      strokeLinecap="round"
-      strokeLinejoin="round"
-      aria-hidden="true"
-    >
-      <path d="m9 18 6-6-6-6" />
     </svg>
   );
 }
@@ -126,7 +109,7 @@ export default function Settings({ currentUser }) {
                   </span>
 
                   <span className="settings-directory-chevron">
-                    <ChevronIcon />
+                    <ChevronRightIcon size={22} strokeWidth={2.5} />
                   </span>
                 </Link>
               </li>

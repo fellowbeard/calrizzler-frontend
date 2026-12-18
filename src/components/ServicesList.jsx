@@ -3,66 +3,13 @@ import { useEffect, useRef, useState } from "react";
 import { apiFetch } from "../utils/api.js";
 import { formatDuration } from "../utils/duration.js";
 import ServiceForm from "./forms/ServiceForm.jsx";
+import { ChevronDownIcon, EditIcon, PlusIcon } from "./icons.jsx";
 
 function formatPrice(price) {
   return new Intl.NumberFormat("en-US", {
     style: "currency",
     currency: "USD",
   }).format(Number(price));
-}
-
-function PlusIcon() {
-  return (
-    <svg
-      width="22"
-      height="22"
-      viewBox="0 0 24 24"
-      fill="none"
-      stroke="currentColor"
-      strokeWidth="2.5"
-      strokeLinecap="round"
-      aria-hidden="true"
-    >
-      <path d="M12 5v14M5 12h14" />
-    </svg>
-  );
-}
-
-function ChevronIcon({ expanded = false }) {
-  return (
-    <svg
-      width="20"
-      height="20"
-      viewBox="0 0 24 24"
-      fill="none"
-      stroke="currentColor"
-      strokeWidth="2"
-      strokeLinecap="round"
-      strokeLinejoin="round"
-      className={`services-chevron ${expanded ? "is-expanded" : ""}`}
-      aria-hidden="true"
-    >
-      <path d="m6 9 6 6 6-6" />
-    </svg>
-  );
-}
-
-function EditIcon() {
-  return (
-    <svg
-      width="18"
-      height="18"
-      viewBox="0 0 24 24"
-      fill="none"
-      stroke="currentColor"
-      strokeWidth="2"
-      strokeLinecap="round"
-      strokeLinejoin="round"
-      aria-hidden="true"
-    >
-      <path d="m16 3 5 5M4 15 16 3a2 2 0 0 1 3 0l2 2a2 2 0 0 1 0 3L9 20l-6 1z" />
-    </svg>
-  );
 }
 
 export default function ServicesList({ currentUser, onboarding = false, onComplete }) {
@@ -217,7 +164,7 @@ export default function ServicesList({ currentUser, onboarding = false, onComple
               "Cancel"
             ) : (
               <>
-                <PlusIcon />
+                <PlusIcon size={22} strokeWidth={2.5} />
                 New Service
               </>
             )}
@@ -278,7 +225,7 @@ export default function ServicesList({ currentUser, onboarding = false, onComple
                           </span>
                         </span>
 
-                        <ChevronIcon expanded={isExpanded} />
+                        <ChevronDownIcon className={`services-chevron ${isExpanded ? "is-expanded" : ""}`} />
                       </button>
 
                       {isOwner && (
@@ -287,7 +234,7 @@ export default function ServicesList({ currentUser, onboarding = false, onComple
                           className="services-secondary-button"
                           onClick={() => handleEditService(service)}
                         >
-                          <EditIcon />
+                          <EditIcon size={18} />
                           Edit
                         </button>
                       )}
@@ -323,7 +270,7 @@ export default function ServicesList({ currentUser, onboarding = false, onComple
 
                 <span className="services-archive-count">{archivedServices.length}</span>
 
-                <ChevronIcon expanded={showArchivedServices} />
+                <ChevronDownIcon className={`services-chevron ${showArchivedServices ? "is-expanded" : ""}`} />
               </button>
 
               <div id="archived-services-directory" className="services-archive-content" hidden={!showArchivedServices}>

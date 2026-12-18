@@ -3,6 +3,7 @@ import { useEffect, useRef, useState } from "react";
 import { apiFetch } from "../utils/api.js";
 
 import { DAYS, DEFAULT_RANGE, TIME_OPTIONS, formatRanges, normalizeTime, validateRanges } from "../utils/hours.js";
+import { ChevronDownIcon } from "./icons.jsx";
 
 function emptySchedule() {
   return DAYS.map((day) => ({
@@ -59,24 +60,6 @@ function describeDay(day, businessHours) {
   const inherited = businessHours.filter((record) => Number(record.day_of_week) === day.value);
 
   return inherited.length === 0 ? "Closed" : formatRanges(inherited);
-}
-
-function ChevronIcon() {
-  return (
-    <svg
-      width="22"
-      height="22"
-      viewBox="0 0 24 24"
-      fill="none"
-      stroke="currentColor"
-      strokeWidth="2.5"
-      strokeLinecap="round"
-      strokeLinejoin="round"
-      aria-hidden="true"
-    >
-      <path d="m6 9 6 6 6-6" />
-    </svg>
-  );
 }
 
 function TrashIcon() {
@@ -327,7 +310,7 @@ export default function MyWorkingHours({ currentUser }) {
                     </span>
 
                     <span className="working-hours-chevron">
-                      <ChevronIcon />
+                      <ChevronDownIcon size={22} strokeWidth={2.5} />
                     </span>
                   </summary>
 
