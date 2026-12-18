@@ -1,0 +1,100 @@
+/* =========================================================
+   Dashboard — Recent Clients Color Blocking
+========================================================= */
+
+.dashboard-page .dashboard-recent-clients-panel {
+  padding: 24px;
+
+  border: 1px solid var(--royal-blue);
+  border-radius: 16px;
+
+  background: var(--midnight-blue);
+  color: var(--antique-white);
+
+  --text: var(--antique-white);
+  --text-h: var(--antique-white);
+  --link-color: var(--yellow);
+  --focus-ring: var(--yellow);
+  --surface: var(--midnight-blue);
+  --border: var(--royal-blue);
+}
+
+/* Recent clients list */
+
+.dashboard-page .dashboard-recent-clients {
+  gap: 12px;
+
+  padding: 0;
+
+  border: 0;
+  border-radius: 0;
+
+  background: transparent;
+}
+
+.dashboard-page .dashboard-recent-clients li + li {
+  border-top: 0;
+}
+
+/* Individual client cards */
+
+.dashboard-page .dashboard-client-card {
+  border: 2px solid transparent;
+  border-radius: 12px;
+
+  background: var(--yellow);
+  color: var(--black);
+
+  transition: border-color 150ms ease;
+}
+
+.dashboard-page .dashboard-client-card > svg {
+  color: var(--midnight-blue);
+}
+
+/* Client avatars */
+
+.dashboard-page .dashboard-client-avatar {
+  background: var(--midnight-blue);
+  color: var(--yellow);
+}
+
+/* Keyboard accessibility */
+
+.dashboard-page .dashboard-client-card:focus-visible {
+  outline: 3px solid var(--midnight-blue);
+  outline-offset: -6px;
+}
+
+/* Responsive layout */
+
+@media (max-width: 600px) {
+  .dashboard-page .dashboard-recent-clients-panel {
+    padding: 16px;
+  }
+}
+
+/* Reduced motion */
+
+@media (prefers-reduced-motion: reduce) {
+  .dashboard-page .dashboard-client-card {
+    transition: none;
+  }
+}
+
+/* High contrast */
+
+@media (forced-colors: active) {
+  .dashboard-page .dashboard-recent-clients-panel,
+  .dashboard-page .dashboard-client-card {
+    border-color: ButtonText;
+  }
+
+  .dashboard-page .dashboard-client-avatar {
+    border: 1px solid CanvasText;
+  }
+
+  .dashboard-page .dashboard-client-card:focus-visible {
+    outline-color: Highlight;
+  }
+}

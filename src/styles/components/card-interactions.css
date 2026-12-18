@@ -1,0 +1,71 @@
+/* =========================================================
+   Universal Card Interactions
+========================================================= */
+
+:is(
+  .appointment-disclosure,
+  .client-directory-link,
+  .services-card,
+  .spaces-card,
+  .settings-directory-link,
+  .staff-card,
+  .working-hours-day,
+  .business-hours-card,
+  .client-detail-history-card,
+  .search-result-card,
+  .team-hours-panel
+) {
+  transition: border-color 150ms ease;
+}
+
+@media (hover: hover) {
+  :is(
+    .appointment-disclosure,
+    .client-directory-link,
+    .services-card,
+    .spaces-card,
+    .settings-directory-link,
+    .staff-card,
+    .working-hours-day,
+    .business-hours-card,
+    .client-detail-history-card,
+    .search-result-card
+  ):hover {
+    border-top-color: var(--link-color);
+    border-right-color: var(--link-color);
+    border-bottom-color: var(--link-color);
+  }
+
+  .team-hours-panel:hover {
+    border-color: var(--link-color);
+  }
+
+  .client-directory-link:hover,
+  .settings-directory-link:hover {
+    color: var(--text-h);
+    text-decoration: none;
+  }
+
+  .dashboard-page .dashboard-client-card:hover {
+  border-color: var(--midnight-blue);
+}
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :is(
+    .appointment-disclosure,
+    .client-directory-link,
+    .services-card,
+    .spaces-card,
+    .settings-directory-link,
+    .staff-card,
+    .working-hours-day,
+    .business-hours-card,
+    .client-detail-history-card,
+    .search-result-card,
+    .team-hours-panel,
+    .dashboard-client-card
+  ) {
+    transition: none;
+  }
+}

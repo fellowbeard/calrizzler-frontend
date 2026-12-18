@@ -101,7 +101,7 @@ export default function Settings({ currentUser }) {
   ];
 
   return (
-    <main className="settings-page flex flex-col gap-6 p-6 sm:p-8">
+    <main className="app-page settings-page">
       <header className="settings-page-header">
         <h1 className="m-0 text-3xl font-bold text-heading sm:text-4xl">Settings</h1>
 

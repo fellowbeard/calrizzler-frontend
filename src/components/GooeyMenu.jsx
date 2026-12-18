@@ -169,7 +169,7 @@ export default function GooeyMenu({ setCurrentUser, setCurrentAccount }) {
           "--menu-count": menuCount,
         }}
       >
-        <span id={titleId} className="visually-hidden">
+        <span id={titleId} className="sr-only">
           Main navigation
         </span>
 

@@ -1,0 +1,268 @@
+
+
+/* ---------------------------------------------------------
+   Page header
+--------------------------------------------------------- */
+
+.settings-page .settings-page-header {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.settings-page .settings-page-description {
+  margin: 0;
+
+  color: var(--text);
+
+  font-size: 0.9rem;
+  line-height: 1.6;
+}
+
+/* ---------------------------------------------------------
+   Settings directory
+--------------------------------------------------------- */
+
+.settings-page .settings-directory {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+
+  width: 100%;
+  min-width: 0;
+
+  margin: 0;
+  padding: 0;
+
+  list-style: none;
+}
+
+.settings-page .settings-directory > li {
+  min-width: 0;
+
+  margin: 0;
+  padding: 0;
+}
+
+/* ---------------------------------------------------------
+   Settings cards
+--------------------------------------------------------- */
+
+.settings-page .settings-directory-link {
+  box-sizing: border-box;
+
+  display: flex;
+  align-items: center;
+  gap: 18px;
+
+  width: 100%;
+  min-width: 0;
+  min-height: 100px;
+
+  padding: 20px;
+
+  border: 1px solid var(--border);
+  border-left: 5px solid var(--deep-teal);
+  border-radius: 14px;
+
+  background: var(--surface);
+  color: var(--text-h);
+
+  text-decoration: none;
+
+  transition:
+    border-color 150ms ease,
+    box-shadow 150ms ease;
+}
+
+.settings-page .settings-directory-link:visited {
+  color: var(--text-h);
+}
+
+/* ---------------------------------------------------------
+   Settings icons
+--------------------------------------------------------- */
+
+.settings-page .settings-directory-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+
+  width: 52px;
+  height: 52px;
+
+  border-radius: 12px;
+
+  color: var(--black);
+}
+
+.settings-page .settings-icon-profile {
+  background: var(--hot-pink);
+}
+
+.settings-page .settings-icon-hours {
+  background: var(--orange);
+}
+
+.settings-page .settings-icon-staff {
+  background: var(--purple);
+  color: #ffffff;
+}
+
+.settings-page .settings-icon-business {
+  background: var(--yellow);
+}
+
+/* ---------------------------------------------------------
+   Card content
+--------------------------------------------------------- */
+
+.settings-page .settings-directory-content {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  gap: 5px;
+
+  min-width: 0;
+}
+
+.settings-page .settings-directory-title {
+  color: var(--text-h);
+
+  font-size: 1.05rem;
+  font-weight: 700;
+  line-height: 1.4;
+
+  overflow-wrap: anywhere;
+}
+
+.settings-page .settings-directory-description {
+  color: var(--text);
+
+  font-size: 0.8rem;
+  font-weight: 400;
+  line-height: 1.6;
+
+  overflow-wrap: anywhere;
+}
+
+/* ---------------------------------------------------------
+   Navigation chevron
+--------------------------------------------------------- */
+
+.settings-page .settings-directory-chevron {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+
+  color: var(--link-color);
+}
+
+/* ---------------------------------------------------------
+   Keyboard accessibility
+--------------------------------------------------------- */
+
+.settings-page .settings-directory-link:focus-visible {
+  outline: 3px solid var(--focus-ring);
+  outline-offset: 3px;
+}
+
+/* ---------------------------------------------------------
+   Dark mode
+--------------------------------------------------------- */
+
+@media (prefers-color-scheme: dark) {
+  .settings-page .settings-directory-link {
+    background: var(--midnight-blue);
+
+    border-color: var(--royal-blue);
+    border-left-color: var(--antique-white);
+  }
+}
+
+/* ---------------------------------------------------------
+   Mobile layout
+--------------------------------------------------------- */
+
+@media (max-width: 600px) {
+
+  .settings-page .settings-directory-link {
+    gap: 12px;
+
+    min-height: 96px;
+    padding: 16px 12px;
+  }
+
+  .settings-page .settings-directory-icon {
+    width: 44px;
+    height: 44px;
+
+    border-radius: 10px;
+  }
+
+  .settings-page .settings-directory-icon svg {
+    width: 23px;
+    height: 23px;
+  }
+
+  .settings-page .settings-directory-title {
+    font-size: 1rem;
+  }
+
+  .settings-page .settings-directory-description {
+    font-size: 0.8rem;
+  }
+
+  .settings-page .settings-directory-chevron svg {
+    width: 18px;
+    height: 18px;
+  }
+}
+
+@media (max-width: 360px) {
+  .settings-page .settings-directory-link {
+    gap: 10px;
+  }
+
+  .settings-page .settings-directory-icon {
+    width: 40px;
+    height: 40px;
+  }
+}
+
+/* ---------------------------------------------------------
+   Reduced motion
+--------------------------------------------------------- */
+
+@media (prefers-reduced-motion: reduce) {
+  .settings-page .settings-directory-link {
+    transition: none;
+  }
+}
+
+/* ---------------------------------------------------------
+   Forced colors / high contrast mode
+--------------------------------------------------------- */
+
+@media (forced-colors: active) {
+  .settings-page .settings-directory-link {
+    border-color: ButtonText;
+  }
+
+  .settings-page .settings-directory-icon {
+    border: 1px solid CanvasText;
+
+    background: Canvas;
+    color: CanvasText;
+  }
+
+  .settings-page .settings-directory-chevron {
+    color: LinkText;
+  }
+
+  .settings-page .settings-directory-link:focus-visible {
+    outline-color: Highlight;
+  }
+}

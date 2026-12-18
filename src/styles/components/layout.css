@@ -1,0 +1,61 @@
+/*
+ * .app-page: the outer <main>/<section> of every signed-in page.
+ *
+ * Owns page padding, the vertical rhythm between sections, and the space
+ * reserved for the fixed GooeyMenu. Pages must NOT set their own padding
+ * or add Tailwind padding utilities to the page root (a utility would
+ * beat the menu clearance and put content under the menu). To change a
+ * page's spacing, override the custom properties instead:
+ *
+ *   .dashboard-page { --page-gap: 2rem; --page-padding-inline: 1rem; }
+ */
+
+.app-page {
+  --page-gap: 1.5rem;
+  --page-padding-block: 1.5rem;
+  --page-padding-inline: 1.5rem;
+
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  gap: var(--page-gap);
+
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
+  padding: var(--page-padding-block) var(--page-padding-inline);
+
+  color: var(--text);
+  font-family: var(--sans);
+  letter-spacing: normal;
+  text-align: left;
+}
+
+@media (min-width: 640px) {
+  .app-page {
+    --page-padding-block: 2rem;
+    --page-padding-inline: 2rem;
+  }
+}
+
+/* GooeyMenu clearance ------------------------------------------------- */
+
+/* Narrow desktop: the menu sits beside the content, so indent from the left. */
+@media (min-width: 1024px) and (max-width: 1320px) {
+  .app-page {
+    padding-inline: var(--nav-clearance-inline) 32px;
+  }
+}
+
+/* Tablet and below: the menu sits above the content. */
+@media (max-width: 1023px) {
+  .app-page {
+    padding-top: var(--nav-clearance-block);
+  }
+}
+
+@media (max-width: 600px) {
+  .app-page {
+    padding-inline: 16px;
+  }
+}

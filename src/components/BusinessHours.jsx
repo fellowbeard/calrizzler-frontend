@@ -292,7 +292,7 @@ export default function BusinessHours({ currentUser, onboarding = false, onCompl
 
   const pageClassName = onboarding
     ? "business-hours-editor business-hours-onboarding"
-    : "business-hours-editor flex flex-col gap-6 p-6 sm:p-8";
+    : "app-page business-hours-editor";
 
   const Heading = onboarding ? "h2" : "h1";
 

@@ -261,7 +261,7 @@ export default function MyWorkingHours({ currentUser }) {
 
   if (!canEdit) {
     return (
-      <main className="working-hours-page flex flex-col gap-6 p-6 sm:p-8">
+      <main className="app-page working-hours-page">
         <p>You do not have permission to manage working hours.</p>
       </main>
     );
@@ -269,14 +269,14 @@ export default function MyWorkingHours({ currentUser }) {
 
   if (isLoading) {
     return (
-      <main className="working-hours-page flex flex-col gap-6 p-6 sm:p-8">
+      <main className="app-page working-hours-page">
         <p role="status">Loading working hours...</p>
       </main>
     );
   }
 
   return (
-    <main className="working-hours-page flex flex-col gap-6 p-6 sm:p-8">
+    <main className="app-page working-hours-page">
       <h1 className="m-0 text-3xl font-bold text-heading sm:text-4xl">My Working Hours</h1>
 
       {!hasLoaded ? (

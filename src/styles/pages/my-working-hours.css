@@ -1,0 +1,591 @@
+
+
+.working-hours-page *,
+.working-hours-page *::before,
+.working-hours-page *::after {
+  box-sizing: border-box;
+}
+
+/* ---------------------------------------------------------
+   Current weekly schedule
+--------------------------------------------------------- */
+
+.working-hours-page .working-hours-section {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+
+  width: 100%;
+  min-width: 0;
+
+  padding: 24px;
+
+  border: 1px solid var(--border);
+  border-radius: 16px;
+
+  background: var(--surface);
+}
+
+.working-hours-page .working-hours-section-title {
+  margin: 0;
+
+  color: var(--text-h);
+
+  font-size: 1.2rem;
+  font-weight: 700;
+  line-height: 1.4;
+}
+
+.working-hours-page .working-hours-summary {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+
+  margin: 0;
+  padding: 0;
+}
+
+.working-hours-page .working-hours-summary-row {
+  display: grid;
+  grid-template-columns: minmax(100px, 1fr) minmax(0, 2fr);
+  align-items: start;
+  gap: 16px;
+
+  font-size: 0.9rem;
+  line-height: 1.6;
+}
+
+.working-hours-page .working-hours-summary-row dt {
+  color: var(--text-h);
+  font-weight: 500;
+}
+
+.working-hours-page .working-hours-summary-row dd {
+  margin: 0;
+
+  text-align: right;
+  overflow-wrap: anywhere;
+}
+
+.working-hours-page .working-hours-inherited {
+  font-size: 0.8rem;
+}
+
+/* Current Weekly Schedule — always deep teal */
+
+.working-hours-page
+  .working-hours-section[aria-labelledby="weekly-schedule-heading"] {
+  background: var(--deep-teal);
+  border-color: var(--deep-teal);
+
+  --text: var(--antique-white);
+  --text-h: var(--antique-white);
+  --border: #739292;
+
+  color: var(--antique-white);
+}
+
+.working-hours-page
+  .working-hours-section[aria-labelledby="weekly-schedule-heading"]
+  :is(h2, dt, dd, .working-hours-inherited) {
+  color: var(--antique-white);
+}
+
+/* ---------------------------------------------------------
+   Edit working hours
+--------------------------------------------------------- */
+
+.working-hours-page .working-hours-form {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+
+  width: 100%;
+  min-width: 0;
+
+  margin: 0;
+}
+
+.working-hours-page .working-hours-days {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+/* ---------------------------------------------------------
+   Collapsible day cards
+--------------------------------------------------------- */
+
+.working-hours-page .working-hours-day {
+  width: 100%;
+  min-width: 0;
+
+  border: 1px solid var(--border);
+  border-left: 5px solid var(--deep-teal);
+  border-radius: 14px;
+
+  background: var(--surface);
+}
+
+.working-hours-page .working-hours-day-summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+
+  min-height: 88px;
+
+  padding: 18px 24px;
+
+  border-radius: 10px;
+
+  list-style: none;
+  cursor: pointer;
+}
+
+.working-hours-page
+  .working-hours-day-summary::-webkit-details-marker {
+  display: none;
+}
+
+.working-hours-page .working-hours-day-summary::marker {
+  content: "";
+}
+
+.working-hours-page .working-hours-day-content {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  gap: 6px;
+
+  min-width: 0;
+}
+
+.working-hours-page .working-hours-day-title {
+  color: var(--text-h);
+
+  font-size: 1rem;
+  font-weight: 700;
+}
+
+.working-hours-page .working-hours-day-description {
+  color: var(--text);
+
+  font-size: 0.85rem;
+  line-height: 1.5;
+
+  overflow-wrap: anywhere;
+}
+
+.working-hours-page .working-hours-chevron {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+
+  color: var(--link-color);
+
+  transition: transform 150ms ease;
+}
+
+.working-hours-page
+  .working-hours-day[open]
+  .working-hours-chevron {
+  transform: rotate(180deg);
+}
+
+/* ---------------------------------------------------------
+   Expanded day fields
+--------------------------------------------------------- */
+
+.working-hours-page .working-hours-day-fields {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+
+  min-width: 0;
+
+  margin: 0;
+  padding: 20px 24px 24px;
+
+  border: 0;
+  border-top: 1px solid var(--border);
+}
+
+.working-hours-page .working-hours-field {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+
+  width: 100%;
+  min-width: 0;
+}
+
+.working-hours-page .working-hours-field > label {
+  margin: 0;
+
+  color: var(--text-h);
+
+  font-size: 0.9rem;
+  font-weight: 500;
+}
+
+.working-hours-page .working-hours-field select {
+  display: block;
+
+  width: 100%;
+  min-width: 0;
+  min-height: 48px;
+
+  margin: 0;
+  padding: 12px 14px;
+
+  border: 1px solid var(--control-border);
+  border-radius: 10px;
+
+  background: var(--bg);
+  color: var(--text-h);
+
+  font: inherit;
+  font-size: 1rem;
+}
+
+.working-hours-page .working-hours-hint {
+  margin: 0;
+
+  color: var(--text);
+
+  font-size: 0.85rem;
+  line-height: 1.6;
+}
+
+/* ---------------------------------------------------------
+   Custom time ranges
+--------------------------------------------------------- */
+
+.working-hours-page .working-hours-ranges {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.working-hours-page .working-hours-range {
+  display: grid;
+  grid-template-columns:
+    minmax(0, 1fr)
+    minmax(0, 1fr)
+    48px;
+
+  align-items: end;
+  gap: 12px;
+}
+
+.working-hours-page .working-hours-remove {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+
+  width: 48px;
+  height: 48px;
+
+  margin: 0;
+  padding: 0;
+
+  border: 1px solid var(--error-text);
+  border-radius: 10px;
+
+  background: transparent;
+  color: var(--error-text);
+
+  cursor: pointer;
+}
+
+.working-hours-page .working-hours-remove:hover:not(:disabled) {
+  background: var(--error-text);
+  color: var(--bg);
+}
+
+.working-hours-page .working-hours-add {
+  display: inline-flex;
+  align-items: center;
+  align-self: flex-start;
+  justify-content: center;
+  gap: 8px;
+
+  min-height: 44px;
+
+  margin: 0;
+  padding: 10px 16px;
+
+  border: 1px solid var(--control-border);
+  border-radius: 10px;
+
+  background: transparent;
+  color: var(--text-h);
+
+  font: inherit;
+  font-size: 0.85rem;
+  font-weight: 500;
+
+  cursor: pointer;
+}
+
+.working-hours-page .working-hours-add span {
+  font-size: 1.2rem;
+  line-height: 1;
+}
+
+.working-hours-page .working-hours-add:hover:not(:disabled) {
+  border-color: var(--link-color);
+  color: var(--link-color);
+}
+
+/* ---------------------------------------------------------
+   Save button
+--------------------------------------------------------- */
+
+.working-hours-page .working-hours-actions {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  flex-wrap: wrap;
+  gap: 16px;
+
+  padding-top: 4px;
+}
+
+.working-hours-page .working-hours-primary {
+  min-height: 48px;
+
+  margin: 0;
+  padding: 12px 20px;
+
+  border: 2px solid transparent;
+  border-radius: 12px;
+
+  background: var(--purple);
+  color: #ffffff;
+
+  font: inherit;
+  font-size: 0.95rem;
+  font-weight: 700;
+
+  cursor: pointer;
+
+  transition: box-shadow 150ms ease;
+}
+
+.working-hours-page
+  .working-hours-primary:hover:not(:disabled) {
+  box-shadow: 0 0 0 2px var(--text-h);
+}
+
+.working-hours-page :is(button, select):disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+/* ---------------------------------------------------------
+   Success feedback
+--------------------------------------------------------- */
+
+.working-hours-page .working-hours-success {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+
+  margin: 0 auto 0 0;
+  padding: 0;
+
+  color: var(--deep-teal);
+
+  font-size: 1rem;
+  font-weight: 700;
+  line-height: 1.5;
+}
+
+.working-hours-page .working-hours-success span {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+
+  width: 30px;
+  height: 30px;
+
+  border-radius: 50%;
+
+  background: var(--deep-teal);
+  color: var(--antique-white);
+
+  font-size: 1.1rem;
+  font-weight: 700;
+}
+
+/* ---------------------------------------------------------
+   Errors
+--------------------------------------------------------- */
+
+.working-hours-page .working-hours-error {
+  margin: 0;
+  padding: 12px 14px;
+
+  border: 1px solid var(--error-text);
+  border-radius: 10px;
+
+  background: var(--bg);
+  color: var(--error-text);
+
+  font-size: 0.9rem;
+  line-height: 1.6;
+
+  overflow-wrap: anywhere;
+}
+
+/* ---------------------------------------------------------
+   Keyboard accessibility
+--------------------------------------------------------- */
+
+.working-hours-page
+  :is(summary, button, select):focus-visible {
+  outline: 3px solid var(--focus-ring);
+  outline-offset: 3px;
+}
+
+.working-hours-page
+  .working-hours-day-summary:focus-visible {
+  outline-offset: -4px;
+}
+
+/* ---------------------------------------------------------
+   Dark mode
+--------------------------------------------------------- */
+
+@media (prefers-color-scheme: dark) {
+  .working-hours-page .working-hours-section,
+  .working-hours-page .working-hours-day {
+    background: var(--midnight-blue);
+    border-color: var(--royal-blue);
+  }
+
+  .working-hours-page .working-hours-day {
+    border-left-color: var(--antique-white);
+  }
+
+  .working-hours-page .working-hours-day-fields {
+    border-top-color: var(--royal-blue);
+  }
+
+  .working-hours-page .working-hours-field select {
+    color-scheme: dark;
+  }
+
+  .working-hours-page .working-hours-success {
+    color: var(--yellow);
+  }
+
+  .working-hours-page .working-hours-success span {
+    background: var(--yellow);
+    color: var(--midnight-blue);
+  }
+}
+
+/* ---------------------------------------------------------
+   Mobile layout
+--------------------------------------------------------- */
+
+@media (max-width: 600px) {
+
+  .working-hours-page .working-hours-section {
+    padding: 16px;
+  }
+
+  .working-hours-page .working-hours-summary-row {
+    grid-template-columns: 90px minmax(0, 1fr);
+    gap: 12px;
+
+    font-size: 0.85rem;
+  }
+
+  .working-hours-page .working-hours-day-summary {
+    min-height: 80px;
+
+    padding: 16px;
+  }
+
+  .working-hours-page .working-hours-day-fields {
+    padding: 16px;
+  }
+
+  .working-hours-page .working-hours-range {
+    gap: 8px;
+  }
+
+  .working-hours-page .working-hours-field select {
+    padding-inline: 8px;
+
+    font-size: 0.9rem;
+  }
+
+  .working-hours-page .working-hours-primary {
+    width: 100%;
+  }
+
+  .working-hours-page .working-hours-success {
+    width: 100%;
+
+    margin: 0;
+  }
+}
+
+@media (max-width: 400px) {
+  .working-hours-page .working-hours-range {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .working-hours-page .working-hours-remove {
+    grid-column: 2;
+    justify-self: end;
+  }
+}
+
+/* ---------------------------------------------------------
+   Reduced motion
+--------------------------------------------------------- */
+
+@media (prefers-reduced-motion: reduce) {
+  .working-hours-page * {
+    transition: none;
+  }
+}
+
+/* ---------------------------------------------------------
+   Forced colors / high contrast mode
+--------------------------------------------------------- */
+
+@media (forced-colors: active) {
+  .working-hours-page
+    :is(
+      .working-hours-section,
+      .working-hours-day,
+      .working-hours-day-fields,
+      .working-hours-primary,
+      .working-hours-add,
+      .working-hours-remove,
+      select
+    ) {
+    border-color: ButtonText;
+  }
+
+  .working-hours-page .working-hours-success span {
+    border: 1px solid CanvasText;
+
+    background: Canvas;
+    color: CanvasText;
+  }
+
+  .working-hours-page
+    :is(summary, button, select):focus-visible {
+    outline-color: Highlight;
+  }
+}

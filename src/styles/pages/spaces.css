@@ -1,0 +1,215 @@
+/* =========================================================
+   Spaces page
+========================================================= */
+
+.spaces-page {
+  box-sizing: border-box;
+
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
+
+  font-family: var(--sans);
+  letter-spacing: normal;
+  text-align: left;
+
+  color: var(--text);
+}
+
+.spaces-page-onboarding {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.spaces-page-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 20px;
+}
+
+/* ---------------------------------------------------------
+   New space action
+--------------------------------------------------------- */
+
+.spaces-page .spaces-new-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+
+  min-height: 52px;
+  padding: 12px 20px;
+
+  border: 2px solid transparent;
+  border-radius: 12px;
+
+  background: var(--purple);
+  color: #ffffff;
+
+  font: inherit;
+  font-weight: 700;
+
+  cursor: pointer;
+  transition: box-shadow 150ms ease;
+}
+
+.spaces-page .spaces-new-button:hover {
+  box-shadow: 0 0 0 2px var(--text-h);
+}
+
+.spaces-page svg {
+  flex-shrink: 0;
+}
+
+/* ---------------------------------------------------------
+   Space count and directory
+--------------------------------------------------------- */
+
+.spaces-page .spaces-count {
+  margin: 0;
+
+  color: var(--text);
+
+  font-size: 0.85rem;
+  font-weight: 500;
+}
+
+.spaces-page .spaces-directory {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+
+  width: 100%;
+  min-width: 0;
+
+  margin: 0;
+  padding: 0;
+
+  list-style: none;
+}
+
+/* ---------------------------------------------------------
+   Space cards
+--------------------------------------------------------- */
+
+.spaces-page .spaces-card {
+  box-sizing: border-box;
+
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+
+  width: 100%;
+  min-width: 0;
+  min-height: 76px;
+
+  margin: 0;
+  padding: 14px 18px;
+
+  border: 1px solid var(--border);
+  border-left: 5px solid var(--deep-teal);
+  border-radius: 14px;
+
+  background: var(--surface);
+  color: var(--text-h);
+}
+
+.spaces-page .spaces-card-title {
+  flex: 1;
+
+  min-width: 0;
+
+  color: var(--text-h);
+
+  font-size: 1rem;
+  font-weight: 700;
+  line-height: 1.5;
+
+  overflow-wrap: anywhere;
+}
+
+/* ---------------------------------------------------------
+   Edit button
+--------------------------------------------------------- */
+
+.spaces-page .spaces-edit-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  gap: 8px;
+
+  min-height: 44px;
+  padding: 10px 14px;
+
+  border: 1px solid var(--control-border);
+  border-radius: 10px;
+
+  background: transparent;
+  color: var(--text-h);
+
+  font: inherit;
+  font-size: 0.85rem;
+  font-weight: 500;
+
+  cursor: pointer;
+}
+
+.spaces-page .spaces-edit-button:hover {
+  background: var(--accent-bg);
+}
+
+/* ---------------------------------------------------------
+   Loading, empty and error states
+--------------------------------------------------------- */
+
+.spaces-page .spaces-loading {
+  margin: 0;
+
+  color: var(--text);
+}
+
+.spaces-page .spaces-empty {
+  padding: 32px 20px;
+
+  border: 1px solid var(--border);
+  border-radius: 14px;
+
+  background: var(--surface);
+  color: var(--text);
+
+  text-align: center;
+}
+
+.spaces-page .spaces-empty p {
+  margin: 0;
+}
+
+.spaces-page .spaces-error {
+  margin: 0;
+  padding: 14px 16px;
+
+  border: 1px solid var(--error-text);
+  border-radius: 10px;
+
+  color: var(--error-text);
+
+  overflow-wrap: anywhere;
+}
+
+/* ---------------------------------------------------------
+   Keyboard accessibility
+--------------------------------------------------------- */
+
+.spaces-page
+  :is(
+    .spaces-new-button,
+    .spaces-edit-button
+  ):focus-visible {
+  outline: 3px solid var(--focus-ring);
+  outline-offset: 3px;
+}

@@ -119,7 +119,7 @@ export default function ResourcesList({ currentUser, onboarding = false, onCompl
 
   return (
     <Container
-      className={onboarding ? "spaces-page spaces-page-onboarding" : "spaces-page flex flex-col gap-6 p-6 sm:p-8"}
+      className={onboarding ? "spaces-page spaces-page-onboarding" : "app-page spaces-page"}
     >
       <header className="spaces-page-header">
         {!onboarding && <h1 className="m-0 text-3xl font-bold text-heading sm:text-4xl">Spaces</h1>}

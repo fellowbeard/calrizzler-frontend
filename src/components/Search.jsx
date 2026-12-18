@@ -200,7 +200,7 @@ export default function Search({ currentAccount }) {
   }
 
   return (
-    <main className="search-page flex flex-col gap-6 p-6 sm:p-8">
+    <main className="app-page search-page">
       <h1>Search</h1>
 
       {/* Universal search input */}

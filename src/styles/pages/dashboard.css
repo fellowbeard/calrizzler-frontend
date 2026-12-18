@@ -1,0 +1,320 @@
+/* =========================================================
+   Dashboard (components/UserDashboard.jsx)
+========================================================= */
+
+/* Page spacing: see .app-page in components/layout.css. */
+.dashboard-page {
+  --page-gap: 2rem;
+  --page-padding-block: 1.5rem;
+  --page-padding-inline: 1rem;
+}
+
+@media (min-width: 640px) {
+  .dashboard-page {
+    --page-padding-inline: 1.5rem;
+  }
+}
+
+@media (min-width: 1024px) {
+  .dashboard-page {
+    --page-gap: 2.5rem;
+    --page-padding-block: 2.5rem;
+    --page-padding-inline: 2.5rem;
+  }
+}
+
+.dashboard-header,
+.dashboard-action,
+.dashboard-client-card,
+.dashboard-client-avatar,
+.dashboard-recent-clients {
+  box-sizing: border-box;
+}
+
+/* ---------------------------------------------------------
+   Dashboard quick actions
+--------------------------------------------------------- */
+
+.dashboard-page .dashboard-action {
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 14px;
+
+  width: 100%;
+  min-height: 64px;
+  padding: 16px 20px;
+
+  border: 2px solid transparent;
+  border-radius: 12px;
+
+  color: var(--black);
+
+  font: inherit;
+  font-weight: 700;
+  text-align: left;
+
+  cursor: pointer;
+
+  transition:
+    box-shadow 150ms ease,
+    transform 150ms ease;
+}
+
+.dashboard-page .dashboard-action svg {
+  flex-shrink: 0;
+}
+
+.dashboard-page .dashboard-action-appointment {
+  background: var(--hot-pink);
+}
+
+.dashboard-page .dashboard-action-client {
+  background: var(--yellow);
+}
+
+.dashboard-page .dashboard-action:hover {
+  box-shadow: 0 0 0 2px var(--antique-white);
+}
+
+.dashboard-page .dashboard-action:active {
+  transform: scale(0.98);
+}
+
+/* ---------------------------------------------------------
+   Calendar container
+   Preserve existing calendar implementation.
+--------------------------------------------------------- */
+
+.dashboard-page .dashboard-calendar {
+  min-width: 0;
+  max-width: 100%;
+  overflow-x: auto;
+}
+
+/* ---------------------------------------------------------
+   Team hours
+--------------------------------------------------------- */
+
+.dashboard-page .team-hours {
+  margin: 0;
+}
+
+.dashboard-page .team-hours h2 {
+  margin: 0 0 8px;
+  font-size: 1.5rem;
+  font-weight: 700;
+}
+
+.dashboard-page .team-hours > p {
+  margin-bottom: 1.25rem;
+}
+
+.dashboard-page .team-hours-grid {
+  gap: 1rem;
+}
+
+.dashboard-page .team-hours-card {
+  padding: 1.25rem;
+  border-radius: 16px;
+  background: var(--surface);
+}
+
+.dashboard-page .team-hours-card h3 {
+  margin-bottom: 1rem;
+  font-weight: 700;
+}
+
+.dashboard-page .team-hours-closed {
+  color: var(--error-text);
+  font-weight: 500;
+}
+
+/* ---------------------------------------------------------
+   Recent clients
+--------------------------------------------------------- */
+
+.dashboard-page .dashboard-recent-clients {
+  display: flex;
+  flex-direction: column;
+
+  width: 100%;
+  margin: 0;
+  padding: 0;
+
+  list-style: none;
+
+  border: 1px solid var(--border);
+  border-radius: 16px;
+
+  background: var(--surface);
+}
+
+.dashboard-page .dashboard-recent-clients li {
+  margin: 0;
+  padding: 0;
+}
+
+.dashboard-page .dashboard-recent-clients li + li {
+  border-top: 1px solid var(--border);
+}
+
+.dashboard-page .dashboard-client-card {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+
+  width: 100%;
+  min-width: 0;
+  min-height: 76px;
+  padding: 14px 20px;
+
+  border: 0;
+  border-radius: 12px;
+
+  background: transparent;
+  color: var(--text-h);
+
+  font: inherit;
+  text-align: left;
+
+  cursor: pointer;
+  transition: background-color 150ms ease;
+}
+
+.dashboard-page .dashboard-client-avatar {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+
+  width: 44px;
+  height: 44px;
+
+  border-radius: 50%;
+
+  color: var(--black);
+  font-size: 0.85rem;
+  font-weight: 700;
+}
+
+/* ---------------------------------------------------------
+   Dashboard text links
+--------------------------------------------------------- */
+
+.dashboard-page .dashboard-text-link {
+  display: inline-flex;
+  align-items: center;
+
+  min-height: 44px;
+  padding: 4px 0;
+
+  border: 0;
+  background: transparent;
+
+  color: var(--link-color);
+
+  font: inherit;
+  font-size: 0.9rem;
+  font-weight: 500;
+
+  text-decoration: underline;
+  text-underline-offset: 4px;
+
+  cursor: pointer;
+}
+
+.dashboard-page .dashboard-text-link:hover {
+  text-decoration-thickness: 2px;
+}
+
+/* ---------------------------------------------------------
+   Dashboard keyboard accessibility
+--------------------------------------------------------- */
+
+.dashboard-page
+  :is(
+    .dashboard-action,
+    .dashboard-client-card,
+    .dashboard-text-link
+  ):focus-visible {
+  outline: 3px solid var(--focus-ring);
+  outline-offset: 4px;
+}
+
+.dashboard-page .dashboard-header .dashboard-action:focus-visible {
+  outline-color: var(--antique-white);
+}
+
+.dashboard-page .dashboard-client-card:focus-visible {
+  outline-offset: -4px;
+}
+
+/* ---------------------------------------------------------
+   Dashboard responsive layout
+--------------------------------------------------------- */
+
+@media (max-width: 600px) {
+  .dashboard-page .team-hours-card {
+    padding: 1rem;
+  }
+
+  .dashboard-page .dashboard-client-card {
+    padding: 12px 14px;
+    gap: 12px;
+  }
+
+  .dashboard-page .dashboard-action {
+    padding: 14px 16px;
+  }
+}
+
+/* ---------------------------------------------------------
+   Dashboard reduced motion
+--------------------------------------------------------- */
+
+@media (prefers-reduced-motion: reduce) {
+  .dashboard-page .dashboard-action,
+  .dashboard-page .dashboard-client-card {
+    animation: none;
+    transition: none;
+  }
+
+  .dashboard-page .dashboard-action:active {
+    transform: none;
+  }
+}
+
+/* ---------------------------------------------------------
+   Dashboard forced colors
+--------------------------------------------------------- */
+
+@media (forced-colors: active) {
+  .dashboard-page .dashboard-action,
+  .dashboard-page .dashboard-client-card {
+    border: 1px solid ButtonText;
+  }
+
+  .dashboard-page .dashboard-client-avatar {
+    border: 1px solid CanvasText;
+  }
+
+  .dashboard-page
+    :is(
+      .dashboard-action,
+      .dashboard-client-card,
+      .dashboard-text-link
+    ):focus-visible {
+    outline-color: Highlight;
+  }
+}
+
+@media (max-width: 600px) {
+  .dashboard-page {
+    --page-gap: 24px;
+  }
+
+  .dashboard-header {
+    padding: 24px;
+  }
+}

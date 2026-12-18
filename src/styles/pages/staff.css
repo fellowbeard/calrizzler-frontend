@@ -1,0 +1,618 @@
+/* =========================================================
+   Staff Management
+========================================================= */
+
+.invite-user {
+  box-sizing: border-box;
+
+  width: 100%;
+  min-width: 0;
+
+  color: var(--text);
+
+  text-align: left;
+  letter-spacing: normal;
+}
+
+.staff-page *,
+.staff-page *::before,
+.staff-page *::after,
+.invite-user *,
+.invite-user *::before,
+.invite-user *::after {
+  box-sizing: border-box;
+}
+
+/* ---------------------------------------------------------
+   Invite Staff
+--------------------------------------------------------- */
+
+.invite-user {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+
+  padding: 24px;
+
+  border: 1px solid var(--border);
+  border-radius: 16px;
+
+  background: var(--surface);
+}
+
+.invite-user.invite-user-onboarding {
+  padding: 0;
+
+  border: 0;
+
+  background: transparent;
+}
+
+.invite-user .invite-user-title,
+.staff-page .staff-directory-header h2 {
+  margin: 0;
+
+  color: var(--text-h);
+
+  font-size: 1.2rem;
+  font-weight: 700;
+  line-height: 1.4;
+}
+
+.invite-user .invite-user-form {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+
+  width: 100%;
+
+  margin: 0;
+}
+
+.invite-user .invite-user-field {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+
+  min-width: 0;
+}
+
+.invite-user .invite-user-field label,
+.staff-page .staff-role label,
+.staff-page .staff-role-label {
+  margin: 0;
+
+  color: var(--text-h);
+
+  font-size: 0.9rem;
+  font-weight: 500;
+}
+
+.invite-user .invite-user-field input,
+.staff-page .staff-role select {
+  display: block;
+
+  width: 100%;
+  min-width: 0;
+  min-height: 48px;
+
+  margin: 0;
+  padding: 12px 14px;
+
+  border: 1px solid var(--control-border);
+  border-radius: 10px;
+
+  background: var(--bg);
+  color: var(--text-h);
+
+  font: inherit;
+  font-size: 1rem;
+}
+
+.invite-user .invite-user-field input::placeholder {
+  color: var(--text);
+  opacity: 0.7;
+}
+
+.invite-user .invite-user-actions {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  flex-wrap: wrap;
+  gap: 16px;
+}
+
+/* ---------------------------------------------------------
+   Primary buttons
+--------------------------------------------------------- */
+
+.invite-user .invite-user-primary,
+.staff-page .staff-activate {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+
+  min-height: 48px;
+
+  margin: 0;
+  padding: 12px 20px;
+
+  border: 2px solid transparent;
+  border-radius: 12px;
+
+  background: var(--yellow);
+  color: var(--black);
+
+  font: inherit;
+  font-size: 0.9rem;
+  font-weight: 700;
+
+  cursor: pointer;
+
+  transition: box-shadow 150ms ease;
+}
+
+.invite-user .invite-user-primary:hover:not(:disabled),
+.staff-page .staff-activate:hover:not(:disabled) {
+  box-shadow: 0 0 0 2px var(--text-h);
+}
+
+/* ---------------------------------------------------------
+   Staff directory
+--------------------------------------------------------- */
+
+.staff-page .staff-directory {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+
+  min-width: 0;
+}
+
+.staff-page .staff-directory-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.staff-page .staff-count {
+  color: var(--text);
+
+  font-size: 0.85rem;
+}
+
+.staff-page .staff-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+
+  margin: 0;
+  padding: 0;
+
+  list-style: none;
+}
+
+.staff-page .staff-card {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+
+  min-width: 0;
+
+  padding: 20px 24px;
+
+  border: 1px solid var(--border);
+  border-left: 5px solid var(--deep-teal);
+  border-radius: 14px;
+
+  background: var(--surface);
+}
+
+.staff-page .staff-card-header {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+
+  min-width: 0;
+}
+
+/* ---------------------------------------------------------
+   Staff identity
+--------------------------------------------------------- */
+
+.staff-page .staff-avatar {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+
+  width: 46px;
+  height: 46px;
+
+  overflow: hidden;
+
+  border: 1px solid var(--deep-teal);
+  border-radius: 50%;
+
+  color: var(--black);
+
+  font-size: 0.95rem;
+  font-weight: 700;
+}
+
+.staff-page .staff-avatar img {
+  display: block;
+
+  width: 100%;
+  height: 100%;
+
+  object-fit: cover;
+}
+
+.staff-page .staff-identity {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  gap: 4px;
+
+  min-width: 0;
+}
+
+.staff-page .staff-name {
+  color: var(--text-h);
+
+  font-size: 1rem;
+  font-weight: 700;
+
+  overflow-wrap: anywhere;
+}
+
+.staff-page .staff-email {
+  color: var(--text);
+
+  font-size: 0.85rem;
+  line-height: 1.5;
+
+  overflow-wrap: anywhere;
+}
+
+/* ---------------------------------------------------------
+   Account status
+--------------------------------------------------------- */
+
+.staff-page .staff-status {
+  display: inline-flex;
+  align-items: center;
+  flex-shrink: 0;
+  gap: 7px;
+
+  font-size: 0.8rem;
+  font-weight: 700;
+}
+
+.staff-page .staff-status-dot {
+  width: 9px;
+  height: 9px;
+
+  flex-shrink: 0;
+
+  border-radius: 50%;
+
+  background: currentColor;
+}
+
+.staff-page .staff-status-active {
+  color: var(--deep-teal);
+}
+
+.staff-page .staff-status-inactive {
+  color: #a33f00;
+}
+
+/* ---------------------------------------------------------
+   Role and account controls
+--------------------------------------------------------- */
+
+.staff-page .staff-card-controls {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 16px;
+
+  padding-top: 16px;
+
+  border-top: 1px solid var(--border);
+}
+
+.staff-page .staff-role {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+
+  width: 180px;
+  max-width: 100%;
+}
+
+.staff-page .staff-role strong {
+  color: var(--text-h);
+
+  font-size: 0.95rem;
+  font-weight: 500;
+}
+
+.staff-page .staff-self {
+  align-self: center;
+
+  color: var(--text);
+
+  font-size: 0.85rem;
+}
+
+.staff-page .staff-deactivate {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+
+  min-height: 48px;
+
+  margin: 0;
+  padding: 12px 18px;
+
+  border: 1px solid var(--error-text);
+  border-radius: 10px;
+
+  background: transparent;
+  color: var(--error-text);
+
+  font: inherit;
+  font-size: 0.9rem;
+  font-weight: 500;
+
+  cursor: pointer;
+}
+
+.staff-page .staff-deactivate:hover:not(:disabled) {
+  background: var(--error-text);
+  color: var(--bg);
+}
+
+/* ---------------------------------------------------------
+   Success feedback
+--------------------------------------------------------- */
+
+.staff-page .staff-success,
+.invite-user .staff-success {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+
+  margin: 0;
+  padding: 0;
+
+  border: 0;
+
+  background: transparent;
+  color: var(--deep-teal);
+
+  font-size: 1rem;
+  font-weight: 700;
+  line-height: 1.5;
+}
+
+.invite-user .staff-success {
+  margin-right: auto;
+}
+
+.staff-page .staff-success span,
+.invite-user .staff-success span {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+
+  width: 30px;
+  height: 30px;
+
+  border-radius: 50%;
+
+  background: var(--deep-teal);
+  color: var(--antique-white);
+
+  font-size: 1.1rem;
+  font-weight: 700;
+}
+
+/* ---------------------------------------------------------
+   Error and empty states
+--------------------------------------------------------- */
+
+.staff-page .staff-error,
+.invite-user .staff-error {
+  margin: 0;
+  padding: 12px 14px;
+
+  border: 1px solid var(--error-text);
+  border-radius: 10px;
+
+  background: var(--bg);
+  color: var(--error-text);
+
+  font-size: 0.9rem;
+  line-height: 1.6;
+
+  overflow-wrap: anywhere;
+}
+
+.staff-page .staff-empty {
+  margin: 0;
+  padding: 24px;
+
+  border: 1px solid var(--border);
+  border-radius: 14px;
+
+  background: var(--surface);
+
+  text-align: center;
+}
+
+/* ---------------------------------------------------------
+   Accessibility
+--------------------------------------------------------- */
+
+.staff-page :is(button, select):disabled,
+.invite-user :is(button, input):disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.staff-page :is(button, select):focus-visible,
+.invite-user :is(button, input):focus-visible {
+  outline: 3px solid var(--focus-ring);
+  outline-offset: 3px;
+}
+
+/* ---------------------------------------------------------
+   Dark mode
+--------------------------------------------------------- */
+
+@media (prefers-color-scheme: dark) {
+  .staff-page .staff-card,
+  .staff-page .staff-empty,
+  .invite-user:not(.invite-user-onboarding) {
+    background: var(--midnight-blue);
+    border-color: var(--royal-blue);
+  }
+
+  .staff-page .staff-card {
+    border-left-color: var(--antique-white);
+  }
+
+  .staff-page .staff-role select {
+    color-scheme: dark;
+  }
+
+  .staff-page .staff-status-active {
+    color: var(--yellow);
+  }
+
+  .staff-page .staff-status-inactive {
+    color: var(--orange);
+  }
+
+  .staff-page .staff-success,
+  .invite-user .staff-success {
+    color: var(--yellow);
+  }
+
+  .staff-page .staff-success span,
+  .invite-user .staff-success span {
+    background: var(--yellow);
+    color: var(--midnight-blue);
+  }
+}
+
+/* ---------------------------------------------------------
+   Mobile layout
+--------------------------------------------------------- */
+
+@media (max-width: 600px) {
+
+  .invite-user:not(.invite-user-onboarding),
+  .staff-page .staff-card {
+    padding: 16px;
+  }
+
+  .staff-page .staff-card-header {
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+
+  .staff-page .staff-avatar {
+    width: 40px;
+    height: 40px;
+  }
+
+  .staff-page .staff-status {
+    width: 100%;
+
+    padding-left: 52px;
+  }
+
+  .staff-page .staff-role {
+    flex: 1;
+
+    min-width: 110px;
+  }
+
+  .invite-user .invite-user-primary {
+    width: 100%;
+  }
+
+  .invite-user .staff-success {
+    width: 100%;
+
+    margin: 0;
+  }
+}
+
+@media (max-width: 360px) {
+  .staff-page .staff-card-controls {
+    align-items: stretch;
+    flex-direction: column;
+  }
+
+  .staff-page .staff-role {
+    width: 100%;
+  }
+
+  .staff-page .staff-self {
+    align-self: flex-start;
+  }
+}
+
+/* ---------------------------------------------------------
+   Reduced motion
+--------------------------------------------------------- */
+
+@media (prefers-reduced-motion: reduce) {
+  .staff-page *,
+  .invite-user * {
+    transition: none;
+  }
+}
+
+/* ---------------------------------------------------------
+   Forced colors
+--------------------------------------------------------- */
+
+@media (forced-colors: active) {
+  .staff-page :is(
+    .staff-card,
+    .staff-avatar,
+    .staff-empty,
+    button,
+    select
+  ),
+  .invite-user :is(button, input) {
+    border-color: ButtonText;
+  }
+
+  .invite-user:not(.invite-user-onboarding) {
+    border-color: CanvasText;
+  }
+
+  .staff-page .staff-status-dot,
+  .staff-page .staff-success span,
+  .invite-user .staff-success span {
+    border: 1px solid CanvasText;
+  }
+
+  .staff-page :is(button, select):focus-visible,
+  .invite-user :is(button, input):focus-visible {
+    outline-color: Highlight;
+  }
+}
