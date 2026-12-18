@@ -49,6 +49,10 @@ export default function AppointmentCalendar({ currentUser = null, currentAccount
     calendarDays.push(new Date(year, month, day));
   }
 
+  while (calendarDays.length % 7 !== 0) {
+    calendarDays.push(null);
+  }
+
   function previousMonth() {
     setCurrentDate(new Date(year, month - 1, 1));
   }
@@ -147,53 +151,100 @@ export default function AppointmentCalendar({ currentUser = null, currentAccount
 
   return (
     <section className="appointment-calendar">
-      {error && <p className="error">{error}</p>}
+      {error && (
+        <p role="alert" className="error">
+          {error}
+        </p>
+      )}
 
       <div className="calendar-header">
-        <button onClick={previousMonth}>Previous</button>
+        <button type="button" className="calendar-nav-button" aria-label="Previous month" onClick={previousMonth}>
+          <svg
+            width="20"
+            height="20"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            strokeWidth="2"
+            strokeLinecap="round"
+            strokeLinejoin="round"
+            aria-hidden="true"
+            focusable="false"
+          >
+            <path d="m15 18-6-6 6-6" />
+          </svg>
+        </button>
 
-        <h3>
+        <h3 aria-live="polite">
           {currentDate.toLocaleString("default", {
             month: "long",
             year: "numeric",
           })}
         </h3>
 
-        <button onClick={nextMonth}>Next</button>
+        <button type="button" className="calendar-nav-button" aria-label="Next month" onClick={nextMonth}>
+          <svg
+            width="20"
+            height="20"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            strokeWidth="2"
+            strokeLinecap="round"
+            strokeLinejoin="round"
+            aria-hidden="true"
+            focusable="false"
+          >
+            <path d="m9 18 6-6-6-6" />
+          </svg>
+        </button>
       </div>
 
-      <div className="calendar-grid calendar-weekdays">
-        <div>Sun</div>
-        <div>Mon</div>
-        <div>Tue</div>
-        <div>Wed</div>
-        <div>Thu</div>
-        <div>Fri</div>
-        <div>Sat</div>
-      </div>
+      <div className="calendar-scroll" role="region" aria-label="Monthly appointment grid" tabIndex={0}>
+        <div className="calendar-grid calendar-weekdays">
+          <div>Sun</div>
+          <div>Mon</div>
+          <div>Tue</div>
+          <div>Wed</div>
+          <div>Thu</div>
+          <div>Fri</div>
+          <div>Sat</div>
+        </div>
 
-      <div className="calendar-grid">
-        {calendarDays.map((dayDate, index) => {
-          const dayAppointments = appointmentsForDay(dayDate);
+        <div className="calendar-grid calendar-month-grid">
+          {calendarDays.map((dayDate, index) => {
+            const dayAppointments = appointmentsForDay(dayDate);
 
-          return (
-            <div key={index} className={`calendar-day${isToday(dayDate) ? " today" : ""}`}>
-              {dayDate && (
-                <>
-                  <strong>{dayDate.getDate()}</strong>
+            const today = isToday(dayDate);
 
-                  {dayAppointments.map(renderAppointment)}
-                </>
-              )}
-            </div>
-          );
-        })}
+            return (
+              <div
+                key={index}
+                className={`calendar-day${today ? " today" : ""}${!dayDate ? " calendar-day-empty" : ""}`}
+                aria-current={today ? "date" : undefined}
+              >
+                {dayDate && (
+                  <>
+                    <strong>{dayDate.getDate()}</strong>
+
+                    {dayAppointments.map(renderAppointment)}
+                  </>
+                )}
+              </div>
+            );
+          })}
+        </div>
       </div>
 
       {editingAppointment && currentUser && (
         <div className="calendar-edit-overlay">
           <div className="calendar-edit-modal">
-            <button className="close-button" onClick={() => setEditingAppointment(null)}>
+            <button
+              type="button"
+              className="close-button"
+              aria-label="Close appointment editor"
+              onClick={() => setEditingAppointment(null)}
+            >
               ✕
             </button>
 

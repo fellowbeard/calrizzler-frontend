@@ -43,7 +43,13 @@ function formatServiceError(requestError) {
   return [...new Set(messages)].join("; ") || requestError.message || "Service could not be saved.";
 }
 
-export default function ServiceForm({ existingService = null, onServiceCreated, onServiceUpdated, onServiceDeleted }) {
+export default function ServiceForm({
+  existingService = null,
+  onServiceCreated,
+  onServiceUpdated,
+  onServiceDeleted,
+  onCancel,
+}) {
   const isEditing = Boolean(existingService);
 
   const [service, setService] = useState({
@@ -62,6 +68,7 @@ export default function ServiceForm({ existingService = null, onServiceCreated, 
   const priceRef = useRef(null);
 
   const durationHours = Math.floor(service.duration_minutes / 60);
+
   const durationMinutes = service.duration_minutes % 60;
 
   const hourOptions = Array.from({ length: Math.max(12, durationHours) + 1 }, (_, index) => index);
@@ -192,97 +199,119 @@ export default function ServiceForm({ existingService = null, onServiceCreated, 
   }
 
   return (
-    <form onSubmit={handleSubmit} noValidate>
-      <h3>{isEditing ? "Edit Service" : "New Service"}</h3>
+    <form className="service-form" onSubmit={handleSubmit} noValidate aria-busy={isSaving}>
+      <h3 className="service-form-title">{isEditing ? "Edit Service" : "New Service"}</h3>
 
-      <div>
-        <label htmlFor="service-title">Service Name</label>
+      {error && (
+        <p className="service-form-error" role="alert">
+          {error}
+        </p>
+      )}
 
-        <input
-          ref={titleRef}
-          id="service-title"
-          name="title"
-          value={service.title}
-          onChange={handleChange}
-          disabled={isSaving}
-          aria-invalid={Boolean(fieldErrors.title)}
-          aria-describedby={fieldErrors.title ? "service-title-error" : undefined}
-        />
+      <div className="service-form-grid">
+        <div className="service-form-field">
+          <label htmlFor="service-title">Service Name</label>
 
-        {fieldErrors.title && (
-          <p id="service-title-error" className="error" role="alert">
-            {fieldErrors.title}
-          </p>
-        )}
+          <input
+            ref={titleRef}
+            id="service-title"
+            name="title"
+            value={service.title}
+            onChange={handleChange}
+            disabled={isSaving}
+            aria-invalid={Boolean(fieldErrors.title)}
+            aria-describedby={fieldErrors.title ? "service-title-error" : undefined}
+          />
+
+          {fieldErrors.title && (
+            <p id="service-title-error" className="service-form-error" role="alert">
+              {fieldErrors.title}
+            </p>
+          )}
+        </div>
+
+        <div className="service-form-field">
+          <label htmlFor="service-price">Price</label>
+
+          <div className="service-price-input">
+            <span aria-hidden="true">$</span>
+
+            <input
+              ref={priceRef}
+              id="service-price"
+              name="price"
+              type="text"
+              inputMode="decimal"
+              placeholder="0.00"
+              value={service.price}
+              onChange={handleChange}
+              disabled={isSaving}
+              aria-invalid={Boolean(fieldErrors.price)}
+              aria-describedby={fieldErrors.price ? "service-price-error" : undefined}
+            />
+          </div>
+
+          {fieldErrors.price && (
+            <p id="service-price-error" className="service-form-error" role="alert">
+              {fieldErrors.price}
+            </p>
+          )}
+        </div>
       </div>
 
-      <div>
-        <label htmlFor="service-price">Price</label>
-
-        <input
-          ref={priceRef}
-          id="service-price"
-          name="price"
-          type="text"
-          inputMode="decimal"
-          placeholder="0.00"
-          value={service.price}
-          onChange={handleChange}
-          disabled={isSaving}
-          aria-invalid={Boolean(fieldErrors.price)}
-          aria-describedby={fieldErrors.price ? "service-price-error" : undefined}
-        />
-
-        {fieldErrors.price && (
-          <p id="service-price-error" className="error" role="alert">
-            {fieldErrors.price}
-          </p>
-        )}
-      </div>
-
-      <fieldset disabled={isSaving}>
+      <fieldset className="service-duration-fieldset" disabled={isSaving}>
         <legend>Duration</legend>
 
-        <label htmlFor="service-duration-hours">Hours</label>
+        <div className="service-duration-grid">
+          <div className="service-form-field">
+            <label htmlFor="service-duration-hours">Hours</label>
 
-        <select
-          id="service-duration-hours"
-          value={durationHours}
-          onChange={(event) => handleDurationChange(Number(event.target.value), durationMinutes)}
-          aria-invalid={Boolean(fieldErrors.duration_minutes)}
-        >
-          {hourOptions.map((hour) => (
-            <option key={hour} value={hour}>
-              {hour}
-            </option>
-          ))}
-        </select>
+            <select
+              id="service-duration-hours"
+              value={durationHours}
+              onChange={(event) => handleDurationChange(Number(event.target.value), durationMinutes)}
+              aria-invalid={Boolean(fieldErrors.duration_minutes)}
+              aria-describedby="service-duration-summary"
+            >
+              {hourOptions.map((hour) => (
+                <option key={hour} value={hour}>
+                  {hour}
+                </option>
+              ))}
+            </select>
+          </div>
 
-        <label htmlFor="service-duration-minutes">Minutes</label>
+          <div className="service-form-field">
+            <label htmlFor="service-duration-minutes">Minutes</label>
 
-        <select
-          id="service-duration-minutes"
-          value={durationMinutes}
-          onChange={(event) => handleDurationChange(durationHours, Number(event.target.value))}
-          aria-invalid={Boolean(fieldErrors.duration_minutes)}
-        >
-          {MINUTE_OPTIONS.map((minute) => (
-            <option key={minute} value={minute}>
-              {minute}
-            </option>
-          ))}
-        </select>
+            <select
+              id="service-duration-minutes"
+              value={durationMinutes}
+              onChange={(event) => handleDurationChange(durationHours, Number(event.target.value))}
+              aria-invalid={Boolean(fieldErrors.duration_minutes)}
+              aria-describedby="service-duration-summary"
+            >
+              {MINUTE_OPTIONS.map((minute) => (
+                <option key={minute} value={minute}>
+                  {minute}
+                </option>
+              ))}
+            </select>
+          </div>
+        </div>
 
         {service.duration_minutes > 0 ? (
-          <p>Duration: {formatDuration(service.duration_minutes)}</p>
+          <p id="service-duration-summary" className="service-duration-summary" aria-live="polite">
+            Duration: {formatDuration(service.duration_minutes)}
+          </p>
         ) : (
-          <p className="error" role="alert">
+          <p id="service-duration-summary" className="service-form-error" role="alert">
             Duration must be greater than 0 minutes.
           </p>
         )}
       </fieldset>
 
-      <div>
+      <div className="service-form-field">
         <label htmlFor="service-description">Description</label>
 
         <textarea
@@ -291,24 +320,29 @@ export default function ServiceForm({ existingService = null, onServiceCreated, 
           value={service.description}
           onChange={handleChange}
           disabled={isSaving}
+          rows={4}
         />
       </div>
 
-      {error && (
-        <p className="error" role="alert">
-          {error}
-        </p>
-      )}
+      <div className="service-form-actions">
+        {isEditing && (
+          <button type="button" className="service-form-archive" onClick={handleDelete} disabled={isSaving}>
+            Archive Service
+          </button>
+        )}
 
-      <button type="submit" disabled={isSaving}>
-        {isSaving ? "Saving..." : isEditing ? "Update Service" : "Save Service"}
-      </button>
+        <div className="service-form-save-actions">
+          {onCancel && (
+            <button type="button" className="service-form-secondary" onClick={onCancel} disabled={isSaving}>
+              Cancel
+            </button>
+          )}
 
-      {isEditing && (
-        <button type="button" onClick={handleDelete} disabled={isSaving}>
-          Archive Service
-        </button>
-      )}
+          <button type="submit" className="service-form-primary" disabled={isSaving}>
+            {isSaving ? "Saving..." : isEditing ? "Update Service" : "Save Service"}
+          </button>
+        </div>
+      </div>
     </form>
   );
 }

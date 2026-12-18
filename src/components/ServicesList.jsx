@@ -4,6 +4,67 @@ import { apiFetch } from "../utils/api.js";
 import { formatDuration } from "../utils/duration.js";
 import ServiceForm from "./forms/ServiceForm.jsx";
 
+function formatPrice(price) {
+  return new Intl.NumberFormat("en-US", {
+    style: "currency",
+    currency: "USD",
+  }).format(Number(price));
+}
+
+function PlusIcon() {
+  return (
+    <svg
+      width="22"
+      height="22"
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="2.5"
+      strokeLinecap="round"
+      aria-hidden="true"
+    >
+      <path d="M12 5v14M5 12h14" />
+    </svg>
+  );
+}
+
+function ChevronIcon({ expanded = false }) {
+  return (
+    <svg
+      width="20"
+      height="20"
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="2"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      className={`services-chevron ${expanded ? "is-expanded" : ""}`}
+      aria-hidden="true"
+    >
+      <path d="m6 9 6 6 6-6" />
+    </svg>
+  );
+}
+
+function EditIcon() {
+  return (
+    <svg
+      width="18"
+      height="18"
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="2"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      aria-hidden="true"
+    >
+      <path d="m16 3 5 5M4 15 16 3a2 2 0 0 1 3 0l2 2a2 2 0 0 1 0 3L9 20l-6 1z" />
+    </svg>
+  );
+}
+
 export default function ServicesList({ currentUser, onboarding = false, onComplete }) {
   const servicesRef = useRef(null);
 
@@ -61,9 +122,19 @@ export default function ServicesList({ currentUser, onboarding = false, onComple
   }, []);
 
   function handleNewService() {
+    if (showServiceForm && !editingService) {
+      handleCancelService();
+      return;
+    }
+
     setEditingService(null);
     setSelectedService(null);
-    setShowServiceForm((current) => !current);
+    setShowServiceForm(true);
+  }
+
+  function handleCancelService() {
+    setEditingService(null);
+    setShowServiceForm(false);
   }
 
   function handleEditService(service) {
@@ -125,118 +196,194 @@ export default function ServicesList({ currentUser, onboarding = false, onComple
     setSelectedService((currentService) => (currentService?.id === service.id ? null : service));
   }
 
-  if (isLoading) {
-    return <p>Loading...</p>;
-  }
+  const Container = onboarding ? "div" : "main";
 
   return (
-    <main ref={servicesRef}>
-      {!onboarding && <h1>Services</h1>}
+    <Container
+      ref={servicesRef}
+      className={onboarding ? "services-page services-page-onboarding" : "services-page flex flex-col gap-6 p-6 sm:p-8"}
+    >
+      <header className="services-page-header">
+        {!onboarding && <h1 className="m-0 text-3xl font-bold text-heading sm:text-4xl">Services</h1>}
 
-      {errorMessage && <p className="error">{errorMessage}</p>}
-
-      {isOwner && (
-        <button type="button" onClick={handleNewService}>
-          {showServiceForm && !editingService ? "Cancel" : "New Service"}
-        </button>
-      )}
-
-      {isOwner && showServiceForm && (
-        <ServiceForm
-          key={editingService?.id || "new"}
-          currentUser={currentUser}
-          existingService={editingService}
-          onServiceCreated={handleServiceCreated}
-          onServiceUpdated={handleServiceUpdated}
-          onServiceDeleted={handleServiceDeleted}
-        />
-      )}
-
-      <div className="services-list">
-        {services.length > 0 ? (
-          services.map((service) => (
-            <div key={service.id} className="service-list-row">
-              <div className="service-list-main">
-                <button type="button" className="service-list-title" onClick={() => handleServiceSelect(service)}>
-                  {service.title}
-                </button>
-
-                <span className="service-list-meta">
-                  — ${service.price}
-                  {" — "}
-                  {formatDuration(service.duration_minutes)}
-                </span>
-
-                {isOwner && (
-                  <button type="button" className="service-edit-button" onClick={() => handleEditService(service)}>
-                    Edit
-                  </button>
-                )}
-              </div>
-
-              {selectedService?.id === service.id && (
-                <div className="service-description">{service.description || "No description available."}</div>
-              )}
-            </div>
-          ))
-        ) : (
-          <p>No services yet.</p>
-        )}
-      </div>
-
-      {isOwner && !onboarding && (
-        <section className="archived-services">
-          <button type="button" onClick={() => setShowArchivedServices((current) => !current)}>
-            {showArchivedServices ? "Hide Archived Services" : "Show Archived Services"}
-          </button>
-
-          {showArchivedServices && (
-            <div className="services-list">
-              <h2>Archived Services</h2>
-
-              {archivedServices.length > 0 ? (
-                archivedServices.map((service) => (
-                  <div key={service.id} className="service-list-row">
-                    <div className="service-list-main">
-                      <span>{service.title}</span>
-
-                      <span className="service-list-meta">
-                        — ${service.price}
-                        {" — "}
-                        {formatDuration(service.duration_minutes)}
-                      </span>
-
-                      <button
-                        type="button"
-                        className="service-edit-button"
-                        onClick={() => handleRestoreService(service)}
-                      >
-                        Restore
-                      </button>
-                    </div>
-                  </div>
-                ))
-              ) : (
-                <p>No archived services.</p>
-              )}
-            </div>
-          )}
-        </section>
-      )}
-      {onboarding && (
-        <div className="onboarding-actions">
+        {isOwner && !isLoading && (
           <button
             type="button"
-            className="onboarding-primary"
-            disabled={services.length === 0 || showServiceForm || Boolean(errorMessage)}
-            onClick={onComplete}
+            className="services-new-button"
+            onClick={handleNewService}
+            aria-expanded={showServiceForm && !editingService}
           >
-            Continue →
+            {showServiceForm && !editingService ? (
+              "Cancel"
+            ) : (
+              <>
+                <PlusIcon />
+                New Service
+              </>
+            )}
           </button>
+        )}
+      </header>
 
-          {services.length === 0 && <p className="onboarding-hint">Add at least one service to continue.</p>}
-        </div>
+      {errorMessage && (
+        <p className="services-error" role="alert">
+          {errorMessage}
+        </p>
       )}
-    </main>
+
+      {isLoading ? (
+        <p role="status">Loading services...</p>
+      ) : (
+        <>
+          {isOwner && showServiceForm && (
+            <ServiceForm
+              key={editingService?.id || "new"}
+              currentUser={currentUser}
+              existingService={editingService}
+              onServiceCreated={handleServiceCreated}
+              onServiceUpdated={handleServiceUpdated}
+              onServiceDeleted={handleServiceDeleted}
+              onCancel={handleCancelService}
+            />
+          )}
+
+          <p className="services-count" role="status">
+            {services.length} active {services.length === 1 ? "service" : "services"}
+          </p>
+
+          {services.length > 0 ? (
+            <ul className="services-directory">
+              {services.map((service) => {
+                const isExpanded = selectedService?.id === service.id;
+
+                return (
+                  <li key={service.id} className="services-card">
+                    <div className="services-card-main">
+                      <button
+                        type="button"
+                        className="services-card-summary"
+                        onClick={() => handleServiceSelect(service)}
+                        aria-expanded={isExpanded}
+                        aria-controls={`service-description-${service.id}`}
+                      >
+                        <span className="services-card-content">
+                          <strong className="services-card-title">{service.title}</strong>
+
+                          <span className="services-card-meta">
+                            <span className="services-card-price">{formatPrice(service.price)}</span>
+
+                            <span aria-hidden="true">·</span>
+
+                            <span>{formatDuration(service.duration_minutes)}</span>
+                          </span>
+                        </span>
+
+                        <ChevronIcon expanded={isExpanded} />
+                      </button>
+
+                      {isOwner && (
+                        <button
+                          type="button"
+                          className="services-secondary-button"
+                          onClick={() => handleEditService(service)}
+                        >
+                          <EditIcon />
+                          Edit
+                        </button>
+                      )}
+                    </div>
+
+                    <div
+                      id={`service-description-${service.id}`}
+                      className="services-card-description"
+                      hidden={!isExpanded}
+                    >
+                      {service.description || "No description available."}
+                    </div>
+                  </li>
+                );
+              })}
+            </ul>
+          ) : (
+            <div className="services-empty">
+              <p>No services yet.</p>
+            </div>
+          )}
+
+          {isOwner && !onboarding && (
+            <section className="services-archive-section">
+              <button
+                type="button"
+                className="services-archive-toggle"
+                aria-expanded={showArchivedServices}
+                aria-controls="archived-services-directory"
+                onClick={() => setShowArchivedServices((current) => !current)}
+              >
+                {showArchivedServices ? "Hide Archived Services" : "Show Archived Services"}
+
+                <span className="services-archive-count">{archivedServices.length}</span>
+
+                <ChevronIcon expanded={showArchivedServices} />
+              </button>
+
+              <div id="archived-services-directory" className="services-archive-content" hidden={!showArchivedServices}>
+                <h2>Archived Services</h2>
+
+                {archivedServices.length > 0 ? (
+                  <ul className="services-directory">
+                    {archivedServices.map((service) => (
+                      <li key={service.id} className="services-card services-card-archived">
+                        <div className="services-card-main">
+                          <div className="services-card-content">
+                            <strong className="services-card-title">{service.title}</strong>
+
+                            <span className="services-card-meta">
+                              <span className="services-card-price">{formatPrice(service.price)}</span>
+
+                              <span aria-hidden="true">·</span>
+
+                              <span>{formatDuration(service.duration_minutes)}</span>
+                            </span>
+
+                            <span className="services-archived-label">Archived</span>
+                          </div>
+
+                          <button
+                            type="button"
+                            className="services-secondary-button"
+                            onClick={() => handleRestoreService(service)}
+                          >
+                            Restore
+                          </button>
+                        </div>
+                      </li>
+                    ))}
+                  </ul>
+                ) : (
+                  <div className="services-empty">
+                    <p>No archived services.</p>
+                  </div>
+                )}
+              </div>
+            </section>
+          )}
+
+          {onboarding && (
+            <div className="onboarding-actions">
+              <button
+                type="button"
+                className="onboarding-primary"
+                disabled={services.length === 0 || showServiceForm || Boolean(errorMessage)}
+                onClick={onComplete}
+              >
+                Continue →
+              </button>
+
+              {services.length === 0 && <p className="onboarding-hint">Add at least one service to continue.</p>}
+            </div>
+          )}
+        </>
+      )}
+    </Container>
   );
 }

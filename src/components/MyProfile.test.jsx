@@ -215,7 +215,7 @@ describe("MyProfile", () => {
       }),
     });
 
-    expect(screen.getByRole("status").textContent).toBe("Password updated successfully.");
+    expect(screen.getByRole("status").textContent).toBe("✓Password updated successfully.");
 
     expect(screen.getByLabelText("Current Password").value).toBe("");
 
@@ -247,7 +247,7 @@ describe("MyProfile", () => {
 
     expect(screen.queryByRole("alert")).toBeNull();
 
-    expect(screen.getByRole("status").textContent).toBe("Password updated successfully.");
+    expect(screen.getByRole("status").textContent).toBe("✓Password updated successfully.");
 
     expect(apiFetch).toHaveBeenCalledTimes(3);
   });

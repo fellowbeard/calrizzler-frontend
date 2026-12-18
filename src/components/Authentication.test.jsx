@@ -109,7 +109,7 @@ describe("InviteUser", () => {
       }),
     });
 
-    expect(screen.getByRole("status").textContent).toBe("Invitation sent.");
+    expect(screen.getByRole("status").textContent).toBe("✓Invitation sent!");
 
     expect(screen.getByLabelText("Email").value).toBe("");
   });
@@ -175,7 +175,7 @@ describe("InviteUser", () => {
     await user.click(screen.getByRole("button", { name: "Send Invitation" }));
 
     expect(apiFetch).toHaveBeenCalledTimes(2);
-    expect(screen.getByRole("status").textContent).toBe("Invitation sent.");
+    expect(screen.getByRole("status").textContent).toBe("✓Invitation sent!");
   });
 
   it("prevents duplicate invitations and onboarding continuation while sending", async () => {
