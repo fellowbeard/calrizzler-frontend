@@ -312,7 +312,10 @@ function App() {
           }
         />
 
-        <Route path="/search" element={currentUser ? <Search /> : <p>Please log in first.</p>} />
+        <Route
+          path="/search"
+          element={currentUser ? <Search currentAccount={currentAccount} /> : <p>Please log in first.</p>}
+        />
 
         <Route path="/accept-invitation" element={<AcceptInvitation />} />
 

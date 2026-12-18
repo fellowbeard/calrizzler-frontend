@@ -1,6 +1,6 @@
 // @vitest-environment jsdom
 
-import { cleanup, fireEvent, render, screen, waitFor } from "@testing-library/react";
+import { cleanup, fireEvent, render, screen, waitFor, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 import AppointmentForm from "./AppointmentForm.jsx";
@@ -28,9 +28,29 @@ const existingAppointment = {
   services: [{ id: 2 }],
 };
 
+function getDurationPanel() {
+  const heading = screen.getByRole("heading", {
+    name: /^(Calculated|Customized) Duration$/,
+  });
+
+  return within(heading.closest("section"));
+}
+
 function expectDuration(hours, minutes) {
   expect(screen.getByLabelText("Hours").value).toBe(String(hours));
   expect(screen.getByLabelText("Minutes").value).toBe(String(minutes));
+}
+
+function expectDurationSummary(duration) {
+  expect(getDurationPanel().getByText(duration, { exact: true })).toBeTruthy();
+}
+
+async function openDurationEditor(user) {
+  await user.click(getDurationPanel().getByRole("button", { name: "Edit" }));
+}
+
+async function closeDurationEditor(user) {
+  await user.click(getDurationPanel().getByRole("button", { name: "Done" }));
 }
 
 function availabilityRequests() {
@@ -132,6 +152,7 @@ describe("AppointmentForm", () => {
     renderAppointmentForm();
 
     await screen.findByRole("option", { name: "Jane Doe" });
+
     await user.click(screen.getByRole("button", { name: "Create Appointment" }));
 
     expect(screen.getByText("Select a client.")).toBeTruthy();
@@ -305,6 +326,97 @@ describe("AppointmentForm", () => {
   });
 
   describe("appointment duration", () => {
+    it("hides the duration panel until a service is selected", async () => {
+      const user = userEvent.setup();
+
+      renderAppointmentForm();
+
+      const service = await screen.findByLabelText(/Consultation/);
+
+      expect(
+        screen.queryByRole("heading", {
+          name: "Calculated Duration",
+        })
+      ).toBeNull();
+
+      expect(screen.queryByLabelText("Hours")).toBeNull();
+      expect(screen.queryByLabelText("Minutes")).toBeNull();
+
+      await user.click(service);
+
+      expect(
+        screen.getByRole("heading", {
+          name: "Calculated Duration",
+        })
+      ).toBeTruthy();
+
+      expectDurationSummary("45 min");
+
+      expect(screen.getByLabelText("Space").value).toBe("");
+    });
+
+    it("hides the duration panel when all services are removed", async () => {
+      const user = userEvent.setup();
+
+      renderAppointmentForm();
+
+      const service = await screen.findByLabelText(/Consultation/);
+
+      await user.click(service);
+
+      expectDurationSummary("45 min");
+
+      await user.click(service);
+
+      expect(
+        screen.queryByRole("heading", {
+          name: /^(Calculated|Customized) Duration$/,
+        })
+      ).toBeNull();
+
+      expect(screen.queryByLabelText("Hours")).toBeNull();
+      expect(screen.queryByLabelText("Minutes")).toBeNull();
+    });
+
+    it("expands and collapses the duration editor while preserving its value", async () => {
+      const user = userEvent.setup();
+
+      renderAppointmentForm();
+
+      await user.click(await screen.findByLabelText(/Consultation/));
+
+      expect(screen.queryByLabelText("Hours")).toBeNull();
+      expect(screen.queryByLabelText("Minutes")).toBeNull();
+
+      expect(getDurationPanel().getByRole("button", { name: "Edit" }).getAttribute("aria-expanded")).toBe("false");
+
+      await openDurationEditor(user);
+
+      expectDuration(0, 45);
+
+      expect(getDurationPanel().getByRole("button", { name: "Done" }).getAttribute("aria-expanded")).toBe("true");
+
+      await user.selectOptions(screen.getByLabelText("Hours"), "2");
+      await user.selectOptions(screen.getByLabelText("Minutes"), "30");
+
+      await closeDurationEditor(user);
+
+      expect(screen.queryByLabelText("Hours")).toBeNull();
+      expect(screen.queryByLabelText("Minutes")).toBeNull();
+
+      expect(
+        screen.getByRole("heading", {
+          name: "Customized Duration",
+        })
+      ).toBeTruthy();
+
+      expectDurationSummary("2 hr 30 min");
+
+      await openDurationEditor(user);
+
+      expectDuration(2, 30);
+    });
+
     it("calculates the duration of a selected service", async () => {
       const user = userEvent.setup();
 
@@ -312,9 +424,11 @@ describe("AppointmentForm", () => {
 
       await user.click(await screen.findByLabelText(/Consultation/));
 
-      expectDuration(0, 45);
+      expectDurationSummary("45 min");
 
-      expect(screen.getByText("Appointment duration: 45 min")).toBeTruthy();
+      await openDurationEditor(user);
+
+      expectDuration(0, 45);
     });
 
     it("calculates the combined duration of multiple services", async () => {
@@ -324,6 +438,10 @@ describe("AppointmentForm", () => {
 
       await user.click(await screen.findByLabelText(/Consultation/));
       await user.click(screen.getByLabelText(/Treatment/));
+
+      expectDurationSummary("2 hr 15 min");
+
+      await openDurationEditor(user);
 
       expectDuration(2, 15);
     });
@@ -337,6 +455,10 @@ describe("AppointmentForm", () => {
       await user.click(screen.getByLabelText(/Treatment/));
       await user.click(screen.getByLabelText(/Consultation/));
 
+      expectDurationSummary("1 hr 30 min");
+
+      await openDurationEditor(user);
+
       expectDuration(1, 30);
     });
 
@@ -347,12 +469,19 @@ describe("AppointmentForm", () => {
 
       await user.click(await screen.findByLabelText(/Consultation/));
 
+      await openDurationEditor(user);
+
       await user.selectOptions(screen.getByLabelText("Hours"), "2");
       await user.selectOptions(screen.getByLabelText("Minutes"), "30");
 
       expectDuration(2, 30);
+      expectDurationSummary("2 hr 30 min");
 
-      expect(screen.getByText("Appointment duration: 2 hr 30 min")).toBeTruthy();
+      expect(
+        screen.getByRole("heading", {
+          name: "Customized Duration",
+        })
+      ).toBeTruthy();
 
       expect(screen.getByRole("button", { name: /Use Service Total/ })).toBeTruthy();
     });
@@ -364,16 +493,20 @@ describe("AppointmentForm", () => {
 
       await user.click(await screen.findByLabelText(/Consultation/));
 
+      await openDurationEditor(user);
+
       await user.selectOptions(screen.getByLabelText("Hours"), "3");
       await user.selectOptions(screen.getByLabelText("Minutes"), "0");
 
       await user.click(screen.getByLabelText(/Treatment/));
 
       expectDuration(3, 0);
+      expectDurationSummary("3 hr");
 
       await user.click(screen.getByLabelText(/Consultation/));
 
       expectDuration(3, 0);
+      expectDurationSummary("3 hr");
     });
 
     it("restores the calculated service duration", async () => {
@@ -383,13 +516,28 @@ describe("AppointmentForm", () => {
 
       await user.click(await screen.findByLabelText(/Consultation/));
 
+      await openDurationEditor(user);
+
       await user.selectOptions(screen.getByLabelText("Hours"), "2");
 
       await user.click(screen.getByRole("button", { name: /Use Service Total/ }));
 
-      expectDuration(0, 45);
+      expect(
+        screen.getByRole("heading", {
+          name: "Calculated Duration",
+        })
+      ).toBeTruthy();
+
+      expectDurationSummary("45 min");
+
+      expect(screen.queryByLabelText("Hours")).toBeNull();
+      expect(screen.queryByLabelText("Minutes")).toBeNull();
 
       expect(screen.queryByRole("button", { name: /Use Service Total/ })).toBeNull();
+
+      await openDurationEditor(user);
+
+      expectDuration(0, 45);
     });
 
     it("refreshes availability when the duration changes", async () => {
@@ -401,9 +549,13 @@ describe("AppointmentForm", () => {
 
       const requestCount = availabilityRequests().length;
 
+      await openDurationEditor(user);
+
       await user.selectOptions(screen.getByLabelText("Hours"), "1");
 
       expectDuration(1, 45);
+      expectDurationSummary("1 hr 45 min");
+
       expect(screen.getByLabelText("Available Time").value).toBe("");
 
       await waitFor(() => {
@@ -429,6 +581,8 @@ describe("AppointmentForm", () => {
 
       await fillAppointmentForm(user);
 
+      await openDurationEditor(user);
+
       await user.selectOptions(screen.getByLabelText("Hours"), "2");
 
       await screen.findByRole("option", { name: "10:30 AM" });
@@ -440,6 +594,8 @@ describe("AppointmentForm", () => {
       await user.click(screen.getByLabelText(/Treatment/));
 
       expectDuration(2, 45);
+      expectDurationSummary("2 hr 45 min");
+
       expect(availabilityRequests()).toHaveLength(requestCount);
 
       expect(screen.getByLabelText("Available Time").value).toBe("2027-01-15T10:30");
@@ -454,6 +610,8 @@ describe("AppointmentForm", () => {
 
       await fillAppointmentForm(user);
 
+      await openDurationEditor(user);
+
       await user.selectOptions(screen.getByLabelText("Hours"), "1");
       await user.selectOptions(screen.getByLabelText("Hours"), "0");
 
@@ -465,12 +623,21 @@ describe("AppointmentForm", () => {
 
       await user.click(screen.getByRole("button", { name: /Use Service Total/ }));
 
-      expectDuration(0, 45);
+      expectDurationSummary("45 min");
+
+      expect(screen.queryByLabelText("Hours")).toBeNull();
+      expect(screen.queryByLabelText("Minutes")).toBeNull();
+
       expect(availabilityRequests()).toHaveLength(requestCount);
 
       expect(screen.getByLabelText("Available Time").value).toBe("2027-01-15T10:30");
 
       expect(screen.getByLabelText("Available Time").disabled).toBe(false);
+
+      await openDurationEditor(user);
+
+      expectDuration(0, 45);
+      expect(availabilityRequests()).toHaveLength(requestCount);
     });
 
     it("submits the overridden duration when creating an appointment", async () => {
@@ -480,8 +647,14 @@ describe("AppointmentForm", () => {
 
       await fillAppointmentForm(user);
 
+      await openDurationEditor(user);
+
       await user.selectOptions(screen.getByLabelText("Hours"), "2");
       await user.selectOptions(screen.getByLabelText("Minutes"), "30");
+
+      await closeDurationEditor(user);
+
+      expectDurationSummary("2 hr 30 min");
 
       await screen.findByRole("option", { name: "10:30 AM" });
 
@@ -502,6 +675,8 @@ describe("AppointmentForm", () => {
     });
 
     it("initializes an existing appointment with its saved duration", async () => {
+      const user = userEvent.setup();
+
       renderAppointmentForm({
         existingAppointment: {
           ...existingAppointment,
@@ -511,6 +686,19 @@ describe("AppointmentForm", () => {
       });
 
       await screen.findByLabelText(/Consultation/);
+
+      expect(
+        screen.getByRole("heading", {
+          name: "Customized Duration",
+        })
+      ).toBeTruthy();
+
+      expectDurationSummary("2 hr 30 min");
+
+      expect(screen.queryByLabelText("Hours")).toBeNull();
+      expect(screen.queryByLabelText("Minutes")).toBeNull();
+
+      await openDurationEditor(user);
 
       expectDuration(2, 30);
       expect(availabilityRequests()).toHaveLength(0);
@@ -529,10 +717,17 @@ describe("AppointmentForm", () => {
 
       const originalTime = screen.getByLabelText("Scheduled At").value;
 
+      await openDurationEditor(user);
+
       await user.selectOptions(screen.getByLabelText("Hours"), "2");
       await user.selectOptions(screen.getByLabelText("Minutes"), "30");
 
+      await closeDurationEditor(user);
+
+      expectDurationSummary("2 hr 30 min");
+
       expect(screen.getByLabelText("Scheduled At").value).toBe(originalTime);
+
       expect(availabilityRequests()).toHaveLength(0);
 
       await user.click(screen.getByRole("button", { name: "Update Appointment" }));
@@ -562,9 +757,14 @@ describe("AppointmentForm", () => {
 
       await screen.findByLabelText(/Consultation/);
 
+      await openDurationEditor(user);
+
       await user.selectOptions(screen.getByLabelText("Minutes"), "0");
 
       expectDuration(0, 0);
+      expectDurationSummary("0 min");
+
+      await closeDurationEditor(user);
 
       await user.click(screen.getByRole("button", { name: "Update Appointment" }));
 
@@ -582,6 +782,8 @@ describe("AppointmentForm", () => {
     });
 
     it("reopens a zero-duration appointment correctly", async () => {
+      const user = userEvent.setup();
+
       renderAppointmentForm({
         existingAppointment: {
           ...existingAppointment,
@@ -591,6 +793,16 @@ describe("AppointmentForm", () => {
       });
 
       await screen.findByLabelText(/Consultation/);
+
+      expectDurationSummary("0 min");
+
+      expect(
+        screen.getByRole("heading", {
+          name: "Customized Duration",
+        })
+      ).toBeTruthy();
+
+      await openDurationEditor(user);
 
       expectDuration(0, 0);
 
@@ -606,11 +818,19 @@ describe("AppointmentForm", () => {
 
       const requestCount = availabilityRequests().length;
 
+      await openDurationEditor(user);
+
       await user.selectOptions(screen.getByLabelText("Minutes"), "0");
 
       expectDuration(0, 0);
+      expectDurationSummary("0 min");
+
+      await closeDurationEditor(user);
+
       expect(availabilityRequests()).toHaveLength(requestCount);
+
       expect(screen.getByLabelText("Available Time").disabled).toBe(true);
+
       expect(screen.getByLabelText("Available Time").value).toBe("");
 
       await user.click(screen.getByRole("button", { name: "Create Appointment" }));

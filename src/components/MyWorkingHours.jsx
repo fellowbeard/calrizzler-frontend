@@ -1,7 +1,7 @@
-import { useEffect, useState } from "react";
-import { useNavigate } from "react-router-dom";
+import { useEffect, useRef, useState } from "react";
 
 import { apiFetch } from "../utils/api.js";
+
 import { DAYS, DEFAULT_RANGE, TIME_OPTIONS, formatRanges, normalizeTime, validateRanges } from "../utils/hours.js";
 
 function emptySchedule() {
@@ -52,24 +52,66 @@ function validateSchedule(schedule) {
 function describeDay(day, businessHours) {
   if (day.mode === "closed") return "Not Working";
 
-  if (day.mode === "custom") return formatRanges(day.ranges);
+  if (day.mode === "custom") {
+    return formatRanges(day.ranges);
+  }
 
   const inherited = businessHours.filter((record) => Number(record.day_of_week) === day.value);
 
   return inherited.length === 0 ? "Closed" : formatRanges(inherited);
 }
 
+function ChevronIcon() {
+  return (
+    <svg
+      width="22"
+      height="22"
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="2.5"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      aria-hidden="true"
+    >
+      <path d="m6 9 6 6 6-6" />
+    </svg>
+  );
+}
+
+function TrashIcon() {
+  return (
+    <svg
+      width="20"
+      height="20"
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="2"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      aria-hidden="true"
+    >
+      <path d="M3 6h18M8 6V4h8v2M5 6l1 14h12l1-14M10 10v6M14 10v6" />
+    </svg>
+  );
+}
+
 export default function MyWorkingHours({ currentUser }) {
-  const navigate = useNavigate();
   const canEdit = currentUser?.role === "owner" || currentUser?.role === "staff";
 
   const [schedule, setSchedule] = useState(emptySchedule);
   const [savedRecords, setSavedRecords] = useState([]);
   const [businessHours, setBusinessHours] = useState([]);
+
   const [isLoading, setIsLoading] = useState(true);
   const [isSaving, setIsSaving] = useState(false);
+  const [hasLoaded, setHasLoaded] = useState(false);
+
   const [error, setError] = useState("");
   const [successMessage, setSuccessMessage] = useState("");
+
+  const savingRef = useRef(false);
 
   useEffect(() => {
     if (!currentUser?.id || !canEdit) return;
@@ -88,6 +130,8 @@ export default function MyWorkingHours({ currentUser }) {
         setSavedRecords(personal);
         setBusinessHours(business);
         setSchedule(buildSchedule(personal));
+        setHasLoaded(true);
+        setError("");
       } catch (requestError) {
         if (active) setError(requestError.message);
       } finally {
@@ -113,7 +157,7 @@ export default function MyWorkingHours({ currentUser }) {
     updateDay(dayIndex, (day) => {
       if (mode === "custom") {
         const businessRanges = businessHours
-          .filter((record) => Number(record.day_of_week) === day.value)
+          .filter((record) => Number(record.day_of_week) === day.value && !record.is_closed)
           .map((record) => ({
             opens_at: normalizeTime(record.opens_at),
             closes_at: normalizeTime(record.closes_at),
@@ -155,7 +199,12 @@ export default function MyWorkingHours({ currentUser }) {
   async function handleSave(event) {
     event.preventDefault();
 
-    if (!currentUser?.id || !canEdit || isSaving) return;
+    if (!currentUser?.id || !canEdit || !hasLoaded || savingRef.current) {
+      return;
+    }
+
+    setError("");
+    setSuccessMessage("");
 
     const validationError = validateSchedule(schedule);
 
@@ -164,13 +213,20 @@ export default function MyWorkingHours({ currentUser }) {
       return;
     }
 
+    savingRef.current = true;
     setIsSaving(true);
-    setError("");
-    setSuccessMessage("");
 
     try {
       const userWorkingHours = schedule.flatMap((day) => {
-        if (day.mode === "closed") return [{ day_of_week: day.value, is_closed: true }];
+        if (day.mode === "closed") {
+          return [
+            {
+              day_of_week: day.value,
+              is_closed: true,
+            },
+          ];
+        }
+
         if (day.mode === "custom") {
           return day.ranges.map(({ opens_at, closes_at }) => ({
             day_of_week: day.value,
@@ -180,141 +236,206 @@ export default function MyWorkingHours({ currentUser }) {
           }));
         }
 
-        return []; // "inherit": no rows means the day follows business hours
+        return [];
       });
 
-      // One request; the server swaps the whole week in a transaction.
       await apiFetch(`/api/v1/users/${currentUser.id}/user_working_hours/replace`, {
         method: "PUT",
-        body: JSON.stringify({ user_working_hours: userWorkingHours }),
+        body: JSON.stringify({
+          user_working_hours: userWorkingHours,
+        }),
       });
 
-      navigate("/settings");
+      setSavedRecords(userWorkingHours);
+
+      setSuccessMessage("Working hours updated successfully!");
     } catch (requestError) {
-      setError(requestError.validationErrors?.[0]?.message || requestError.message);
+      setError(
+        requestError.validationErrors?.[0]?.message || requestError.message || "Unable to update working hours."
+      );
     } finally {
+      savingRef.current = false;
       setIsSaving(false);
     }
   }
 
   if (!canEdit) {
-    return <p>You do not have permission to manage working hours.</p>;
+    return (
+      <main className="working-hours-page flex flex-col gap-6 p-6 sm:p-8">
+        <p>You do not have permission to manage working hours.</p>
+      </main>
+    );
   }
 
   if (isLoading) {
-    return <p>Loading working hours...</p>;
+    return (
+      <main className="working-hours-page flex flex-col gap-6 p-6 sm:p-8">
+        <p role="status">Loading working hours...</p>
+      </main>
+    );
   }
 
   return (
-    <main>
-      <h1>My Working Hours</h1>
+    <main className="working-hours-page flex flex-col gap-6 p-6 sm:p-8">
+      <h1 className="m-0 text-3xl font-bold text-heading sm:text-4xl">My Working Hours</h1>
 
-      <p>
-        Set your personal availability. You can use business hours, choose custom hours, or mark a day as not working.
-      </p>
+      {!hasLoaded ? (
+        <p className="working-hours-error" role="alert">
+          {error || "Unable to load working hours."}
+        </p>
+      ) : (
+        <>
+          <section className="working-hours-section" aria-labelledby="weekly-schedule-heading">
+            <h2 id="weekly-schedule-heading" className="working-hours-section-title">
+              Current Weekly Schedule
+            </h2>
 
-      <section className="business-hours">
-        <h2>Current Weekly Schedule</h2>
+            <dl className="working-hours-summary">
+              {buildSchedule(savedRecords).map((day) => (
+                <div key={day.value} className="working-hours-summary-row">
+                  <dt>{day.label}</dt>
 
-        {buildSchedule(savedRecords).map((day) => (
-          <div key={day.value} className="business-hours-day">
-            <strong>{day.label}: </strong>
-            {describeDay(day, businessHours)}
-          </div>
-        ))}
-      </section>
+                  <dd>
+                    {describeDay(day, businessHours)}
 
-      <form onSubmit={handleSave}>
-        <h2>Edit Working Hours</h2>
+                    {day.mode === "inherit" && <span className="working-hours-inherited"> (Business Hours)</span>}
+                  </dd>
+                </div>
+              ))}
+            </dl>
+          </section>
 
-        {error && (
-          <p className="error" role="alert">
-            {error}
-          </p>
-        )}
+          <form className="working-hours-form" onSubmit={handleSave} aria-busy={isSaving}>
+            <h2 className="working-hours-section-title">Edit Working Hours</h2>
 
-        {successMessage && <p role="status">{successMessage}</p>}
+            <div className="working-hours-days">
+              {schedule.map((day, dayIndex) => (
+                <details key={day.value} className="working-hours-day">
+                  <summary className="working-hours-day-summary">
+                    <span className="working-hours-day-content">
+                      <strong className="working-hours-day-title">{day.label}</strong>
 
-        {schedule.map((day, dayIndex) => (
-          <fieldset key={day.value} disabled={isSaving} style={{ marginBottom: 16, padding: 16 }}>
-            <legend>
-              <strong>{day.label}</strong>
-            </legend>
+                      <span className="working-hours-day-description">
+                        {day.mode === "inherit"
+                          ? "Using Business Hours"
+                          : day.mode === "closed"
+                            ? "Not Working"
+                            : day.ranges.length > 0
+                              ? describeDay(day, businessHours)
+                              : "No hours added"}
+                      </span>
+                    </span>
 
-            <label htmlFor={`mode-${day.value}`}>Availability</label>
+                    <span className="working-hours-chevron">
+                      <ChevronIcon />
+                    </span>
+                  </summary>
 
-            <select
-              id={`mode-${day.value}`}
-              value={day.mode}
-              onChange={(event) => changeMode(dayIndex, event.target.value)}
-            >
-              <option value="inherit">Use Business Hours</option>
-              <option value="custom">Custom Hours</option>
-              <option value="closed">Not Working</option>
-            </select>
+                  <fieldset className="working-hours-day-fields" disabled={isSaving}>
+                    <legend className="sr-only">{day.label} working hours</legend>
 
-            {day.mode === "inherit" && (
-              <div style={{ marginTop: 12 }}>
-                <p style={{ fontWeight: 600, marginBottom: 4 }}>Using business hours</p>
+                    <div className="working-hours-field">
+                      <label htmlFor={`mode-${day.value}`}>Availability</label>
 
-                <p>
-                  <strong>{day.label}:</strong> {describeDay(day, businessHours)}
+                      <select
+                        id={`mode-${day.value}`}
+                        value={day.mode}
+                        onChange={(event) => changeMode(dayIndex, event.target.value)}
+                      >
+                        <option value="inherit">Use Business Hours</option>
+
+                        <option value="custom">Custom Hours</option>
+
+                        <option value="closed">Not Working</option>
+                      </select>
+                    </div>
+
+                    {day.mode === "inherit" && (
+                      <p className="working-hours-hint">{describeDay(day, businessHours)} (Business Hours)</p>
+                    )}
+
+                    {day.mode === "closed" && <p className="working-hours-hint">You are not available on this day.</p>}
+
+                    {day.mode === "custom" && (
+                      <div className="working-hours-ranges">
+                        {day.ranges.map((range, rangeIndex) => (
+                          <div key={rangeIndex} className="working-hours-range">
+                            <div className="working-hours-field">
+                              <label htmlFor={`opens-${day.value}-${rangeIndex}`}>Opens</label>
+
+                              <select
+                                id={`opens-${day.value}-${rangeIndex}`}
+                                value={range.opens_at}
+                                onChange={(event) => updateRange(dayIndex, rangeIndex, "opens_at", event.target.value)}
+                              >
+                                {TIME_OPTIONS.map((option) => (
+                                  <option key={option.value} value={option.value}>
+                                    {option.label}
+                                  </option>
+                                ))}
+                              </select>
+                            </div>
+
+                            <div className="working-hours-field">
+                              <label htmlFor={`closes-${day.value}-${rangeIndex}`}>Closes</label>
+
+                              <select
+                                id={`closes-${day.value}-${rangeIndex}`}
+                                value={range.closes_at}
+                                onChange={(event) => updateRange(dayIndex, rangeIndex, "closes_at", event.target.value)}
+                              >
+                                {TIME_OPTIONS.map((option) => (
+                                  <option key={option.value} value={option.value}>
+                                    {option.label}
+                                  </option>
+                                ))}
+                              </select>
+                            </div>
+
+                            <button
+                              type="button"
+                              className="working-hours-remove"
+                              aria-label={`Remove ${day.label} time range ${rangeIndex + 1}`}
+                              title="Remove Range"
+                              onClick={() => removeRange(dayIndex, rangeIndex)}
+                            >
+                              <TrashIcon />
+                            </button>
+                          </div>
+                        ))}
+
+                        <button type="button" className="working-hours-add" onClick={() => addRange(dayIndex)}>
+                          <span aria-hidden="true">+</span>
+                          Add Hours
+                        </button>
+                      </div>
+                    )}
+                  </fieldset>
+                </details>
+              ))}
+            </div>
+
+            {error && (
+              <p className="working-hours-error" role="alert">
+                {error}
+              </p>
+            )}
+
+            <div className="working-hours-actions">
+              {successMessage && (
+                <p className="working-hours-success" role="status">
+                  <span aria-hidden="true">✓</span>
+                  {successMessage}
                 </p>
-              </div>
-            )}
+              )}
 
-            {day.mode === "closed" && <p>You are not available on this day.</p>}
-
-            {day.mode === "custom" && (
-              <div>
-                {day.ranges.map((range, rangeIndex) => (
-                  <div key={rangeIndex} style={{ marginTop: 12 }}>
-                    <label htmlFor={`opens-${day.value}-${rangeIndex}`}>Opens</label>
-
-                    <select
-                      id={`opens-${day.value}-${rangeIndex}`}
-                      value={range.opens_at}
-                      onChange={(event) => updateRange(dayIndex, rangeIndex, "opens_at", event.target.value)}
-                    >
-                      {TIME_OPTIONS.map((option) => (
-                        <option key={option.value} value={option.value}>
-                          {option.label}
-                        </option>
-                      ))}
-                    </select>
-
-                    <label htmlFor={`closes-${day.value}-${rangeIndex}`}>Closes</label>
-
-                    <select
-                      id={`closes-${day.value}-${rangeIndex}`}
-                      value={range.closes_at}
-                      onChange={(event) => updateRange(dayIndex, rangeIndex, "closes_at", event.target.value)}
-                    >
-                      {TIME_OPTIONS.map((option) => (
-                        <option key={option.value} value={option.value}>
-                          {option.label}
-                        </option>
-                      ))}
-                    </select>
-
-                    <button type="button" onClick={() => removeRange(dayIndex, rangeIndex)}>
-                      Remove Range
-                    </button>
-                  </div>
-                ))}
-
-                <button type="button" onClick={() => addRange(dayIndex)}>
-                  + Add Hours
-                </button>
-              </div>
-            )}
-          </fieldset>
-        ))}
-
-        <button type="submit" disabled={isSaving}>
-          {isSaving ? "Saving..." : "Save My Working Hours"}
-        </button>
-      </form>
+              <button type="submit" className="working-hours-primary" disabled={isSaving}>
+                {isSaving ? "Saving..." : "Save Hours"}
+              </button>
+            </div>
+          </form>
+        </>
+      )}
     </main>
   );
 }

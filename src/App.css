@@ -1430,3 +1430,79 @@ button.appointment-list-row:focus-visible {
   }
 }
 
+/* =========================================================
+   GooeyMenu visual and accessibility refinements
+========================================================= */
+
+.gooey-menu .gooey-menu__label,
+.gooey-menu .gooey-menu__logout-control {
+  background: var(--midnight-blue);
+  color: var(--antique-white);
+  border: 1px solid rgb(245 245 240 / 18%);
+}
+
+.gooey-menu .gooey-menu__item:hover .gooey-menu__label,
+.gooey-menu .gooey-menu__item--active .gooey-menu__label {
+  background: var(--midnight-blue);
+  color: var(--antique-white);
+}
+
+/* Active navigation item */
+
+.gooey-menu .gooey-menu__item--active .gooey-menu__label {
+  color: var(--yellow);
+}
+
+/* Logout */
+
+.gooey-menu .gooey-menu__logout-control button,
+.gooey-menu .gooey-menu__logout:hover .gooey-menu__logout-control button {
+  color: #ffb4c2;
+  background: transparent;
+}
+
+.gooey-menu .gooey-menu__logout:hover .gooey-menu__logout-control {
+  background: var(--midnight-blue);
+}
+
+/* Search and Settings icons */
+
+.gooey-menu .gooey-menu__icon svg {
+  display: block;
+  width: 20px;
+  height: 20px;
+  flex-shrink: 0;
+}
+
+/* Keyboard focus */
+
+.gooey-menu .gooey-menu__toggle:focus-visible,
+.gooey-menu .gooey-menu__item:focus-visible .gooey-menu__label,
+.gooey-menu .gooey-menu__logout-control button:focus-visible {
+  outline: 3px solid var(--yellow);
+  outline-offset: 3px;
+}
+
+/* Expanded navigation backdrop */
+
+button.gooey-menu__backdrop {
+  background: rgb(0 0 0 / 25%);
+}
+
+/* Responsive navigation */
+
+@media (max-width: 1320px) {
+  button.gooey-menu__backdrop {
+    background: rgb(0 0 0 / 80%);
+    backdrop-filter: blur(6px);
+    -webkit-backdrop-filter: blur(6px);
+  }
+}
+
+@media (max-width: 1023px) {
+  nav.gooey-menu {
+    top: 12px;
+    left: 12px;
+  }
+}
+

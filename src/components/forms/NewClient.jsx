@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { useNavigate } from "react-router-dom";
+
 import { apiFetch } from "../../utils/api.js";
 import { useZipLookup } from "../../hooks/useZipLookup.js";
 import { formatStreetAddress } from "../../utils/addressFormatting.js";
@@ -76,76 +77,181 @@ export default function NewClient() {
       });
   }
 
+  function handleCancel() {
+    cancelLookup();
+    navigate("/clients");
+  }
+
   return (
-    <main>
-      <h1>New Client</h1>
+    <main className="clients-page new-client-page flex flex-col gap-6 p-6 sm:p-8">
+      <h1 className="m-0 text-3xl font-bold text-heading sm:text-4xl">New Client</h1>
 
-      {error && <p className="error">{error}</p>}
+      {error && (
+        <p className="client-form-error" role="alert">
+          {error}
+        </p>
+      )}
 
-      <form onSubmit={handleSubmit}>
-        <label htmlFor="first_name">First Name</label>
-        <input id="first_name" name="first_name" value={client.first_name} onChange={handleChange} />
+      <form className="client-form" onSubmit={handleSubmit}>
+        {/* Client information */}
 
-        <label htmlFor="last_name">Last Name</label>
-        <input id="last_name" name="last_name" value={client.last_name} onChange={handleChange} />
+        <section className="client-form-section">
+          <h2>Client Information</h2>
 
-        <label htmlFor="email">Email</label>
-        <input id="email" name="email" type="email" value={client.email} onChange={handleChange} />
+          <div className="client-form-grid">
+            <div className="client-form-field">
+              <label htmlFor="first_name">First Name</label>
 
-        <label htmlFor="phone">Phone</label>
-        <input id="phone" name="phone" value={client.phone} onChange={handleChange} />
+              <input
+                id="first_name"
+                name="first_name"
+                value={client.first_name}
+                onChange={handleChange}
+                autoComplete="given-name"
+              />
+            </div>
 
-        <fieldset>
-          <legend>Address (Optional)</legend>
+            <div className="client-form-field">
+              <label htmlFor="last_name">Last Name</label>
 
-          <label htmlFor="address_line1">Street Address</label>
-          <input
-            id="address_line1"
-            name="address_line1"
-            value={client.address_line1}
-            onChange={handleChange}
-            autoComplete="address-line1"
-          />
+              <input
+                id="last_name"
+                name="last_name"
+                value={client.last_name}
+                onChange={handleChange}
+                autoComplete="family-name"
+              />
+            </div>
 
-          <label htmlFor="address_line2">Apartment / Suite</label>
-          <input
-            id="address_line2"
-            name="address_line2"
-            value={client.address_line2}
-            onChange={handleChange}
-            autoComplete="address-line2"
-          />
+            <div className="client-form-field">
+              <label htmlFor="email">Email</label>
 
-          <label htmlFor="postal_code">ZIP Code</label>
-          <input
-            id="postal_code"
-            name="postal_code"
-            value={client.postal_code}
-            onChange={handleChange}
-            autoComplete="postal-code"
-            inputMode="numeric"
-            maxLength={5}
-          />
+              <input
+                id="email"
+                name="email"
+                type="email"
+                value={client.email}
+                onChange={handleChange}
+                autoComplete="email"
+              />
+            </div>
 
-          {isLookingUpZip && <p>Looking up ZIP code...</p>}
+            <div className="client-form-field">
+              <label htmlFor="phone">Phone</label>
 
-          {zipError && <p className="error">{zipError} You can enter the city and state manually.</p>}
+              <input
+                id="phone"
+                name="phone"
+                type="tel"
+                value={client.phone}
+                onChange={handleChange}
+                autoComplete="tel"
+              />
+            </div>
+          </div>
+        </section>
 
-          <label htmlFor="city">City</label>
-          <input id="city" name="city" value={client.city} onChange={handleChange} autoComplete="address-level2" />
+        {/* Address */}
 
-          <label htmlFor="state">State</label>
-          <input
-            id="state"
-            name="state"
-            value={client.state}
-            onChange={handleChange}
-            autoComplete="address-level1"
-            maxLength={2}
-          />
-        </fieldset>
+        <section className="client-form-section">
+          <fieldset className="client-address-fieldset">
+            <legend>
+              Address
+              <span className="client-form-optional"> (Optional)</span>
+            </legend>
 
-        <button type="submit">Create Client</button>
+            <div className="client-address-fields">
+              <div className="client-form-field">
+                <label htmlFor="address_line1">Street Address</label>
+
+                <input
+                  id="address_line1"
+                  name="address_line1"
+                  value={client.address_line1}
+                  onChange={handleChange}
+                  autoComplete="address-line1"
+                />
+              </div>
+
+              <div className="client-form-field">
+                <label htmlFor="address_line2">Apartment / Suite</label>
+
+                <input
+                  id="address_line2"
+                  name="address_line2"
+                  value={client.address_line2}
+                  onChange={handleChange}
+                  autoComplete="address-line2"
+                />
+              </div>
+
+              <div className="client-address-grid">
+                <div className="client-form-field">
+                  <label htmlFor="postal_code">ZIP Code</label>
+
+                  <input
+                    id="postal_code"
+                    name="postal_code"
+                    value={client.postal_code}
+                    onChange={handleChange}
+                    autoComplete="postal-code"
+                    inputMode="numeric"
+                    maxLength={5}
+                  />
+                </div>
+
+                <div className="client-form-field">
+                  <label htmlFor="city">City</label>
+
+                  <input
+                    id="city"
+                    name="city"
+                    value={client.city}
+                    onChange={handleChange}
+                    autoComplete="address-level2"
+                  />
+                </div>
+
+                <div className="client-form-field">
+                  <label htmlFor="state">State</label>
+
+                  <input
+                    id="state"
+                    name="state"
+                    value={client.state}
+                    onChange={handleChange}
+                    autoComplete="address-level1"
+                    maxLength={2}
+                  />
+                </div>
+              </div>
+
+              {isLookingUpZip && (
+                <p className="client-form-hint" role="status">
+                  Looking up ZIP code...
+                </p>
+              )}
+
+              {zipError && (
+                <p className="client-form-error" role="alert">
+                  {zipError} You can enter the city and state manually.
+                </p>
+              )}
+            </div>
+          </fieldset>
+        </section>
+
+        {/* Actions */}
+
+        <div className="client-form-actions">
+          <button type="button" className="client-form-secondary" onClick={handleCancel}>
+            Cancel
+          </button>
+
+          <button type="submit" className="client-form-primary">
+            Create Client
+          </button>
+        </div>
       </form>
     </main>
   );

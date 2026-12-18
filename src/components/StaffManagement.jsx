@@ -1,6 +1,29 @@
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
+
 import InviteUser from "./InviteUser.jsx";
 import { apiFetch } from "../utils/api.js";
+
+const AVATAR_COLORS = ["var(--yellow)", "var(--hot-pink)", "var(--orange)", "var(--antique-white)"];
+
+function getName(user) {
+  return [user.first_name, user.last_name].filter(Boolean).join(" ") || user.email;
+}
+
+function getInitials(user) {
+  return (
+    [user.first_name, user.last_name]
+      .filter(Boolean)
+      .map((name) => name.charAt(0))
+      .join("")
+      .toUpperCase() || user.email?.charAt(0).toUpperCase()
+  );
+}
+
+function getRoleLabel(role) {
+  if (role === "owner") return "Owner";
+  if (role === "read_only") return "Read Only";
+  return "Staff";
+}
 
 export default function StaffManagement({ currentUser }) {
   const [users, setUsers] = useState([]);
@@ -8,6 +31,9 @@ export default function StaffManagement({ currentUser }) {
   const [savingUserId, setSavingUserId] = useState(null);
   const [error, setError] = useState("");
   const [successMessage, setSuccessMessage] = useState("");
+  const [feedbackUserId, setFeedbackUserId] = useState(null);
+
+  const savingRef = useRef(false);
 
   useEffect(() => {
     let active = true;
@@ -28,26 +54,44 @@ export default function StaffManagement({ currentUser }) {
     };
   }, []);
 
+  function beginSave(userId) {
+    savingRef.current = true;
+
+    setSavingUserId(userId);
+    setFeedbackUserId(userId);
+    setError("");
+    setSuccessMessage("");
+  }
+
+  function finishSave() {
+    savingRef.current = false;
+    setSavingUserId(null);
+  }
+
+  function replaceUser(updatedUser) {
+    setUsers((previous) => previous.map((user) => (user.id === updatedUser.id ? updatedUser : user)));
+  }
+
   async function handleRoleChange(user, newRole) {
-    if (user.id === currentUser.id || !user.active || savingUserId !== null || newRole === user.role) {
+    if (
+      user.id === currentUser.id ||
+      !user.active ||
+      savingRef.current ||
+      newRole === user.role ||
+      !["owner", "staff"].includes(newRole)
+    ) {
       return;
     }
 
-    const previousRole = user.role;
-
     if (newRole === "owner") {
-      const name = [user.first_name, user.last_name].filter(Boolean).join(" ") || user.email;
-
       const confirmed = window.confirm(
-        `Promote ${name} to Owner? They will have full access to account settings and staff management.`
+        `Promote ${getName(user)} to Owner? They will have full access to account settings and staff management.`
       );
 
       if (!confirmed) return;
     }
 
-    setSavingUserId(user.id);
-    setError("");
-    setSuccessMessage("");
+    beginSave(user.id);
 
     try {
       const updatedUser = await apiFetch(`/api/v1/users/${user.id}/update_role`, {
@@ -57,20 +101,17 @@ export default function StaffManagement({ currentUser }) {
         }),
       });
 
-      setUsers((previous) => previous.map((item) => (item.id === updatedUser.id ? updatedUser : item)));
-
-      setSuccessMessage("User role updated.");
+      replaceUser(updatedUser);
+      setSuccessMessage("User role updated!");
     } catch (requestError) {
-      setUsers((previous) => previous.map((item) => (item.id === user.id ? { ...item, role: previousRole } : item)));
-
       setError(requestError.validationErrors?.[0]?.message || requestError.message);
     } finally {
-      setSavingUserId(null);
+      finishSave();
     }
   }
 
   async function handleDeactivate(user) {
-    if (user.id === currentUser.id || !user.active || savingUserId !== null) {
+    if (user.id === currentUser.id || !user.active || savingRef.current) {
       return;
     }
 
@@ -80,9 +121,7 @@ export default function StaffManagement({ currentUser }) {
 
     if (!confirmed) return;
 
-    setSavingUserId(user.id);
-    setError("");
-    setSuccessMessage("");
+    beginSave(user.id);
 
     try {
       await apiFetch(`/api/v1/users/${user.id}`, {
@@ -95,12 +134,12 @@ export default function StaffManagement({ currentUser }) {
     } catch (requestError) {
       setError(requestError.validationErrors?.[0]?.message || requestError.message);
     } finally {
-      setSavingUserId(null);
+      finishSave();
     }
   }
 
   async function handleActivate(user) {
-    if (user.id === currentUser.id || user.active || savingUserId !== null) {
+    if (user.id === currentUser.id || user.active || savingRef.current) {
       return;
     }
 
@@ -110,125 +149,147 @@ export default function StaffManagement({ currentUser }) {
 
     if (!confirmed) return;
 
-    setSavingUserId(user.id);
-    setError("");
-    setSuccessMessage("");
+    beginSave(user.id);
 
     try {
       const updatedUser = await apiFetch(`/api/v1/users/${user.id}/activate`, {
         method: "PATCH",
       });
 
-      setUsers((previous) => previous.map((item) => (item.id === updatedUser.id ? updatedUser : item)));
-
-      setSuccessMessage("User reactivated.");
+      replaceUser(updatedUser);
+      setSuccessMessage("User reactivated!");
     } catch (requestError) {
       setError(requestError.validationErrors?.[0]?.message || requestError.message);
     } finally {
-      setSavingUserId(null);
+      finishSave();
     }
   }
 
   return (
-    <main>
-      <h1>Staff Management</h1>
+    <main className="staff-page flex flex-col gap-6 p-6 sm:p-8">
+      <h1 className="m-0 text-3xl font-bold text-heading sm:text-4xl">Staff Management</h1>
 
       <InviteUser />
 
-      <section>
-        <h2>Current Staff</h2>
+      <section className="staff-directory" aria-labelledby="staff-directory-heading">
+        <div className="staff-directory-header">
+          <h2 id="staff-directory-heading">Current Staff</h2>
 
-        {error && (
-          <p className="error" role="alert">
+          {!isLoading && users.length > 0 && (
+            <span className="staff-count">
+              {users.length} {users.length === 1 ? "team member" : "team members"}
+            </span>
+          )}
+        </div>
+
+        {error && feedbackUserId === null && (
+          <p className="staff-error" role="alert">
             {error}
           </p>
         )}
 
-        {successMessage && <p role="status">{successMessage}</p>}
+        {isLoading && <p role="status">Loading staff...</p>}
 
-        {isLoading && <p>Loading staff...</p>}
-
-        {!isLoading && !error && users.length === 0 && <p>No staff members found.</p>}
+        {!isLoading && !error && users.length === 0 && <p className="staff-empty">No staff members found.</p>}
 
         {!isLoading && users.length > 0 && (
-          <table>
-            <thead>
-              <tr>
-                <th scope="col">Name</th>
-                <th scope="col">Email</th>
-                <th scope="col">Role</th>
-                <th scope="col">Status</th>
-                <th scope="col">Actions</th>
-              </tr>
-            </thead>
+          <ul className="staff-list">
+            {users.map((user) => {
+              const isSelf = user.id === currentUser.id;
+              const canManage = !isSelf && user.active;
+              const name = getName(user);
+              const isSaving = savingUserId === user.id;
 
-            <tbody>
-              {users.map((user) => {
-                const isSelf = user.id === currentUser.id;
-                const canManage = !isSelf && user.active;
+              return (
+                <li key={user.id} className="staff-card" aria-busy={isSaving}>
+                  <div className="staff-card-header">
+                    <div
+                      className="staff-avatar"
+                      style={{
+                        backgroundColor: AVATAR_COLORS[user.id % AVATAR_COLORS.length],
+                      }}
+                      aria-hidden="true"
+                    >
+                      {user.avatar_url ? <img src={user.avatar_url} alt="" /> : getInitials(user)}
+                    </div>
 
-                const name = [user.first_name, user.last_name].filter(Boolean).join(" ") || "—";
+                    <div className="staff-identity">
+                      <strong className="staff-name">{name}</strong>
 
-                return (
-                  <tr key={user.id}>
-                    <td>{name}</td>
-                    <td>{user.email}</td>
+                      <span className="staff-email">{user.email}</span>
+                    </div>
 
-                    <td>
+                    <span className={`staff-status ${user.active ? "staff-status-active" : "staff-status-inactive"}`}>
+                      <span className="staff-status-dot" aria-hidden="true" />
+
+                      {user.active ? "Active" : "Deactivated"}
+                    </span>
+                  </div>
+
+                  <div className="staff-card-controls">
+                    <div className="staff-role">
                       {canManage ? (
-                        <select
-                          aria-label={`Role for ${name}`}
-                          value={user.role}
-                          disabled={savingUserId !== null}
-                          onChange={(event) => handleRoleChange(user, event.target.value)}
-                        >
-                          <option value="owner">Owner</option>
-                          <option value="staff">Staff</option>
+                        <>
+                          <label htmlFor={`role-${user.id}`}>Role</label>
 
-                          {user.role === "read_only" && (
-                            <option value="read_only" disabled>
-                              Read Only (Development)
-                            </option>
-                          )}
-                        </select>
-                      ) : user.role === "read_only" ? (
-                        "Read Only"
-                      ) : user.role === "owner" ? (
-                        "Owner"
+                          <select
+                            id={`role-${user.id}`}
+                            aria-label={`Role for ${name}`}
+                            value={user.role}
+                            disabled={savingUserId !== null}
+                            onChange={(event) => handleRoleChange(user, event.target.value)}
+                          >
+                            <option value="owner">Owner</option>
+
+                            <option value="staff">Staff</option>
+
+                            {user.role === "read_only" && (
+                              <option value="read_only" disabled>
+                                Read Only
+                              </option>
+                            )}
+                          </select>
+                        </>
                       ) : (
-                        "Staff"
-                      )}
-                    </td>
+                        <>
+                          <span className="staff-role-label">Role</span>
 
-                    <td>
-                      <span
-                        style={{
-                          color: user.active ? "#1A4040" : "#FF6B1A",
-                          fontWeight: 600,
-                        }}
+                          <strong>{getRoleLabel(user.role)}</strong>
+                        </>
+                      )}
+                    </div>
+
+                    {isSelf ? (
+                      <span className="staff-self">Your account</span>
+                    ) : (
+                      <button
+                        type="button"
+                        className={user.active ? "staff-deactivate" : "staff-activate"}
+                        disabled={savingUserId !== null}
+                        aria-label={`${user.active ? "Deactivate" : "Activate"} ${name}`}
+                        onClick={() => (user.active ? handleDeactivate(user) : handleActivate(user))}
                       >
-                        {user.active ? "Active" : "Deactivated"}
-                      </span>
-                    </td>
+                        {isSaving ? "Saving..." : user.active ? "Deactivate" : "Activate"}
+                      </button>
+                    )}
+                  </div>
 
-                    <td>
-                      {!isSelf && (
-                        <button
-                          type="button"
-                          disabled={savingUserId !== null}
-                          onClick={() => (user.active ? handleDeactivate(user) : handleActivate(user))}
-                        >
-                          {savingUserId === user.id ? "Saving..." : user.active ? "Deactivate" : "Activate"}
-                        </button>
-                      )}
+                  {feedbackUserId === user.id && error && (
+                    <p className="staff-error" role="alert">
+                      {error}
+                    </p>
+                  )}
 
-                      {isSelf && <span>Your account</span>}
-                    </td>
-                  </tr>
-                );
-              })}
-            </tbody>
-          </table>
+                  {feedbackUserId === user.id && successMessage && (
+                    <p className="staff-success" role="status">
+                      <span aria-hidden="true">✓</span>
+                      {successMessage}
+                    </p>
+                  )}
+                </li>
+              );
+            })}
+          </ul>
         )}
       </section>
     </main>
