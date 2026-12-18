@@ -1,0 +1,103 @@
+/* =========================================================
+   Client Detail — Color Blocking
+========================================================= */
+
+/* Client identity */
+
+.client-detail-page .client-detail-header {
+  background: var(--yellow);
+  border-color: var(--yellow);
+  color: var(--black);
+}
+
+.client-detail-header .client-detail-identity h1 {
+  color: var(--black);
+}
+
+.client-detail-header .client-detail-avatar {
+  background: var(--midnight-blue) !important;
+  border-color: var(--midnight-blue);
+  color: var(--yellow);
+}
+
+.client-detail-header .client-detail-pink {
+  border-color: var(--black);
+}
+
+.client-detail-header .client-detail-pink:hover:not(:disabled) {
+  box-shadow: 0 0 0 2px var(--black);
+}
+
+/* Client information */
+
+.client-detail-page > section.client-detail-panel {
+  background: var(--deep-teal);
+  border-color: var(--deep-teal);
+
+  --text: var(--antique-white);
+  --text-h: var(--antique-white);
+  --control-border: var(--antique-white);
+  --border: var(--inverse-border);
+  --focus-ring: var(--yellow);
+  --accent-bg: rgb(255 255 255 / 10%);
+  --bg: var(--inverse-bg);
+  --error-text: var(--inverse-error-text);
+
+  color: var(--antique-white);
+}
+
+.client-detail-page > section.client-detail-panel
+  .client-detail-contact-icon {
+  color: var(--yellow);
+}
+
+.client-detail-page > section.client-detail-panel
+  .client-detail-success {
+  color: var(--yellow);
+}
+
+.client-detail-page > section.client-detail-panel
+  .client-detail-success span {
+  background: var(--yellow);
+  color: var(--deep-teal);
+}
+
+/* Existing notes — stationery treatment */
+
+.client-detail-page .client-detail-note {
+  background: var(--antique-white);
+  border-color: var(--stone);
+  border-left-color: var(--deep-teal);
+
+  --text: var(--deep-teal);
+  --text-h: var(--black);
+  --control-border: var(--deep-teal);
+  --focus-ring: var(--royal-blue);
+  --accent-bg: rgb(26 64 64 / 8%);
+  --bg: var(--white);
+  --error-text: var(--danger);
+
+  color: var(--deep-teal);
+}
+
+/* Focus on yellow surfaces */
+
+.client-detail-header .client-detail-button:focus-visible {
+  outline-color: var(--midnight-blue);
+}
+
+/* High contrast */
+
+@media (forced-colors: active) {
+  .client-detail-page .client-detail-header,
+  .client-detail-page > section.client-detail-panel,
+  .client-detail-page .client-detail-note {
+    border-color: CanvasText;
+  }
+}
+
+@media (prefers-color-scheme: light) {
+  .client-detail-page .client-detail-note {
+    background: var(--white);
+  }
+}

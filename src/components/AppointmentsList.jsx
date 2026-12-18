@@ -12,6 +12,7 @@ import {
 } from "../utils/timezone.js";
 
 import { formatDuration } from "../utils/duration.js";
+import { ChevronDownIcon, PlusIcon } from "./icons.jsx";
 
 const FILTERS = [
   { value: "upcoming", label: "Upcoming" },
@@ -27,42 +28,6 @@ function formatAppointmentDate(dateTime, timezone) {
     day: "numeric",
     year: "numeric",
   }).format(new Date(dateTime));
-}
-
-function PlusIcon() {
-  return (
-    <svg
-      width="22"
-      height="22"
-      viewBox="0 0 24 24"
-      fill="none"
-      stroke="currentColor"
-      strokeWidth="2.5"
-      strokeLinecap="round"
-      aria-hidden="true"
-    >
-      <path d="M12 5v14M5 12h14" />
-    </svg>
-  );
-}
-
-function ChevronIcon() {
-  return (
-    <svg
-      width="20"
-      height="20"
-      viewBox="0 0 24 24"
-      fill="none"
-      stroke="currentColor"
-      strokeWidth="2.5"
-      strokeLinecap="round"
-      strokeLinejoin="round"
-      className="appointment-card-chevron"
-      aria-hidden="true"
-    >
-      <path d="m6 9 6 6 6-6" />
-    </svg>
-  );
 }
 
 export default function AppointmentsList({ currentUser, currentAccount }) {
@@ -166,12 +131,12 @@ export default function AppointmentsList({ currentUser, currentAccount }) {
   };
 
   return (
-    <main className="appointments-page flex flex-col gap-6 p-6 sm:p-8">
+    <main className="app-page appointments-page">
       <header className="appointments-page-header">
         <h1 className="m-0 text-3xl font-bold text-heading sm:text-4xl">Appointments</h1>
 
         <button type="button" className="appointments-new-button" onClick={() => navigate("/appointments/new")}>
-          <PlusIcon />
+          <PlusIcon size={22} strokeWidth={2.5} />
           New Appointment
         </button>
       </header>
@@ -274,7 +239,7 @@ export default function AppointmentsList({ currentUser, currentAccount }) {
                             {isPastAppointment ? "Past" : "Upcoming"}
                           </span>
 
-                          <ChevronIcon />
+                          <ChevronDownIcon strokeWidth={2.5} className="appointment-card-chevron" />
                         </span>
                       </summary>
 

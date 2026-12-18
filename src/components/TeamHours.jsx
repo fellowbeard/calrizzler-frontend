@@ -126,7 +126,7 @@ export default function TeamHours({ users = EMPTY_USERS, timezone }) {
     <details className="team-hours team-hours-panel">
       <summary className="team-hours-summary">
         <div className="min-w-0">
-          <h2 className="m-0! text-2xl! font-bold! text-heading!">Team Hours</h2>
+          <h2 className="m-0 text-2xl font-bold text-heading">Team Hours</h2>
 
           <p className="mt-2 text-sm text-body">View your team's working schedules.</p>
         </div>

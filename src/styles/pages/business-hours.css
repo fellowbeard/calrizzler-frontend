@@ -1,0 +1,524 @@
+
+
+/* =========================================================
+   Business Hours Editor
+========================================================= */
+
+.business-hours-editor {
+  box-sizing: border-box;
+
+  width: 100%;
+  min-width: 0;
+
+  color: var(--text);
+  text-align: left;
+  letter-spacing: normal;
+}
+
+.business-hours-editor *,
+.business-hours-editor *::before,
+.business-hours-editor *::after {
+  box-sizing: border-box;
+}
+
+.business-hours-editor-heading {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.business-hours-editor-heading h1,
+.business-hours-editor-heading h2 {
+  margin: 0;
+
+  color: var(--text-h);
+
+  font-size: 1.5rem;
+  font-weight: 700;
+  line-height: 1.4;
+}
+
+.business-hours-editor-heading p {
+  margin: 0;
+
+  color: var(--text);
+
+  font-size: 0.9rem;
+  line-height: 1.6;
+}
+
+/* Form layout */
+
+.business-hours-editor-form {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+
+  width: 100%;
+  min-width: 0;
+  margin: 0;
+}
+
+.business-hours-cards {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+/* Day cards */
+
+.business-hours-card {
+  min-width: 0;
+
+  border: 1px solid var(--border);
+  border-left: 5px solid var(--card-accent);
+  border-radius: 14px;
+
+  background: var(--card-bg);
+}
+
+.business-hours-card-summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+
+  min-height: 88px;
+  padding: 16px 20px;
+
+  border-radius: 10px;
+
+  list-style: none;
+  cursor: pointer;
+}
+
+.business-hours-card-summary::-webkit-details-marker {
+  display: none;
+}
+
+.business-hours-card-summary::marker {
+  content: "";
+}
+
+.business-hours-card-heading {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  gap: 6px;
+
+  min-width: 0;
+}
+
+.business-hours-card-heading strong {
+  color: var(--text-h);
+
+  font-size: 1rem;
+  font-weight: 700;
+  line-height: 1.5;
+}
+
+.business-hours-card-description {
+  color: var(--text);
+
+  font-size: 0.9rem;
+  line-height: 1.5;
+
+  overflow-wrap: anywhere;
+}
+
+.business-hours-inheritance {
+  color: var(--text);
+
+  font-size: 0.75rem;
+  line-height: 1.5;
+}
+
+.business-hours-editor .business-hours-closed {
+  color: var(--warning-text);
+  font-weight: 500;
+}
+
+.business-hours-chevron {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+
+  color: var(--link-color);
+
+  transition: transform 150ms ease;
+}
+
+.business-hours-card[open]
+  > .business-hours-card-summary
+  .business-hours-chevron {
+  transform: rotate(180deg);
+}
+
+/* Expanded day */
+
+.business-hours-card-fields {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+
+  min-width: 0;
+  margin: 0;
+  padding: 20px;
+
+  border: 0;
+  border-top: 1px solid var(--border);
+}
+
+/* Open for business checkbox */
+
+.business-hours-open-control {
+  display: inline-flex;
+  align-items: center;
+  align-self: flex-start;
+  gap: 12px;
+
+  min-height: 44px;
+
+  color: var(--text-h);
+
+  font-size: 0.9rem;
+  font-weight: 500;
+
+  cursor: pointer;
+}
+
+.business-hours-open-control input {
+  flex-shrink: 0;
+
+  width: 20px;
+  height: 20px;
+  margin: 0;
+
+  accent-color: var(--hot-pink);
+
+  cursor: pointer;
+}
+
+/* Time ranges */
+
+.business-hours-time-ranges {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.business-hours-time-range {
+  display: grid;
+  grid-template-columns:
+    minmax(0, 1fr)
+    minmax(0, 1fr)
+    48px;
+
+  align-items: end;
+  gap: 12px;
+}
+
+.business-hours-field {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+
+  min-width: 0;
+}
+
+.business-hours-field label {
+  margin: 0;
+
+  color: var(--text);
+
+  font-size: 0.85rem;
+  font-weight: 500;
+}
+
+.business-hours-field select {
+  display: block;
+
+  width: 100%;
+  min-width: 0;
+  min-height: 48px;
+
+  margin: 0;
+  padding: 10px 12px;
+
+  border: 1px solid var(--control-border);
+  border-radius: 10px;
+
+  background: var(--bg);
+  color: var(--text-h);
+
+  font: inherit;
+  font-size: 0.9rem;
+}
+
+/* Buttons */
+
+.business-hours-editor-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+
+  min-height: 44px;
+
+  margin: 0;
+  padding: 10px 16px;
+
+  border: 1px solid transparent;
+  border-radius: 10px;
+
+  font: inherit;
+  font-size: 0.85rem;
+  font-weight: 700;
+  line-height: 1.5;
+
+  text-align: center;
+
+  cursor: pointer;
+}
+
+.business-hours-editor-button svg {
+  flex-shrink: 0;
+
+  width: 18px;
+  height: 18px;
+}
+
+.business-hours-secondary {
+  border-color: var(--control-border);
+
+  background: transparent;
+  color: var(--text);
+}
+
+.business-hours-secondary:hover:not(:disabled) {
+  background: var(--accent-bg);
+}
+
+.business-hours-remove {
+  width: 48px;
+  height: 48px;
+  padding: 0;
+
+  border-color: var(--error-text);
+
+  background: transparent;
+  color: var(--error-text);
+}
+
+.business-hours-remove:hover:not(:disabled) {
+  background: var(--error-text);
+  color: var(--bg);
+}
+
+.business-hours-save {
+  background: var(--hot-pink);
+  color: var(--black);
+}
+
+.business-hours-save:hover:not(:disabled) {
+  box-shadow: 0 0 0 2px var(--text-h);
+}
+
+.business-hours-editor-button:disabled,
+.business-hours-card-fields:disabled
+  :is(input, select, button) {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.business-hours-range-actions {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.business-hours-save-actions {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  flex-wrap: wrap;
+  gap: 16px;
+}
+
+/* Read-only business hours */
+
+.business-hours-readonly {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+
+  margin: 0;
+  padding: 24px;
+
+  border: 1px solid var(--border);
+  border-radius: 14px;
+
+  background: var(--card-bg);
+}
+
+.business-hours-readonly-row {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.business-hours-readonly-row dt {
+  color: var(--text-h);
+  font-weight: 500;
+}
+
+.business-hours-readonly-row dd {
+  margin: 0;
+  text-align: right;
+}
+
+/* Feedback */
+
+.business-hours-feedback-success {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+
+  margin: 0;
+
+  color: var(--success-text);
+
+  font-size: 1rem;
+  font-weight: 700;
+  line-height: 1.5;
+}
+
+.business-hours-feedback-success span {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+
+  width: 30px;
+  height: 30px;
+
+  border-radius: 50%;
+
+  background: var(--success-badge-bg);
+  color: var(--success-badge-text);
+
+  font-size: 1.1rem;
+}
+
+.business-hours-feedback-error {
+  margin: 0;
+  padding: 12px 14px;
+
+  border: 1px solid var(--error-text);
+  border-radius: 10px;
+
+  background: var(--bg);
+  color: var(--error-text);
+
+  font-size: 0.9rem;
+  line-height: 1.6;
+
+  overflow-wrap: anywhere;
+}
+
+.business-hours-editor .business-hours-card-invalid {
+  border-color: var(--error-text);
+}
+
+/* Keyboard accessibility */
+
+.business-hours-editor :is(
+  .business-hours-card-summary,
+  .business-hours-editor-button,
+  input,
+  select
+):focus-visible {
+  outline: 3px solid var(--focus-ring);
+  outline-offset: 3px;
+}
+
+/* Onboarding */
+
+.business-hours-onboarding {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+
+  padding: 0;
+}
+
+/* Mobile layout */
+
+@media (max-width: 600px) {
+
+  .business-hours-card-summary,
+  .business-hours-card-fields {
+    padding: 16px;
+  }
+
+  .business-hours-save-actions {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .business-hours-save {
+    width: 100%;
+  }
+
+  .business-hours-range-actions {
+    gap: 10px;
+  }
+
+  .business-hours-range-actions
+    .business-hours-editor-button {
+    flex: 1;
+  }
+}
+
+@media (max-width: 400px) {
+  .business-hours-time-range {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .business-hours-remove {
+    grid-column: 2;
+    justify-self: end;
+  }
+
+  .business-hours-range-actions {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .business-hours-range-actions
+    .business-hours-editor-button {
+    width: 100%;
+  }
+}
+
+/* High contrast */
+
+@media (forced-colors: active) {
+  .business-hours-card,
+  .business-hours-editor-button,
+  .business-hours-field select {
+    border-color: ButtonText;
+  }
+
+  .business-hours-feedback-success span {
+    border: 1px solid CanvasText;
+  }
+
+  .business-hours-chevron {
+    color: CanvasText;
+  }
+}

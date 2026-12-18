@@ -1,0 +1,406 @@
+/* =========================================================
+   Service Form
+========================================================= */
+
+.service-form {
+  box-sizing: border-box;
+
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+
+  width: 100%;
+  min-width: 0;
+
+  padding: 24px;
+
+  border: 1px solid var(--border);
+  border-radius: 16px;
+
+  background: var(--card-bg);
+  color: var(--text);
+
+  font-family: var(--sans);
+  letter-spacing: normal;
+  text-align: left;
+}
+
+.service-form *,
+.service-form *::before,
+.service-form *::after {
+  box-sizing: border-box;
+}
+
+.service-form .service-form-title {
+  margin: 0;
+
+  color: var(--text-h);
+
+  font-size: 1.35rem;
+  font-weight: 700;
+  line-height: 1.4;
+}
+
+/* ---------------------------------------------------------
+   Field layout
+--------------------------------------------------------- */
+
+.service-form .service-form-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
+  gap: 16px;
+
+  min-width: 0;
+}
+
+.service-form .service-form-field {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 8px;
+
+  min-width: 0;
+}
+
+.service-form .service-form-field > label {
+  margin: 0;
+
+  color: var(--text-h);
+
+  font-size: 0.9rem;
+  font-weight: 500;
+}
+
+/* ---------------------------------------------------------
+   Native controls
+--------------------------------------------------------- */
+
+.service-form :is(input, select, textarea) {
+  display: block;
+
+  width: 100%;
+  min-width: 0;
+  min-height: 48px;
+
+  margin: 0;
+  padding: 12px 14px;
+
+  border: 1px solid var(--control-border);
+  border-radius: 10px;
+
+  background: var(--bg);
+  color: var(--text-h);
+
+  font: inherit;
+  font-size: 1rem;
+  line-height: 1.5;
+}
+
+.service-form textarea {
+  min-height: 110px;
+  resize: vertical;
+}
+
+.service-form input::placeholder {
+  color: var(--text);
+  opacity: 0.85;
+}
+
+.service-form :is(input, select, textarea)[aria-invalid="true"] {
+  border-color: var(--error-text);
+}
+
+.service-form :is(input, select, textarea, button):disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+/* ---------------------------------------------------------
+   Price input
+--------------------------------------------------------- */
+
+.service-form .service-price-input {
+  position: relative;
+  min-width: 0;
+}
+
+.service-form .service-price-input > span {
+  position: absolute;
+  top: 50%;
+  left: 14px;
+
+  color: var(--text);
+
+  font-weight: 500;
+
+  transform: translateY(-50%);
+  pointer-events: none;
+}
+
+.service-form .service-price-input input {
+  padding-left: 36px;
+}
+
+/* ---------------------------------------------------------
+   Duration
+--------------------------------------------------------- */
+
+.service-form .service-duration-fieldset {
+  min-width: 0;
+
+  margin: 0;
+  padding: 16px;
+
+  border: 1px solid var(--border);
+  border-radius: 12px;
+}
+
+.service-form .service-duration-fieldset legend {
+  padding: 0 8px;
+
+  color: var(--text-h);
+
+  font-size: 0.95rem;
+  font-weight: 700;
+}
+
+.service-form .service-duration-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.service-form .service-duration-summary {
+  margin: 16px 0 0;
+  padding: 12px 16px;
+
+  border-radius: 10px;
+
+  background: var(--midnight-blue);
+  color: var(--antique-white);
+
+  font-size: 0.9rem;
+  font-weight: 500;
+}
+
+/* ---------------------------------------------------------
+   Validation
+--------------------------------------------------------- */
+
+.service-form .service-form-error {
+  margin: 0;
+  padding: 12px 14px;
+
+  border: 1px solid var(--error-text);
+  border-radius: 10px;
+
+  background: var(--bg);
+  color: var(--error-text);
+
+  font-size: 0.85rem;
+  line-height: 1.6;
+
+  overflow-wrap: anywhere;
+}
+
+.service-form .service-duration-fieldset .service-form-error {
+  margin-top: 16px;
+}
+
+/* ---------------------------------------------------------
+   Form actions
+--------------------------------------------------------- */
+
+.service-form .service-form-actions {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+
+  padding-top: 4px;
+}
+
+.service-form .service-form-save-actions {
+  display: flex;
+  justify-content: flex-end;
+  flex-wrap: wrap;
+  gap: 12px;
+
+  margin-left: auto;
+}
+
+.service-form
+  :is(
+    .service-form-primary,
+    .service-form-secondary,
+    .service-form-archive
+  ) {
+  min-height: 48px;
+
+  margin: 0;
+  padding: 12px 20px;
+
+  border: 2px solid transparent;
+  border-radius: 12px;
+
+  font: inherit;
+  font-size: 0.95rem;
+  font-weight: 700;
+
+  cursor: pointer;
+
+  transition:
+    background-color 150ms ease,
+    box-shadow 150ms ease;
+}
+
+.service-form .service-form-primary {
+  background: var(--orange);
+  color: var(--black);
+}
+
+.service-form .service-form-primary:hover:not(:disabled) {
+  box-shadow: 0 0 0 2px var(--text-h);
+}
+
+.service-form .service-form-secondary {
+  border-color: var(--control-border);
+
+  background: transparent;
+  color: var(--text-h);
+}
+
+.service-form .service-form-secondary:hover:not(:disabled) {
+  background: var(--accent-bg);
+}
+
+.service-form .service-form-archive {
+  border-color: var(--error-text);
+
+  background: transparent;
+  color: var(--error-text);
+}
+
+.service-form .service-form-archive:hover:not(:disabled) {
+  box-shadow: 0 0 0 1px var(--error-text);
+}
+
+.service-form :is(input, select, textarea, button):focus-visible {
+  outline: 3px solid var(--focus-ring);
+  outline-offset: 3px;
+}
+
+/* ---------------------------------------------------------
+   Services and Service Form — dark mode
+--------------------------------------------------------- */
+
+@media (prefers-color-scheme: dark) {
+  .service-form .service-duration-summary {
+    background: var(--deep-teal);
+  }
+}
+
+/* ---------------------------------------------------------
+   Responsive layout
+--------------------------------------------------------- */
+
+@media (max-width: 600px) {
+
+  .services-page-header {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 16px;
+  }
+
+  .services-page .services-new-button {
+    width: 100%;
+  }
+
+  .services-page .services-card {
+    padding: 12px;
+  }
+
+  .services-page .services-card-main {
+    gap: 12px;
+  }
+
+  .services-page .services-card-title {
+    font-size: 0.95rem;
+  }
+
+  .services-page .services-card-meta {
+    gap: 8px;
+    font-size: 0.8rem;
+  }
+
+  .services-page .services-secondary-button {
+    padding-inline: 12px;
+  }
+
+  .services-page .services-secondary-button svg {
+    display: none;
+  }
+
+  .service-form {
+    padding: 16px;
+    gap: 16px;
+  }
+
+  .service-form .service-form-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .service-form .service-form-actions {
+    flex-direction: column-reverse;
+    align-items: stretch;
+  }
+
+  .service-form .service-form-save-actions {
+    flex-direction: column-reverse;
+    width: 100%;
+    margin: 0;
+  }
+
+  .service-form .service-form-actions button {
+    width: 100%;
+  }
+}
+
+@media (max-width: 360px) {
+  .services-page .services-card-main {
+    flex-wrap: wrap;
+  }
+
+  .services-page .services-card-summary {
+    flex-basis: 100%;
+  }
+
+  .services-page .services-secondary-button {
+    margin-left: auto;
+  }
+}
+
+/* ---------------------------------------------------------
+   Forced colors / high contrast mode
+--------------------------------------------------------- */
+
+@media (forced-colors: active) {
+  .services-page
+    :is(
+      .services-card,
+      .services-new-button,
+      .services-secondary-button,
+      .services-archive-toggle
+    ),
+  .service-form,
+  .service-form :is(input, select, textarea, button) {
+    border-color: ButtonText;
+  }
+
+  .services-page .services-card-summary:focus-visible,
+  .services-page button:focus-visible,
+  .service-form :is(input, select, textarea, button):focus-visible {
+    outline-color: Highlight;
+  }
+}

@@ -1,0 +1,392 @@
+.service-description {
+  margin: 0.35rem 0 0.75rem;
+  padding: 0.75rem;
+  border-left: 3px solid var(--orange);
+}
+
+/* =========================================================
+   Services page
+========================================================= */
+
+.services-page {
+  box-sizing: border-box;
+
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
+
+  font-family: var(--sans);
+  letter-spacing: normal;
+  text-align: left;
+
+  color: var(--text);
+}
+
+.services-page-onboarding {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.services-page-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 20px;
+}
+
+/* ---------------------------------------------------------
+   New service action
+--------------------------------------------------------- */
+
+.services-page .services-new-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+
+  min-height: 52px;
+  padding: 12px 20px;
+
+  border: 2px solid transparent;
+  border-radius: 12px;
+
+  background: var(--orange);
+  color: var(--black);
+
+  font: inherit;
+  font-weight: 700;
+
+  cursor: pointer;
+  transition: box-shadow 150ms ease;
+}
+
+.services-page .services-new-button:hover {
+  box-shadow: 0 0 0 2px var(--text-h);
+}
+
+.services-page svg {
+  flex-shrink: 0;
+}
+
+/* ---------------------------------------------------------
+   Service count and directory
+--------------------------------------------------------- */
+
+.services-page .services-count {
+  margin: 0;
+
+  color: var(--text);
+
+  font-size: 0.85rem;
+  font-weight: 500;
+}
+
+.services-page .services-directory {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+
+  width: 100%;
+  min-width: 0;
+
+  margin: 0;
+  padding: 0;
+
+  list-style: none;
+}
+
+/* ---------------------------------------------------------
+   Service cards
+--------------------------------------------------------- */
+
+.services-page .services-card {
+  box-sizing: border-box;
+
+  min-width: 0;
+  margin: 0;
+  padding: 16px 18px;
+
+  border: 1px solid var(--border);
+  border-left: 5px solid var(--card-accent);
+  border-radius: 14px;
+
+  background: var(--card-bg);
+  color: var(--text-h);
+}
+
+.services-page .services-card-main {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+
+  min-width: 0;
+}
+
+.services-page .services-card-summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex: 1;
+
+  min-width: 0;
+  min-height: 44px;
+
+  margin: 0;
+  padding: 0;
+
+  border: 0;
+  border-radius: 6px;
+
+  background: transparent;
+  color: var(--text-h);
+
+  font: inherit;
+  text-align: left;
+
+  cursor: pointer;
+}
+
+.services-page .services-card-content {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 6px;
+  flex: 1;
+
+  min-width: 0;
+}
+
+.services-page .services-card-title {
+  font-size: 1.05rem;
+  font-weight: 700;
+  line-height: 1.5;
+
+  overflow-wrap: anywhere;
+}
+
+.services-page .services-card-meta {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+
+  color: var(--text);
+
+  font-size: 0.85rem;
+  line-height: 1.5;
+}
+
+.services-page .services-card-price {
+  color: var(--accent-text);
+  font-weight: 700;
+}
+
+.services-page .services-chevron {
+  color: var(--link-color);
+
+  transition: transform 180ms ease;
+}
+
+.services-page .services-chevron.is-expanded {
+  transform: rotate(180deg);
+}
+
+/* ---------------------------------------------------------
+   Expanded service description
+--------------------------------------------------------- */
+
+.services-page .services-card-description {
+  margin-top: 14px;
+  padding-top: 14px;
+
+  border-top: 1px solid var(--border);
+
+  color: var(--text);
+
+  font-size: 0.9rem;
+  line-height: 1.6;
+
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+/* ---------------------------------------------------------
+   Edit and restore buttons
+--------------------------------------------------------- */
+
+.services-page .services-secondary-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  gap: 8px;
+
+  min-height: 44px;
+  padding: 10px 14px;
+
+  border: 1px solid var(--control-border);
+  border-radius: 10px;
+
+  background: transparent;
+  color: var(--text-h);
+
+  font: inherit;
+  font-size: 0.85rem;
+  font-weight: 500;
+
+  cursor: pointer;
+}
+
+.services-page .services-secondary-button:hover {
+  background: var(--accent-bg);
+}
+
+/* ---------------------------------------------------------
+   Archived services
+--------------------------------------------------------- */
+
+.services-page .services-archive-section {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+
+  min-width: 0;
+}
+
+.services-page .services-archive-toggle {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 12px;
+
+  width: 100%;
+  min-height: 48px;
+
+  padding: 12px 16px;
+
+  border: 1px solid var(--control-border);
+  border-radius: 12px;
+
+  background: transparent;
+  color: var(--text-h);
+
+  font: inherit;
+  font-size: 0.9rem;
+  font-weight: 500;
+
+  cursor: pointer;
+}
+
+.services-page .services-archive-toggle:hover {
+  background: var(--accent-bg);
+}
+
+.services-page .services-archive-count {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+
+  min-width: 26px;
+  min-height: 26px;
+
+  padding: 2px 8px;
+
+  border-radius: 20px;
+
+  background: var(--deep-teal);
+  color: var(--antique-white);
+
+  font-size: 0.75rem;
+  font-weight: 700;
+}
+
+.services-page .services-archive-content {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.services-page .services-archive-content[hidden],
+.services-page .services-card-description[hidden] {
+  display: none;
+}
+
+.services-page .services-archive-content h2 {
+  margin: 0;
+
+  color: var(--text-h);
+
+  font-size: 1.15rem;
+  font-weight: 700;
+}
+
+.services-page .services-card-archived {
+  border-left-color: var(--card-accent-muted);
+  background: var(--bg);
+}
+
+.services-page .services-archived-label {
+  display: inline-flex;
+  align-items: center;
+
+  padding: 4px 10px;
+
+  border: 1px solid var(--control-border);
+  border-radius: 20px;
+
+  color: var(--text);
+
+  font-size: 0.7rem;
+  font-weight: 500;
+}
+
+/* ---------------------------------------------------------
+   Empty and error states
+--------------------------------------------------------- */
+
+.services-page .services-empty {
+  padding: 32px 20px;
+
+  border: 1px solid var(--border);
+  border-radius: 14px;
+
+  background: var(--surface);
+  color: var(--text);
+
+  text-align: center;
+}
+
+.services-page .services-empty p {
+  margin: 0;
+}
+
+.services-page .services-error {
+  margin: 0;
+  padding: 14px 16px;
+
+  border: 1px solid var(--error-text);
+  border-radius: 10px;
+
+  color: var(--error-text);
+
+  overflow-wrap: anywhere;
+}
+
+/* ---------------------------------------------------------
+   Keyboard accessibility
+--------------------------------------------------------- */
+
+.services-page
+  :is(
+    .services-new-button,
+    .services-card-summary,
+    .services-secondary-button,
+    .services-archive-toggle
+  ):focus-visible {
+  outline: 3px solid var(--focus-ring);
+  outline-offset: 3px;
+}

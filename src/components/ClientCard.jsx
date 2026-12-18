@@ -354,7 +354,7 @@ export default function ClientCard({ currentUser, currentAccount }) {
 
   if (!client) {
     return (
-      <main className="client-detail-page flex flex-col gap-6 p-6 sm:p-8">
+      <main className="app-page client-detail-page">
         {errorMessage ? (
           <p className="client-detail-error" role="alert">
             {errorMessage}
@@ -422,7 +422,7 @@ export default function ClientCard({ currentUser, currentAccount }) {
   }
 
   return (
-    <main className="client-detail-page flex flex-col gap-6 p-6 sm:p-8">
+    <main className="app-page client-detail-page">
       {errorMessage && (
         <p className="client-detail-error" role="alert">
           {errorMessage}

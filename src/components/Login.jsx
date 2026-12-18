@@ -169,7 +169,7 @@ export default function Login({ setCurrentUser }) {
       >
         <div className="flex w-full max-w-md flex-col gap-6">
           <header className="flex flex-col gap-2">
-            <h1 id="login-heading" className="m-0! text-3xl! leading-tight! font-bold! tracking-tight! text-heading!">
+            <h1 id="login-heading" className="m-0 text-3xl leading-tight font-bold tracking-tight text-heading">
               Hello there.
             </h1>
 

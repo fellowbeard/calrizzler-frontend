@@ -1,0 +1,367 @@
+
+
+/* ---------------------------------------------------------
+   Page header
+--------------------------------------------------------- */
+
+.clients-page-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 20px;
+}
+
+/* ---------------------------------------------------------
+   New client action
+--------------------------------------------------------- */
+
+.clients-page .clients-new-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+
+  min-height: 52px;
+  padding: 12px 20px;
+
+  border: 2px solid transparent;
+  border-radius: 12px;
+
+  background: var(--yellow);
+  color: var(--black);
+
+  font: inherit;
+  font-weight: 700;
+
+  cursor: pointer;
+  transition: box-shadow 150ms ease;
+}
+
+.clients-new-button svg {
+  flex-shrink: 0;
+}
+
+.clients-page .clients-new-button:hover {
+  box-shadow: 0 0 0 2px var(--text-h);
+}
+
+/* ---------------------------------------------------------
+   Client search
+--------------------------------------------------------- */
+
+.clients-page .clients-search-field {
+  box-sizing: border-box;
+
+  display: flex;
+  align-items: center;
+  gap: 12px;
+
+  width: 100%;
+  min-width: 0;
+  min-height: 52px;
+
+  padding: 0 16px;
+
+  border: 1px solid var(--control-border);
+  border-radius: 12px;
+
+  background: var(--card-bg);
+  color: var(--text);
+}
+
+.clients-search-field > svg {
+  flex-shrink: 0;
+}
+
+.clients-page .clients-search-field input {
+  box-sizing: border-box;
+
+  flex: 1;
+
+  width: 100%;
+  min-width: 0;
+  min-height: 52px;
+
+  margin: 0;
+  padding: 12px 0;
+
+  border: 0;
+  border-radius: 0;
+
+  background: transparent;
+  color: var(--text-h);
+
+  font: inherit;
+  font-size: 0.95rem;
+
+  outline: none;
+  box-shadow: none;
+}
+
+.clients-page .clients-search-field input::placeholder {
+  color: var(--text);
+  opacity: 0.85;
+}
+
+.clients-page .clients-search-field:focus-within {
+  outline: 3px solid var(--focus-ring);
+  outline-offset: 3px;
+}
+
+/* ---------------------------------------------------------
+   Client count
+--------------------------------------------------------- */
+
+.clients-page .clients-count {
+  margin: 0;
+
+  color: var(--text);
+
+  font-size: 0.85rem;
+  font-weight: 500;
+}
+
+/* ---------------------------------------------------------
+   Client directory
+--------------------------------------------------------- */
+
+.clients-page .clients-directory {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+
+  width: 100%;
+  min-width: 0;
+
+  margin: 0;
+  padding: 0;
+
+  list-style: none;
+}
+
+.clients-page .clients-directory > li {
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+}
+
+/* ---------------------------------------------------------
+   Client cards
+--------------------------------------------------------- */
+
+.clients-page .client-directory-link {
+  box-sizing: border-box;
+
+  display: flex;
+  align-items: center;
+  gap: 16px;
+
+  width: 100%;
+  min-width: 0;
+  min-height: 76px;
+
+  padding: 14px 18px;
+
+  border: 1px solid var(--border);
+  border-left: 5px solid var(--card-accent);
+  border-radius: 14px;
+
+  background: var(--card-bg);
+  color: var(--text-h);
+
+  text-decoration: none;
+
+  transition:
+    border-color 150ms ease,
+    box-shadow 150ms ease;
+}
+
+.clients-page .client-directory-link:visited {
+  color: var(--text-h);
+}
+
+/* ---------------------------------------------------------
+   Client initials
+--------------------------------------------------------- */
+
+.clients-page .client-directory-avatar {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+
+  width: 46px;
+  height: 46px;
+
+  border-radius: 50%;
+
+  background: var(--yellow);
+  color: var(--black);
+
+  font-size: 0.9rem;
+  font-weight: 700;
+}
+
+.clients-page .client-directory-avatar.avatar-yellow {
+  background: var(--yellow);
+}
+
+.clients-page .client-directory-avatar.avatar-pink {
+  background: var(--pink-light);
+}
+
+.clients-page .client-directory-avatar.avatar-orange {
+  background: var(--orange);
+}
+
+.clients-page .client-directory-avatar.avatar-antique {
+  background: var(--antique-white);
+  border: 1px solid var(--deep-teal);
+}
+
+/* ---------------------------------------------------------
+   Client name and navigation indicator
+--------------------------------------------------------- */
+
+.clients-page .client-directory-name {
+  flex: 1;
+
+  min-width: 0;
+
+  color: var(--text-h);
+
+  font-size: 1rem;
+  font-weight: 700;
+  line-height: 1.5;
+
+  overflow-wrap: anywhere;
+}
+
+.clients-page .client-directory-chevron {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+
+  color: var(--link-color);
+}
+
+/* ---------------------------------------------------------
+   Loading, empty and error states
+--------------------------------------------------------- */
+
+.clients-page .clients-loading {
+  margin: 0;
+
+  color: var(--text);
+}
+
+.clients-page .clients-empty {
+  padding: 32px 20px;
+
+  border: 1px solid var(--border);
+  border-radius: 14px;
+
+  background: var(--surface);
+  color: var(--text);
+
+  text-align: center;
+}
+
+.clients-page .clients-empty p {
+  margin: 0;
+}
+
+.clients-page .clients-error {
+  margin: 0;
+  padding: 14px 16px;
+
+  border: 1px solid var(--error-text);
+  border-radius: 10px;
+
+  color: var(--error-text);
+
+  overflow-wrap: anywhere;
+}
+
+/* ---------------------------------------------------------
+   Keyboard accessibility
+--------------------------------------------------------- */
+
+.clients-page
+  :is(
+    .clients-new-button,
+    .client-directory-link
+  ):focus-visible {
+  outline: 3px solid var(--focus-ring);
+  outline-offset: 4px;
+}
+
+@media (max-width: 600px) {
+
+  .clients-page-header {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 16px;
+  }
+
+  .clients-page .clients-new-button {
+    width: 100%;
+  }
+
+  .clients-page .clients-search-field {
+    gap: 10px;
+    padding-inline: 12px;
+  }
+
+  .clients-page .clients-search-field input {
+    font-size: 0.85rem;
+  }
+
+  .clients-page .client-directory-link {
+    gap: 12px;
+
+    min-height: 68px;
+    padding: 12px;
+  }
+
+  .clients-page .client-directory-avatar {
+    width: 40px;
+    height: 40px;
+
+    font-size: 0.8rem;
+  }
+}
+
+/* ---------------------------------------------------------
+   Forced colors / high contrast mode
+--------------------------------------------------------- */
+
+@media (forced-colors: active) {
+  .clients-page
+    :is(
+      .clients-new-button,
+      .client-directory-link,
+      .clients-search-field,
+      .client-directory-avatar
+    ) {
+    border-color: ButtonText;
+  }
+
+  .clients-page .client-directory-avatar {
+    border: 1px solid CanvasText;
+  }
+
+  .clients-page
+    :is(
+      .clients-new-button,
+      .client-directory-link
+    ):focus-visible {
+    outline-color: Highlight;
+  }
+
+  .clients-page .clients-search-field:focus-within {
+    outline-color: Highlight;
+  }
+}

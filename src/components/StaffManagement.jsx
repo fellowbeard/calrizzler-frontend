@@ -166,7 +166,7 @@ export default function StaffManagement({ currentUser }) {
   }
 
   return (
-    <main className="staff-page flex flex-col gap-6 p-6 sm:p-8">
+    <main className="app-page staff-page">
       <h1 className="m-0 text-3xl font-bold text-heading sm:text-4xl">Staff Management</h1>
 
       <InviteUser />

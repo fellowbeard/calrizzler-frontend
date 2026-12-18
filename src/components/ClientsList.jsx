@@ -2,6 +2,7 @@ import { useEffect, useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
 
 import { apiFetch } from "../utils/api.js";
+import { ChevronRightIcon, PlusIcon, SearchIcon } from "./icons.jsx";
 
 const AVATAR_COLORS = ["yellow", "pink", "orange", "antique"];
 
@@ -10,59 +11,6 @@ function getClientInitials(client) {
     .filter(Boolean)
     .join("")
     .toUpperCase();
-}
-
-function PlusIcon() {
-  return (
-    <svg
-      width="22"
-      height="22"
-      viewBox="0 0 24 24"
-      fill="none"
-      stroke="currentColor"
-      strokeWidth="2.5"
-      strokeLinecap="round"
-      aria-hidden="true"
-    >
-      <path d="M12 5v14M5 12h14" />
-    </svg>
-  );
-}
-
-function SearchIcon() {
-  return (
-    <svg
-      width="22"
-      height="22"
-      viewBox="0 0 24 24"
-      fill="none"
-      stroke="currentColor"
-      strokeWidth="2"
-      strokeLinecap="round"
-      aria-hidden="true"
-    >
-      <circle cx="11" cy="11" r="7" />
-      <path d="m20 20-4-4" />
-    </svg>
-  );
-}
-
-function ChevronIcon() {
-  return (
-    <svg
-      width="20"
-      height="20"
-      viewBox="0 0 24 24"
-      fill="none"
-      stroke="currentColor"
-      strokeWidth="2.5"
-      strokeLinecap="round"
-      strokeLinejoin="round"
-      aria-hidden="true"
-    >
-      <path d="m9 6 6 6-6 6" />
-    </svg>
-  );
 }
 
 export default function ClientsList() {
@@ -118,18 +66,18 @@ export default function ClientsList() {
   }
 
   return (
-    <main className="clients-page flex flex-col gap-6 p-6 sm:p-8">
+    <main className="app-page clients-page">
       <header className="clients-page-header">
         <h1 className="m-0 text-3xl font-bold text-heading sm:text-4xl">Clients</h1>
 
         <button type="button" className="clients-new-button" onClick={handleNewClient}>
-          <PlusIcon />
+          <PlusIcon size={22} strokeWidth={2.5} />
           New Client
         </button>
       </header>
 
       <div className="clients-search-field">
-        <SearchIcon />
+        <SearchIcon size={22} />
 
         <label htmlFor="client-search" className="sr-only">
           Search Clients
@@ -176,7 +124,7 @@ export default function ClientsList() {
                       </strong>
 
                       <span className="client-directory-chevron">
-                        <ChevronIcon />
+                        <ChevronRightIcon strokeWidth={2.5} />
                       </span>
                     </Link>
                   </li>

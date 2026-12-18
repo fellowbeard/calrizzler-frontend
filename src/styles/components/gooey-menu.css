@@ -1,0 +1,358 @@
+/*
+ * GooeyMenu (components/GooeyMenu.jsx)
+ *
+ * Fixed top-left navigation that "melts" open using an SVG goo filter.
+ *
+ * Inputs from React:
+ *   --menu-count  on .gooey-menu: total rows including Logout, so the
+ *                 container and body grow when links are added/removed.
+ *   --index       on every .gooey-menu__shape / .gooey-menu__item: row
+ *                 position, used for placement and staggered animation.
+ *
+ * Sizing tokens (--gooey-menu-*) live in tokens.css. If you change the
+ * toggle size, check --nav-clearance-* there too.
+ */
+
+.gooey-menu {
+  position: fixed;
+  top: 24px;
+  left: 24px;
+  z-index: 1100;
+
+  width: 280px;
+  height: calc(
+    var(--gooey-menu-toggle-size) +
+    (var(--menu-count) * var(--gooey-menu-row-height)) +
+    16px
+  );
+
+  pointer-events: none;
+}
+
+/* Hamburger / X button ------------------------------------------------ */
+
+.gooey-menu__toggle {
+  position: absolute;
+  top: 0;
+  left: 0;
+  z-index: 5;
+
+  width: var(--gooey-menu-toggle-size);
+  height: var(--gooey-menu-toggle-size);
+
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+
+  color: var(--antique-white);
+  background: var(--midnight-blue);
+
+  cursor: pointer;
+  pointer-events: auto;
+
+  transition: transform 220ms ease;
+}
+
+.gooey-menu__toggle:hover {
+  transform: scale(1.06);
+}
+
+.gooey-menu--open .gooey-menu__toggle {
+  transform: scale(0.96);
+}
+
+.gooey-menu__hamburger {
+  position: absolute;
+  inset: 0;
+}
+
+.gooey-menu__hamburger span {
+  position: absolute;
+  left: 19px;
+
+  width: 26px;
+  height: 3px;
+
+  border-radius: 999px;
+  background: var(--antique-white);
+
+  transition:
+    top 200ms ease,
+    transform 200ms ease,
+    opacity 150ms ease;
+}
+
+.gooey-menu__hamburger span:nth-child(1) {
+  top: 22px;
+}
+
+.gooey-menu__hamburger span:nth-child(2) {
+  top: 30px;
+}
+
+.gooey-menu__hamburger span:nth-child(3) {
+  top: 38px;
+}
+
+.gooey-menu--open .gooey-menu__hamburger span:nth-child(1) {
+  top: 30px;
+  transform: rotate(45deg);
+}
+
+.gooey-menu--open .gooey-menu__hamburger span:nth-child(2) {
+  opacity: 0;
+  transform: scaleX(0);
+}
+
+.gooey-menu--open .gooey-menu__hamburger span:nth-child(3) {
+  top: 30px;
+  transform: rotate(-45deg);
+}
+
+/* SVG goo filter ------------------------------------------------------ */
+
+.gooey-menu__filter {
+  position: absolute;
+  width: 0;
+  height: 0;
+  overflow: hidden;
+}
+
+.gooey-menu__shapes {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+
+  pointer-events: none;
+
+  filter: url("#calrizzler-goo");
+}
+
+/* Vertical body running through all of the menu lobes. */
+.gooey-menu__shapes::before {
+  content: "";
+
+  position: absolute;
+  top: 28px;
+  left: 8px;
+
+  width: 48px;
+  height: calc((var(--menu-count) * var(--gooey-menu-row-height)) + 34px);
+
+  border-radius: 24px;
+  background: var(--midnight-blue);
+
+  opacity: 0;
+  transform: scaleY(0);
+  transform-origin: top;
+
+  transition:
+    opacity 120ms ease,
+    transform 400ms cubic-bezier(0.18, 0.89, 0.32, 1.18);
+}
+
+.gooey-menu--open .gooey-menu__shapes::before {
+  opacity: 1;
+  transform: scaleY(1);
+}
+
+/* One rounded lobe per row. */
+.gooey-menu__shape {
+  position: absolute;
+  top: 2px;
+  left: 2px;
+
+  width: var(--gooey-menu-shape-size);
+  height: var(--gooey-menu-shape-size);
+
+  border-radius: 50%;
+  background: var(--midnight-blue);
+
+  opacity: 0;
+  transform: translateY(0) scale(0.4);
+
+  transition:
+    transform 400ms cubic-bezier(0.18, 0.89, 0.32, 1.28),
+    opacity 120ms ease;
+  transition-delay: calc(var(--index) * 45ms);
+}
+
+.gooey-menu--open .gooey-menu__shape {
+  opacity: 1;
+  transform: translateY(calc(56px + (var(--index) * var(--gooey-menu-row-height)))) scale(1);
+}
+
+/* Menu items ---------------------------------------------------------- */
+
+.gooey-menu__items {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+
+  pointer-events: none;
+}
+
+.gooey-menu--open .gooey-menu__items {
+  pointer-events: auto;
+}
+
+.gooey-menu__item {
+  position: absolute;
+  top: calc(63px + (var(--index) * var(--gooey-menu-row-height)));
+  left: 7px;
+
+  display: flex;
+  align-items: center;
+  min-width: 220px;
+
+  color: var(--black);
+  text-decoration: none;
+
+  opacity: 0;
+  pointer-events: none;
+
+  transform: scale(0.4);
+  transform-origin: 25px center;
+
+  transition:
+    transform 400ms cubic-bezier(0.18, 0.89, 0.32, 1.28),
+    opacity 150ms ease;
+  transition-delay: calc(20ms + (var(--index) * 50ms));
+}
+
+.gooey-menu--open .gooey-menu__item {
+  opacity: 1;
+  pointer-events: auto;
+  transform: scale(1);
+}
+
+/* Letter or icon inside each lobe. */
+.gooey-menu__icon {
+  position: relative;
+  z-index: 2;
+
+  display: grid;
+  place-items: center;
+  flex: 0 0 50px;
+
+  width: 50px;
+  height: 50px;
+
+  border-radius: 50%;
+
+  color: var(--antique-white);
+
+  font-size: 1rem;
+  font-weight: 800;
+}
+
+.gooey-menu__icon svg {
+  display: block;
+  width: 20px;
+  height: 20px;
+  flex-shrink: 0;
+}
+
+/* Pill labels --------------------------------------------------------- */
+
+.gooey-menu__label,
+.gooey-menu__logout-control {
+  margin-left: 10px;
+  padding: 9px 14px;
+
+  border: 1px solid rgb(245 245 240 / 18%);
+  border-radius: 999px;
+
+  color: var(--antique-white);
+  background: var(--midnight-blue);
+
+  box-shadow: 0 7px 20px rgb(0 0 0 / 13%);
+
+  font-weight: 700;
+  white-space: nowrap;
+
+  transition:
+    transform 180ms ease,
+    box-shadow 180ms ease;
+}
+
+.gooey-menu__item:hover .gooey-menu__label,
+.gooey-menu__logout:hover .gooey-menu__logout-control {
+  box-shadow: 0 9px 24px rgb(0 0 0 / 18%);
+  transform: translateX(4px);
+}
+
+.gooey-menu__item--active .gooey-menu__label {
+  color: var(--yellow);
+}
+
+/* Logout -------------------------------------------------------------- */
+
+.gooey-menu__logout {
+  color: var(--danger);
+}
+
+.gooey-menu__logout-control {
+  padding: 0;
+  overflow: hidden;
+}
+
+.gooey-menu__logout-control button {
+  padding: 9px 14px;
+  border: 0;
+
+  color: var(--inverse-error-text);
+  background: transparent;
+
+  font: inherit;
+  font-weight: 700;
+
+  cursor: pointer;
+}
+
+/* Keyboard focus ------------------------------------------------------ */
+
+.gooey-menu__item:focus-visible {
+  outline: none;
+}
+
+.gooey-menu__toggle:focus-visible,
+.gooey-menu__item:focus-visible .gooey-menu__label,
+.gooey-menu__logout-control button:focus-visible {
+  outline: 3px solid var(--yellow);
+  outline-offset: 3px;
+}
+
+/* Backdrop while open ------------------------------------------------- */
+
+.gooey-menu__backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 1090;
+
+  padding: 0;
+  border: 0;
+
+  background: rgb(0 0 0 / 25%);
+
+  cursor: default;
+}
+
+/* Responsive ---------------------------------------------------------- */
+
+/* Below 1320px the menu overlaps page content, so dim it more. */
+@media (max-width: 1320px) {
+  .gooey-menu__backdrop {
+    background: rgb(0 0 0 / 80%);
+    backdrop-filter: blur(6px);
+    -webkit-backdrop-filter: blur(6px);
+  }
+}
+
+@media (max-width: 1023px) {
+  .gooey-menu {
+    top: 12px;
+    left: 12px;
+    max-width: calc(100vw - 24px);
+  }
+}

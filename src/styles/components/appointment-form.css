@@ -1,0 +1,567 @@
+/* ========================================
+   Appointment Form
+   ======================================== */
+
+.appointment-form {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  width: 100%;
+  min-width: 0;
+  text-align: left;
+  color: var(--text);
+}
+
+.appointment-form *,
+.appointment-form *::before,
+.appointment-form *::after {
+  box-sizing: border-box;
+}
+
+.appointment-form .appointment-form-title {
+  margin: 0;
+  color: var(--text-h);
+  font-size: clamp(1.5rem, 4vw, 2.25rem);
+  font-weight: 700;
+  line-height: 1.25;
+}
+
+/* Section cards */
+
+.appointment-form .appointment-form-section {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  min-width: 0;
+  padding: 24px;
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  background: var(--card-bg);
+}
+
+.appointment-form .appointment-form-section h3,
+.appointment-form .appointment-services-fieldset legend {
+  margin: 0;
+  padding: 0;
+  color: var(--text-h);
+  font-size: 1.15rem;
+  font-weight: 700;
+}
+
+.appointment-form p {
+  margin: 0;
+  line-height: 1.6;
+}
+
+/* Field layout */
+
+.appointment-form .appointment-form-field {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 8px;
+  min-width: 0;
+}
+
+.appointment-form .appointment-form-field > label {
+  margin: 0;
+  color: var(--text-h);
+  font-size: 0.9rem;
+  font-weight: 500;
+}
+
+.appointment-form .appointment-form-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+  min-width: 0;
+}
+
+/* Native form controls */
+
+.appointment-form input:not([type="checkbox"]),
+.appointment-form select,
+.appointment-form textarea {
+  display: block;
+  width: 100%;
+  min-width: 0;
+  min-height: 48px;
+  margin: 0;
+  padding: 12px 14px;
+  border: 1px solid var(--control-border);
+  border-radius: 10px;
+  background: var(--bg);
+  color: var(--text-h);
+  font: inherit;
+  font-size: 1rem;
+  line-height: 1.5;
+}
+
+.appointment-form textarea {
+  min-height: 110px;
+  resize: vertical;
+}
+
+.appointment-form textarea::placeholder {
+  color: var(--text);
+  opacity: 0.85;
+}
+
+.appointment-form select:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.appointment-form :is(input, select, textarea, button):focus-visible {
+  outline: 3px solid var(--focus-ring);
+  outline-offset: 3px;
+}
+
+/* Inline client creation */
+
+.appointment-form .appointment-new-client {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  padding: 16px;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  background: var(--bg);
+}
+
+.appointment-form .appointment-new-client h4 {
+  margin: 0;
+  color: var(--text-h);
+  font-weight: 700;
+}
+
+/* Service selection */
+
+.appointment-form .appointment-services-fieldset,
+.appointment-form .appointment-duration-fieldset {
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.appointment-form .appointment-service-grid {
+  display: grid;
+  grid-template-columns: repeat(
+    auto-fit,
+    minmax(min(100%, 240px), 1fr)
+  );
+  gap: 12px;
+  margin-top: 16px;
+}
+
+.appointment-form .appointment-service-option {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-width: 0;
+  min-height: 76px;
+  margin: 0;
+  padding: 14px;
+  border: 2px solid var(--control-border);
+  border-radius: 12px;
+  background: var(--bg);
+  color: var(--text-h);
+  cursor: pointer;
+  transition:
+    background-color 150ms ease,
+    border-color 150ms ease;
+}
+
+.appointment-form .appointment-service-option.is-selected {
+  border-color: var(--orange);
+  background: var(--orange);
+  color: var(--black);
+}
+
+.appointment-form .appointment-service-option:has(input:focus-visible) {
+  outline: 3px solid var(--focus-ring);
+  outline-offset: 3px;
+}
+
+.appointment-form .appointment-service-option input {
+  width: 20px;
+  height: 20px;
+  margin: 0;
+  flex-shrink: 0;
+  accent-color: var(--midnight-blue);
+  cursor: pointer;
+}
+
+.appointment-form .appointment-service-content {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.appointment-form .appointment-service-content strong {
+  font-size: 0.95rem;
+  font-weight: 700;
+}
+
+.appointment-form .appointment-service-meta {
+  font-size: 0.85rem;
+}
+
+/* Duration */
+
+.appointment-form .appointment-duration-fieldset legend {
+  margin-bottom: 12px;
+  padding: 0;
+  color: var(--text-h);
+  font-size: 0.95rem;
+  font-weight: 500;
+}
+
+.appointment-form .appointment-duration-override {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 16px;
+  border: 1px solid var(--control-border);
+  border-radius: 12px;
+  background: var(--bg);
+  font-size: 0.9rem;
+}
+
+/* Feedback */
+
+.appointment-form .appointment-form-hint {
+  color: var(--text);
+  font-size: 0.85rem;
+}
+
+.appointment-form .appointment-form-error {
+  padding: 14px 16px;
+  border: 1px solid var(--error-text);
+  border-radius: 10px;
+  color: var(--error-text);
+  background: var(--bg);
+  overflow-wrap: anywhere;
+}
+
+/* Actions */
+
+.appointment-form .appointment-form-actions {
+  display: flex;
+  justify-content: flex-end;
+  flex-wrap: wrap;
+  gap: 12px;
+  padding-top: 4px;
+}
+
+.appointment-form .appointment-form-primary,
+.appointment-form .appointment-form-secondary {
+  min-height: 48px;
+  margin: 0;
+  padding: 12px 20px;
+  border: 2px solid transparent;
+  border-radius: 12px;
+  font: inherit;
+  font-size: 0.95rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.appointment-form .appointment-form-primary {
+  background: var(--hot-pink);
+  color: var(--black);
+}
+
+.appointment-form .appointment-form-secondary {
+  border-color: var(--control-border);
+  background: transparent;
+  color: var(--text-h);
+}
+
+.appointment-form .appointment-form-primary:hover {
+  box-shadow: 0 0 0 2px var(--text-h);
+}
+
+.appointment-form .appointment-form-secondary:hover {
+  background: var(--accent-bg);
+}
+
+/* Responsive layout */
+
+@media (max-width: 600px) {
+  .appointment-form {
+    gap: 16px;
+  }
+
+  .appointment-form .appointment-form-section {
+    padding: 16px;
+  }
+
+  .appointment-form .appointment-form-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .appointment-form .appointment-form-actions {
+    flex-direction: column-reverse;
+  }
+
+  .appointment-form .appointment-form-actions button {
+    width: 100%;
+  }
+}
+
+/* =========================================================
+   Appointment Form — Color Blocking
+========================================================= */
+
+/* Selected client — yellow */
+
+.appointment-form .appointment-client-section.is-selected {
+  background: var(--yellow);
+  border-color: var(--yellow);
+
+  --text: var(--black);
+  --text-h: var(--black);
+  --focus-ring: var(--midnight-blue);
+  --control-border: var(--midnight-blue);
+  --border: var(--midnight-blue);
+
+  color: var(--black);
+}
+
+.appointment-form .appointment-client-section.is-selected #client {
+  background: var(--midnight-blue);
+  border-color: var(--midnight-blue);
+  color: var(--antique-white);
+  color-scheme: dark;
+}
+
+/* Inline client creation */
+
+.appointment-form
+  .appointment-client-section.is-selected
+  .appointment-new-client {
+  background: var(--antique-white);
+
+  --bg: var(--white);
+  --text: var(--deep-teal);
+  --text-h: var(--black);
+  --control-border: var(--deep-teal);
+  --border: var(--stone);
+  --focus-ring: var(--royal-blue);
+  --error-text: var(--danger);
+
+  color: var(--deep-teal);
+}
+
+.appointment-form
+  .appointment-client-section.is-selected
+  .appointment-new-client input {
+  color-scheme: light;
+}
+
+/* Selected space — purple */
+
+.appointment-form .appointment-space-section.is-selected {
+  background: var(--purple);
+  border-color: var(--purple);
+
+  --text: var(--white);
+  --text-h: var(--white);
+  --control-border: var(--antique-white);
+  --focus-ring: var(--yellow);
+
+  color: var(--white);
+}
+
+.appointment-form .appointment-space-section.is-selected select {
+  background: var(--black);
+  border-color: var(--antique-white);
+  color: var(--antique-white);
+  color-scheme: dark;
+}
+
+/* Calculated duration — permanently teal */
+
+.appointment-form .appointment-duration-section {
+  background: var(--deep-teal);
+  border-color: var(--deep-teal);
+
+  --text: var(--antique-white);
+  --text-h: var(--antique-white);
+  --control-border: var(--antique-white);
+  --focus-ring: var(--yellow);
+  --border: var(--inverse-border);
+  --bg: var(--inverse-bg);
+  --accent-bg: rgb(255 255 255 / 10%);
+  --error-text: var(--inverse-error-text);
+
+  color: var(--antique-white);
+}
+
+.appointment-form .appointment-duration-section select {
+  color-scheme: dark;
+}
+
+/* Calculated duration — compact summary */
+
+.appointment-form .appointment-duration-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.appointment-form .appointment-duration-value {
+  margin: 0;
+  color: var(--antique-white);
+  font-size: clamp(1.75rem, 4vw, 2.25rem);
+  font-weight: 700;
+  line-height: 1.25;
+}
+
+/* Duration edit button */
+
+.appointment-form .appointment-duration-edit {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+
+  min-height: 44px;
+  padding: 8px 16px;
+  margin: 0;
+
+  border: 1px solid var(--antique-white);
+  border-radius: 10px;
+
+  background: transparent;
+  color: var(--antique-white);
+
+  font: inherit;
+  font-size: 0.9rem;
+  font-weight: 500;
+
+  cursor: pointer;
+
+  transition: border-color 150ms ease;
+}
+
+.appointment-form .appointment-duration-edit svg {
+  width: 18px;
+  height: 18px;
+  flex-shrink: 0;
+}
+
+.appointment-form .appointment-duration-edit:hover {
+  border-color: var(--yellow);
+}
+
+/* Expandable duration editor */
+
+.appointment-form .appointment-duration-editor {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+
+  padding-top: 16px;
+  border-top: 1px solid var(--border);
+}
+
+.appointment-form .appointment-duration-section
+  .appointment-form-hint {
+  color: var(--antique-white);
+}
+
+/* Manual duration override */
+
+.appointment-form
+  .appointment-duration-section
+  .appointment-duration-override {
+  background: var(--inverse-bg);
+  border-color: var(--border);
+}
+
+.appointment-form
+  .appointment-duration-section
+  .appointment-form-secondary {
+  background: var(--yellow);
+  border-color: var(--yellow);
+  color: var(--black);
+}
+
+.appointment-form
+  .appointment-duration-section
+  .appointment-form-secondary:hover {
+  background: var(--yellow);
+  border-color: var(--black);
+}
+
+/* Consistent native control heights */
+
+.appointment-form input:not([type="checkbox"]),
+.appointment-form select {
+  box-sizing: border-box;
+
+  height: 52px;
+  min-height: 52px;
+
+  padding: 10px 14px;
+
+  border-width: 1px;
+
+  font-size: 1rem;
+  line-height: 1.5;
+}
+
+/* Optional notes — permanently white */
+
+.appointment-form .appointment-notes-section {
+  background: var(--white);
+  border-color: var(--stone);
+
+  --text: var(--deep-teal);
+  --text-h: var(--black);
+  --control-border: var(--deep-teal);
+  --focus-ring: var(--royal-blue);
+  --border: var(--stone);
+  --bg: var(--antique-white);
+  --error-text: var(--danger);
+
+  color: var(--deep-teal);
+}
+
+.appointment-form .appointment-notes-section textarea {
+  background: var(--antique-white);
+  color: var(--black);
+  color-scheme: light;
+}
+
+.appointment-form .appointment-notes-section textarea::placeholder {
+  color: var(--teal-muted);
+  opacity: 1;
+}
+
+/* High contrast accessibility */
+
+@media (forced-colors: active) {
+  .appointment-form .appointment-client-section.is-selected,
+  .appointment-form .appointment-space-section.is-selected,
+  .appointment-form .appointment-duration-section,
+  .appointment-form .appointment-notes-section {
+    border-color: CanvasText;
+  }
+
+  .appointment-form .appointment-service-option.is-selected {
+    border-color: Highlight;
+  }
+
+  .appointment-form :is(input, select, textarea, button):focus-visible {
+    outline-color: Highlight;
+  }
+}

@@ -300,7 +300,7 @@ export default function MyProfile({ currentUser, setCurrentUser }) {
   }
 
   return (
-    <main className="profile-page flex flex-col gap-6 p-6 sm:p-8">
+    <main className="app-page profile-page">
       <h1 className="sr-only">My Profile</h1>
 
       {isLoading ? (

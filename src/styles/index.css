@@ -1,0 +1,60 @@
+/*
+ * Stylesheet entry point. Imported once, from main.jsx.
+ *
+ * Cascade layers decide who wins, lowest to highest:
+ *
+ *   theme       Tailwind's default design tokens
+ *   base        element defaults (base.css)
+ *   components  our page and component stylesheets
+ *   utilities   Tailwind utility classes
+ *
+ * Because utilities are the last layer, a utility class in JSX always
+ * beats a rule in a component stylesheet, whatever its specificity.
+ * You should never need Tailwind's `!` (important) modifier.
+ *
+ * Where to put styles:
+ *   - Layout and one-off spacing/typography: Tailwind utilities in JSX.
+ *   - Anything with states, media queries, or reused across elements:
+ *     the matching file in styles/components or styles/pages, scoped
+ *     under that component's root class.
+ *   - Colors: always a token from tokens.css (or its Tailwind name).
+ *
+ * Order within the components layer still matters for equal
+ * specificity, so keep this list in its current order.
+ */
+
+@import url("https://fonts.googleapis.com/css2?family=Lexend:wght@400;500;700&display=swap");
+
+@layer theme, base, components, utilities;
+
+@import "tailwindcss/theme.css" layer(theme);
+@import "./tokens.css";
+@import "./base.css" layer(base);
+
+@import "./components/layout.css" layer(components);
+@import "./components/gooey-menu.css" layer(components);
+@import "./pages/auth.css" layer(components);
+@import "./pages/dashboard.css" layer(components);
+@import "./components/appointment-calendar.css" layer(components);
+@import "./components/team-hours.css" layer(components);
+@import "./pages/appointments.css" layer(components);
+@import "./components/appointment-form.css" layer(components);
+@import "./pages/clients.css" layer(components);
+@import "./components/client-form.css" layer(components);
+@import "./pages/services.css" layer(components);
+@import "./components/service-form.css" layer(components);
+@import "./pages/spaces.css" layer(components);
+@import "./components/space-form.css" layer(components);
+@import "./pages/settings.css" layer(components);
+@import "./pages/profile.css" layer(components);
+@import "./pages/my-working-hours.css" layer(components);
+@import "./pages/staff.css" layer(components);
+@import "./pages/business-information.css" layer(components);
+@import "./pages/client-detail.css" layer(components);
+@import "./pages/business-hours.css" layer(components);
+@import "./pages/search.css" layer(components);
+@import "./pages/client-detail--color-blocking.css" layer(components);
+@import "./pages/dashboard--recent-clients.css" layer(components);
+@import "./pages/onboarding.css" layer(components);
+
+@import "tailwindcss/utilities.css" layer(utilities);

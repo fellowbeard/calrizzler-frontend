@@ -8,7 +8,7 @@ export default function NewAppointment({ currentUser, currentAccount }) {
   const clientId = searchParams.get("client_id") || "";
 
   return (
-    <main className="appointments-page new-appointment-page flex flex-col gap-6 p-6 sm:p-8">
+    <main className="app-page appointments-page new-appointment-page">
       <AppointmentForm currentUser={currentUser} currentAccount={currentAccount} initialClientId={clientId} />
     </main>
   );

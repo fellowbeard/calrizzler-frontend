@@ -1,0 +1,188 @@
+/*
+ * Design tokens: the single source of truth for color, type and shape.
+ *
+ * - Brand palette: raw colors. Do not use these directly in page CSS when
+ *   a semantic token below fits; semantic tokens are what flip in dark mode.
+ * - Semantic tokens: what a color is FOR (text, surface, card, error...).
+ * - @theme inline exposes the tokens to Tailwind, so `bg-surface`,
+ *   `text-heading`, `text-error-text` etc. follow dark mode automatically.
+ *
+ * Need a new color? Add a semantic token here (with a dark-mode value),
+ * never a hex literal in a component stylesheet.
+ */
+
+:root {
+  /* Brand palette ------------------------------------------------------ */
+
+  --midnight-blue: #0d0d5b;
+  --orange: #ff6b1a;
+  --hot-pink: #ff1493;
+  --yellow: #ffd700;
+  --antique-white: #f5f5f0;
+  --royal-blue: #2424b0;
+  --black: #000000;
+  --deep-teal: #1a4040;
+  --purple: #8b00ff;
+  --white: #ffffff;
+
+  /* Supporting neutrals and tints */
+  --stone: #d8d8d2;
+  --pink-light: #ffb4c2;
+  --teal-muted: #526767;
+
+  /* Semantic colors ---------------------------------------------------- */
+
+  --text: var(--deep-teal);
+  --text-h: var(--black);
+
+  --bg: var(--antique-white);
+  --surface: var(--white);
+
+  --border: var(--stone);
+  --code-bg: #ebeae4;
+
+  --accent: var(--royal-blue);
+  --accent-bg: rgb(36 36 176 / 10%);
+  --accent-border: rgb(36 36 176 / 45%);
+
+  --primary: var(--midnight-blue);
+  --action: var(--orange);
+  --highlight: var(--hot-pink);
+  --warning: var(--yellow);
+  --success: var(--deep-teal);
+
+  /*
+   * The core palette does not contain a red that works well as a
+   * destructive/error color, so danger remains a functional color.
+   */
+  --danger: #b4233d;
+
+  /* Text colors for status messages that must stay readable on --surface. */
+  --error-text: var(--danger);
+  --warning-text: #a33f00;
+  --success-text: var(--deep-teal);
+
+  /* The round ✓ badge next to success messages. */
+  --success-badge-bg: var(--deep-teal);
+  --success-badge-text: var(--antique-white);
+
+  /* Accessible functional colors -------------------------------------- */
+
+  --control-border: var(--deep-teal);
+  --focus-ring: var(--royal-blue);
+  --link-color: var(--royal-blue);
+
+  /* Cards: the bordered panels used by every list/settings page. */
+  --card-bg: var(--surface);
+  --card-accent: var(--deep-teal); /* the thick left border on list cards */
+  --card-accent-muted: var(--deep-teal); /* ...on archived/inactive cards */
+
+  /* Emphasised values inside cards, e.g. a service's price. */
+  --accent-text: var(--deep-teal);
+
+  /* Inverse surfaces (teal panels with light text, e.g. duration summary). */
+  --inverse-border: #739292;
+  --inverse-bg: #102e2e;
+  --inverse-error-text: var(--pink-light);
+
+  /* Elevation ---------------------------------------------------------- */
+
+  --shadow:
+    rgb(0 0 0 / 10%) 0 10px 15px -3px,
+    rgb(0 0 0 / 5%) 0 4px 6px -2px;
+
+  /* Typography --------------------------------------------------------- */
+
+  --sans: "Lexend", system-ui, "Segoe UI", Roboto, sans-serif;
+  --heading: "Lexend", system-ui, "Segoe UI", Roboto, sans-serif;
+  --mono: ui-monospace, Consolas, monospace;
+
+  /* Layout ------------------------------------------------------------- */
+
+  /*
+   * The GooeyMenu toggle is fixed in the top-left corner. Pages reserve
+   * this much space so content never sits underneath it.
+   * See .app-page in base.css.
+   */
+  --nav-clearance-inline: 112px;
+  --nav-clearance-block: 96px;
+
+  --gooey-menu-row-height: 56px;
+  --gooey-menu-toggle-size: 64px;
+  --gooey-menu-shape-size: 60px;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --text: var(--antique-white);
+    --text-h: var(--white);
+
+    --bg: var(--black);
+    --surface: #15156f;
+
+    --border: var(--royal-blue);
+    --code-bg: #181875;
+
+    --accent: var(--orange);
+    --accent-bg: rgb(255 107 26 / 15%);
+    --accent-border: rgb(255 107 26 / 55%);
+
+    --error-text: var(--inverse-error-text);
+    --warning-text: var(--orange);
+    --success-text: var(--yellow);
+    --success-badge-bg: var(--yellow);
+    --success-badge-text: var(--midnight-blue);
+
+    --control-border: var(--antique-white);
+    --focus-ring: var(--yellow);
+    --link-color: var(--yellow);
+
+    --card-bg: var(--midnight-blue);
+    --card-accent: var(--antique-white);
+    --card-accent-muted: var(--royal-blue);
+    --accent-text: var(--yellow);
+
+    --shadow:
+      rgb(0 0 0 / 40%) 0 10px 15px -3px,
+      rgb(0 0 0 / 25%) 0 4px 6px -2px;
+  }
+}
+
+@theme inline {
+  /* Brand palette */
+  --color-midnight-blue: var(--midnight-blue);
+  --color-orange: var(--orange);
+  --color-hot-pink: var(--hot-pink);
+  --color-yellow: var(--yellow);
+  --color-antique-white: var(--antique-white);
+  --color-royal-blue: var(--royal-blue);
+  --color-black: var(--black);
+  --color-deep-teal: var(--deep-teal);
+  --color-purple: var(--purple);
+
+  /* Semantic colors */
+  --color-body: var(--text);
+  --color-heading: var(--text-h);
+  --color-background: var(--bg);
+  --color-surface: var(--surface);
+  --color-border: var(--border);
+  --color-accent: var(--accent);
+  --color-primary: var(--primary);
+  --color-action: var(--action);
+  --color-highlight: var(--highlight);
+  --color-warning: var(--warning);
+  --color-success: var(--success);
+  --color-danger: var(--danger);
+
+  --color-control-border: var(--control-border);
+  --color-focus-ring: var(--focus-ring);
+  --color-link: var(--link-color);
+  --color-error-text: var(--error-text);
+  --color-warning-text: var(--warning-text);
+  --color-success-text: var(--success-text);
+
+  /* Typography */
+  --font-sans: var(--sans);
+  --font-heading: var(--heading);
+  --font-mono: var(--mono);
+}

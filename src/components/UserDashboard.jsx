@@ -25,7 +25,7 @@ export default function UserDashboard({ currentUser, currentAccount }) {
 
   if (!dashboard) {
     return (
-      <main className="dashboard-page p-6">
+      <main className="app-page dashboard-page">
         {errorMessage ? (
           <p role="alert" className="text-error-text">
             {errorMessage}
@@ -38,7 +38,7 @@ export default function UserDashboard({ currentUser, currentAccount }) {
   }
 
   return (
-    <main className="dashboard-page mx-auto flex w-full min-w-0 flex-col gap-8 px-4 py-6 sm:px-6 lg:gap-10 lg:px-10 lg:py-10">
+    <main className="app-page dashboard-page">
       {/* Dashboard header */}
 
       <header className="dashboard-header flex flex-col gap-6 rounded-2xl bg-midnight-blue p-6 sm:p-8">
@@ -47,7 +47,7 @@ export default function UserDashboard({ currentUser, currentAccount }) {
             calrizzler<span className="text-hot-pink">.</span>
           </div>
 
-          <h1 className="m-0! text-3xl! leading-tight! font-bold! tracking-tight! text-yellow! sm:text-4xl!">
+          <h1 className="m-0 text-3xl leading-tight font-bold tracking-tight text-yellow sm:text-4xl">
             Hello, {currentUser?.first_name || "there"}.
           </h1>
 
@@ -133,7 +133,7 @@ export default function UserDashboard({ currentUser, currentAccount }) {
         className="dashboard-recent-clients-panel flex min-w-0 flex-col gap-4"
       >
         <div className="flex flex-wrap items-center justify-between gap-3">
-          <h2 id="recent-clients-heading" className="m-0! text-2xl! font-bold! text-antique-white!">
+          <h2 id="recent-clients-heading" className="m-0 text-2xl font-bold text-antique-white">
             Recent Clients
           </h2>
 
@@ -161,7 +161,7 @@ export default function UserDashboard({ currentUser, currentAccount }) {
                       {initials}
                     </span>
 
-                    <span className="min-w-0 flex-1 text-left font-medium wrap-break-word">
+                    <span className="min-w-0 flex-1 text-left font-bold wrap-break-word">
                       {client.first_name} {client.last_name}
                     </span>
 

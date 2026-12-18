@@ -1,0 +1,291 @@
+/* Team Hours */
+
+.team-hours {
+  margin: 2rem 0;
+  text-align: left;
+}
+
+.team-hours > p {
+  margin-bottom: 1.25rem;
+  color: var(--text);
+}
+
+.team-hours-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr));
+  gap: 1rem;
+}
+
+.team-hours-card {
+  padding: 1.25rem;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  background: var(--surface);
+  color: var(--text);
+}
+
+.team-hours-card h3 {
+  margin: 0 0 1rem;
+  color: var(--text-h);
+  font-size: 1.1rem;
+}
+
+.team-hours-day {
+  display: grid;
+  grid-template-columns: 100px minmax(0, 1fr);
+  gap: 0.75rem;
+  padding: 0.65rem 0;
+  border-bottom: 1px solid var(--border);
+}
+
+.team-hours-day:last-child {
+  border-bottom: 0;
+}
+
+.team-hours-day strong {
+  color: var(--text-h);
+  font-size: 0.85rem;
+  font-weight: 500;
+}
+
+.team-hours-day > div {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+}
+
+.team-hours-time {
+  color: var(--text);
+  font-size: 0.85rem;
+}
+
+.team-hours-closed {
+  color: var(--danger);
+  font-size: 0.85rem;
+}
+
+@media (max-width: 600px) {
+  .team-hours-card {
+    padding: 1rem;
+  }
+
+  .team-hours-day {
+    grid-template-columns: 85px minmax(0, 1fr);
+    gap: 0.5rem;
+  }
+}
+
+/* =========================================================
+   Expandable team hours
+========================================================= */
+
+.dashboard-page .team-hours-panel {
+  margin: 0;
+
+  border: 1px solid var(--border);
+  border-radius: 16px;
+
+  background: var(--surface);
+}
+
+.team-hours-summary,
+.team-hours-week-summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+
+  list-style: none;
+  cursor: pointer;
+}
+
+.team-hours-summary::-webkit-details-marker,
+.team-hours-week-summary::-webkit-details-marker {
+  display: none;
+}
+
+.team-hours-summary {
+  min-height: 64px;
+  padding: 20px;
+
+  border-radius: 16px;
+}
+
+.team-hours-chevron {
+  flex-shrink: 0;
+
+  color: var(--link-color);
+
+  transition: transform 180ms ease;
+}
+
+.team-hours-panel[open]
+  > .team-hours-summary
+  > .team-hours-chevron,
+.team-hours-week[open]
+  > .team-hours-week-summary
+  > .team-hours-chevron {
+  transform: rotate(180deg);
+}
+
+.team-hours-summary:focus-visible,
+.team-hours-week-summary:focus-visible {
+  outline: 3px solid var(--focus-ring);
+  outline-offset: -3px;
+}
+
+.team-hours-content {
+  padding: 0 20px 20px;
+}
+
+.dashboard-page .team-hours-grid {
+  display: grid;
+
+  grid-template-columns:
+    repeat(auto-fit, minmax(min(100%, 250px), 1fr));
+
+  align-items: start;
+  gap: 16px;
+}
+
+.dashboard-page .team-hours-card {
+  box-sizing: border-box;
+
+  min-width: 0;
+  padding: 20px;
+
+  border: 1px solid var(--border);
+  border-radius: 12px;
+
+  background: var(--bg);
+}
+
+.team-hours-card-header {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+
+  padding-bottom: 16px;
+
+  border-bottom: 1px solid var(--border);
+}
+
+.team-hours-avatar {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+
+  width: 40px;
+  height: 40px;
+
+  border-radius: 50%;
+
+  color: var(--black);
+  font-size: 0.8rem;
+  font-weight: 700;
+}
+
+.dashboard-page .team-hours-card-header h3 {
+  min-width: 0;
+  margin: 0;
+
+  font-size: 0.95rem;
+  font-weight: 700;
+
+  overflow-wrap: anywhere;
+}
+
+.team-hours-today {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+
+  padding-top: 16px;
+}
+
+.team-hours-today-label {
+  color: var(--text);
+  font-size: 0.8rem;
+}
+
+.team-hours-ranges {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.dashboard-page .team-hours-time,
+.dashboard-page .team-hours-closed {
+  font-size: 0.85rem;
+}
+
+.dashboard-page .team-hours-closed {
+  color: var(--error-text);
+}
+
+.team-hours-week-summary {
+  min-height: 44px;
+  margin-top: 8px;
+
+  border-radius: 6px;
+
+  color: var(--link-color);
+  font-size: 0.8rem;
+  font-weight: 500;
+}
+
+.team-hours-week-summary:hover {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+.team-hours-hide-label {
+  display: none;
+}
+
+.team-hours-week[open]
+  > .team-hours-week-summary
+  > .team-hours-view-label {
+  display: none;
+}
+
+.team-hours-week[open]
+  > .team-hours-week-summary
+  > .team-hours-hide-label {
+  display: inline;
+}
+
+.team-hours-week-content {
+  padding-top: 8px;
+  border-top: 1px solid var(--border);
+}
+
+.dashboard-page .team-hours-day {
+  grid-template-columns: minmax(80px, 1fr) minmax(0, 1.4fr);
+  gap: 8px;
+}
+
+@media (prefers-color-scheme: dark) {
+  .dashboard-page .team-hours-panel {
+    background: var(--bg);
+  }
+
+  .dashboard-page .team-hours-card {
+    background: var(--surface);
+  }
+}
+
+@media (max-width: 600px) {
+  .team-hours-summary {
+    padding: 16px;
+  }
+
+  .team-hours-content {
+    padding: 0 12px 12px;
+  }
+
+  .dashboard-page .team-hours-card {
+    padding: 16px;
+  }
+}

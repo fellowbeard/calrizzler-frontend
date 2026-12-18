@@ -102,7 +102,7 @@ export default function BusinessInformation({ currentUser, setCurrentAccount, on
 
   const pageClassName = onboarding
     ? "business-information-page business-information-onboarding"
-    : "business-information-page flex flex-col gap-6 p-6 sm:p-8";
+    : "app-page business-information-page";
 
   useEffect(() => {
     let active = true;

@@ -4,6 +4,7 @@ import { Link } from "react-router-dom";
 import { apiFetch } from "../utils/api.js";
 import { formatDuration } from "../utils/duration.js";
 import { calculateEndTime, formatDateTimeInTimezone } from "../utils/timezone.js";
+import { ChevronDownIcon, ChevronRightIcon, SearchIcon } from "./icons.jsx";
 
 const EMPTY_RESULTS = {
   clients: [],
@@ -17,33 +18,6 @@ const currencyFormatter = new Intl.NumberFormat("en-US", {
   style: "currency",
   currency: "USD",
 });
-
-function SearchIcon({ name }) {
-  return (
-    <svg
-      width="22"
-      height="22"
-      viewBox="0 0 24 24"
-      fill="none"
-      stroke="currentColor"
-      strokeWidth="1.8"
-      strokeLinecap="round"
-      strokeLinejoin="round"
-      aria-hidden="true"
-    >
-      {name === "search" && (
-        <>
-          <circle cx="11" cy="11" r="7" />
-          <path d="m16 16 5 5" />
-        </>
-      )}
-
-      {name === "chevron-right" && <path d="m9 18 6-6-6-6" />}
-
-      {name === "chevron-down" && <path d="m6 9 6 6 6-6" />}
-    </svg>
-  );
-}
 
 function getClientName(client) {
   return [client?.first_name, client?.last_name].filter(Boolean).join(" ") || "Client";
@@ -200,14 +174,14 @@ export default function Search({ currentAccount }) {
   }
 
   return (
-    <main className="search-page flex flex-col gap-6 p-6 sm:p-8">
+    <main className="app-page search-page">
       <h1>Search</h1>
 
       {/* Universal search input */}
 
       <div className="search-input-wrapper">
         <span className="search-input-icon">
-          <SearchIcon name="search" />
+          <SearchIcon size={22} strokeWidth={1.8} />
         </span>
 
         <label htmlFor="universal-search" className="sr-only">
@@ -263,7 +237,7 @@ export default function Search({ currentAccount }) {
       {!hasSearch ? (
         <div className="search-empty">
           <span className="search-empty-icon">
-            <SearchIcon name="search" />
+            <SearchIcon size={22} strokeWidth={1.8} />
           </span>
 
           <h2>Find what you need</h2>
@@ -281,7 +255,7 @@ export default function Search({ currentAccount }) {
       ) : !hasResults ? (
         <div className="search-empty" role="status">
           <span className="search-empty-icon">
-            <SearchIcon name="search" />
+            <SearchIcon size={22} strokeWidth={1.8} />
           </span>
 
           <h2>{date || status ? "No appointments found." : "No results found."}</h2>
@@ -313,7 +287,7 @@ export default function Search({ currentAccount }) {
                       <strong className="search-client-name">{getClientName(client)}</strong>
 
                       <span className="search-card-chevron">
-                        <SearchIcon name="chevron-right" />
+                        <ChevronRightIcon size={22} strokeWidth={1.8} />
                       </span>
                     </Link>
                   </li>
@@ -357,7 +331,7 @@ export default function Search({ currentAccount }) {
                             </div>
 
                             <span className="search-card-chevron">
-                              <SearchIcon name="chevron-down" />
+                              <ChevronDownIcon size={22} strokeWidth={1.8} />
                             </span>
                           </summary>
 
@@ -375,7 +349,7 @@ export default function Search({ currentAccount }) {
                             {appointment.client?.id && (
                               <Link className="search-result-link" to={`/clients/${appointment.client.id}`}>
                                 View Client
-                                <SearchIcon name="chevron-right" />
+                                <ChevronRightIcon size={22} strokeWidth={1.8} />
                               </Link>
                             )}
                           </div>
@@ -418,7 +392,7 @@ export default function Search({ currentAccount }) {
                           </div>
 
                           <span className="search-card-chevron">
-                            <SearchIcon name="chevron-down" />
+                            <ChevronDownIcon size={22} strokeWidth={1.8} />
                           </span>
                         </summary>
 

@@ -1,0 +1,303 @@
+/* =========================================================
+   Client Form
+========================================================= */
+
+.client-form {
+  box-sizing: border-box;
+
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+
+  width: 100%;
+  min-width: 0;
+
+  font-family: var(--sans);
+  letter-spacing: normal;
+  text-align: left;
+
+  color: var(--text);
+}
+
+.client-form *,
+.client-form *::before,
+.client-form *::after {
+  box-sizing: border-box;
+}
+
+/* ---------------------------------------------------------
+   Section cards
+--------------------------------------------------------- */
+
+.client-form .client-form-section {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+
+  min-width: 0;
+  padding: 24px;
+
+  border: 1px solid var(--border);
+  border-radius: 16px;
+
+  background: var(--card-bg);
+}
+
+.client-form .client-form-section h2,
+.client-form .client-address-fieldset legend {
+  margin: 0;
+  padding: 0;
+
+  color: var(--text-h);
+
+  font-size: 1.15rem;
+  font-weight: 700;
+  line-height: 1.5;
+}
+
+.client-form .client-form-optional {
+  color: var(--text);
+
+  font-size: 0.85rem;
+  font-weight: 400;
+}
+
+/* ---------------------------------------------------------
+   Field layout
+--------------------------------------------------------- */
+
+.client-form .client-form-field {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 8px;
+
+  min-width: 0;
+}
+
+.client-form .client-form-field > label {
+  margin: 0;
+
+  color: var(--text-h);
+
+  font-size: 0.9rem;
+  font-weight: 500;
+}
+
+.client-form .client-form-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+
+  min-width: 0;
+}
+
+/* ---------------------------------------------------------
+   Native form controls
+--------------------------------------------------------- */
+
+.client-form .client-form-field input {
+  display: block;
+
+  width: 100%;
+  min-width: 0;
+  min-height: 48px;
+
+  margin: 0;
+  padding: 12px 14px;
+
+  border: 1px solid var(--control-border);
+  border-radius: 10px;
+
+  background: var(--bg);
+  color: var(--text-h);
+
+  font: inherit;
+  font-size: 1rem;
+  line-height: 1.5;
+}
+
+.client-form .client-form-field input::placeholder {
+  color: var(--text);
+  opacity: 0.85;
+}
+
+/* ---------------------------------------------------------
+   Address fields
+--------------------------------------------------------- */
+
+.client-form .client-address-fieldset {
+  min-width: 0;
+
+  margin: 0;
+  padding: 0;
+
+  border: 0;
+}
+
+.client-form .client-address-fields {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+
+  min-width: 0;
+  margin-top: 16px;
+}
+
+.client-form .client-address-grid {
+  display: grid;
+  grid-template-columns:
+    minmax(0, 1fr)
+    minmax(0, 2fr)
+    minmax(0, 1fr);
+
+  gap: 16px;
+
+  min-width: 0;
+}
+
+/* ---------------------------------------------------------
+   Feedback and validation
+--------------------------------------------------------- */
+
+.client-form .client-form-hint {
+  margin: 0;
+
+  color: var(--text);
+
+  font-size: 0.85rem;
+  line-height: 1.6;
+}
+
+.client-form-error {
+  margin: 0;
+  padding: 14px 16px;
+
+  border: 1px solid var(--error-text);
+  border-radius: 10px;
+
+  background: var(--bg);
+  color: var(--error-text);
+
+  font-size: 0.9rem;
+  line-height: 1.6;
+
+  overflow-wrap: anywhere;
+}
+
+/* ---------------------------------------------------------
+   Form actions
+--------------------------------------------------------- */
+
+.client-form .client-form-actions {
+  display: flex;
+  justify-content: flex-end;
+  flex-wrap: wrap;
+  gap: 12px;
+
+  padding-top: 4px;
+}
+
+.client-form .client-form-primary,
+.client-form .client-form-secondary {
+  min-height: 48px;
+
+  margin: 0;
+  padding: 12px 20px;
+
+  border: 2px solid transparent;
+  border-radius: 12px;
+
+  font: inherit;
+  font-size: 0.95rem;
+  font-weight: 700;
+
+  cursor: pointer;
+
+  transition:
+    background-color 150ms ease,
+    box-shadow 150ms ease;
+}
+
+.client-form .client-form-primary {
+  background: var(--yellow);
+  color: var(--black);
+}
+
+.client-form .client-form-secondary {
+  border-color: var(--control-border);
+
+  background: transparent;
+  color: var(--text-h);
+}
+
+.client-form .client-form-primary:hover {
+  box-shadow: 0 0 0 2px var(--text-h);
+}
+
+.client-form .client-form-secondary:hover {
+  background: var(--accent-bg);
+}
+
+/* ---------------------------------------------------------
+   Keyboard accessibility
+--------------------------------------------------------- */
+
+.client-form :is(input, button):focus-visible {
+  outline: 3px solid var(--focus-ring);
+  outline-offset: 3px;
+}
+
+/* ---------------------------------------------------------
+   Responsive layout
+--------------------------------------------------------- */
+
+@media (max-width: 600px) {
+  .client-form {
+    gap: 16px;
+  }
+
+  .client-form .client-form-section {
+    padding: 16px;
+  }
+
+  .client-form .client-form-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .client-form .client-address-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .client-form .client-address-grid > :first-child {
+    grid-column: 1 / -1;
+  }
+
+  .client-form .client-form-actions {
+    flex-direction: column-reverse;
+  }
+
+  .client-form .client-form-actions button {
+    width: 100%;
+  }
+}
+
+/* ---------------------------------------------------------
+   Forced colors / high contrast mode
+--------------------------------------------------------- */
+
+@media (forced-colors: active) {
+  .client-form
+    :is(
+      .client-form-section,
+      .client-form-primary,
+      .client-form-secondary,
+      input
+    ) {
+    border-color: ButtonText;
+  }
+
+  .client-form :is(input, button):focus-visible {
+    outline-color: Highlight;
+  }
+}

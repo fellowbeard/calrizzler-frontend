@@ -1,0 +1,181 @@
+/* ---------------------------------------------------------
+   Authentication layout
+--------------------------------------------------------- */
+
+#root:has(> .auth-page) {
+  width: 100%;
+  max-width: none;
+  border: 0;
+}
+
+.auth-page {
+  box-sizing: border-box;
+  font-family: var(--sans);
+  letter-spacing: normal;
+}
+
+.auth-page *,
+.auth-page *::before,
+.auth-page *::after {
+  box-sizing: border-box;
+}
+
+/* ---------------------------------------------------------
+   Authentication inputs
+--------------------------------------------------------- */
+
+.auth-page .auth-input {
+  display: block;
+  width: 100%;
+  min-width: 0;
+  min-height: 52px;
+  padding: 12px 16px;
+
+  border: 1px solid var(--control-border);
+  border-radius: 12px;
+
+  background: var(--surface);
+  color: var(--text-h);
+
+  font: inherit;
+  font-size: 1rem;
+  line-height: 1.5;
+}
+
+/* ---------------------------------------------------------
+   Primary authentication action
+--------------------------------------------------------- */
+
+.auth-page .auth-submit {
+  display: block;
+  width: 100%;
+  min-height: 52px;
+  padding: 12px 20px;
+
+  border: 2px solid transparent;
+  border-radius: 12px;
+
+  background: var(--hot-pink);
+  color: var(--black);
+
+  font: inherit;
+  font-weight: 700;
+
+  cursor: pointer;
+
+  transition: box-shadow 150ms ease;
+}
+
+.auth-page .auth-submit:hover:not(:disabled) {
+  box-shadow: 0 0 0 2px var(--text-h);
+}
+
+/* ---------------------------------------------------------
+   Password visibility
+--------------------------------------------------------- */
+
+.auth-page .auth-password-field {
+  position: relative;
+  width: 100%;
+  min-width: 0;
+}
+
+.auth-page .auth-password-field .auth-input {
+  padding-inline-end: 64px;
+}
+
+.auth-page .auth-password-toggle {
+  position: absolute;
+  inset-inline-end: 4px;
+  top: 50%;
+  transform: translateY(-50%);
+
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+
+  width: 44px;
+  height: 44px;
+  padding: 0;
+
+  border: 0;
+  border-radius: 8px;
+
+  background: transparent;
+  color: var(--link-color);
+
+  cursor: pointer;
+  transition: background-color 150ms ease;
+}
+
+.auth-page .auth-password-toggle:hover:not(:disabled) {
+  background: var(--accent-bg);
+}
+
+.auth-page .auth-password-toggle:focus-visible {
+  outline: 3px solid var(--focus-ring);
+  outline-offset: -3px;
+}
+
+.auth-page .auth-password-toggle svg {
+  display: block;
+  flex-shrink: 0;
+  pointer-events: none;
+}
+
+/* ---------------------------------------------------------
+   Authentication links
+--------------------------------------------------------- */
+
+.auth-page .auth-link,
+.auth-page .auth-link:link,
+.auth-page .auth-link:visited {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+
+  color: var(--link-color);
+  font-weight: 500;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+.auth-page .auth-link:hover {
+  text-decoration-thickness: 2px;
+}
+
+/* ---------------------------------------------------------
+   Keyboard accessibility
+--------------------------------------------------------- */
+
+.auth-page :is(input, button, a):focus-visible {
+  outline: 3px solid var(--focus-ring);
+  outline-offset: 4px;
+}
+
+/* ---------------------------------------------------------
+   Disabled states
+--------------------------------------------------------- */
+
+.auth-page :is(input, button):disabled {
+  opacity: 0.65;
+  cursor: not-allowed;
+}
+
+/* ---------------------------------------------------------
+   Forced colors / high contrast mode
+--------------------------------------------------------- */
+
+@media (forced-colors: active) {
+  .auth-page .auth-input {
+    border-color: FieldText;
+  }
+
+  .auth-page :is(.auth-submit, .auth-password-toggle) {
+    border-color: ButtonText;
+  }
+
+  .auth-page :is(input, button, a):focus-visible {
+    outline-color: Highlight;
+  }
+}

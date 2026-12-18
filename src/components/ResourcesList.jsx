@@ -2,41 +2,7 @@ import { useEffect, useState } from "react";
 
 import { apiFetch } from "../utils/api.js";
 import ResourceForm from "./forms/ResourceForm.jsx";
-
-function PlusIcon() {
-  return (
-    <svg
-      width="22"
-      height="22"
-      viewBox="0 0 24 24"
-      fill="none"
-      stroke="currentColor"
-      strokeWidth="2.5"
-      strokeLinecap="round"
-      aria-hidden="true"
-    >
-      <path d="M12 5v14M5 12h14" />
-    </svg>
-  );
-}
-
-function EditIcon() {
-  return (
-    <svg
-      width="18"
-      height="18"
-      viewBox="0 0 24 24"
-      fill="none"
-      stroke="currentColor"
-      strokeWidth="2"
-      strokeLinecap="round"
-      strokeLinejoin="round"
-      aria-hidden="true"
-    >
-      <path d="m16 3 5 5M4 15 16 3a2 2 0 0 1 3 0l2 2a2 2 0 0 1 0 3L9 20l-6 1z" />
-    </svg>
-  );
-}
+import { EditIcon, PlusIcon } from "./icons.jsx";
 
 export default function ResourcesList({ currentUser, onboarding = false, onComplete }) {
   const [resources, setResources] = useState([]);
@@ -119,7 +85,7 @@ export default function ResourcesList({ currentUser, onboarding = false, onCompl
 
   return (
     <Container
-      className={onboarding ? "spaces-page spaces-page-onboarding" : "spaces-page flex flex-col gap-6 p-6 sm:p-8"}
+      className={onboarding ? "spaces-page spaces-page-onboarding" : "app-page spaces-page"}
     >
       <header className="spaces-page-header">
         {!onboarding && <h1 className="m-0 text-3xl font-bold text-heading sm:text-4xl">Spaces</h1>}
@@ -135,7 +101,7 @@ export default function ResourcesList({ currentUser, onboarding = false, onCompl
               "Cancel"
             ) : (
               <>
-                <PlusIcon />
+                <PlusIcon size={22} strokeWidth={2.5} />
                 New Space
               </>
             )}
@@ -185,7 +151,7 @@ export default function ResourcesList({ currentUser, onboarding = false, onCompl
                           onClick={() => handleEditResource(resource)}
                           aria-label={`Edit ${resource.name}`}
                         >
-                          <EditIcon />
+                          <EditIcon size={18} />
                           Edit
                         </button>
                       )}

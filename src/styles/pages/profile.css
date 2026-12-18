@@ -1,0 +1,461 @@
+
+
+/* ---------------------------------------------------------
+   Form sections
+--------------------------------------------------------- */
+
+.profile-page .profile-form-section {
+  box-sizing: border-box;
+
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+
+  width: 100%;
+  min-width: 0;
+
+  padding: 24px;
+
+  border: 1px solid var(--border);
+  border-radius: 16px;
+
+  background: var(--card-bg);
+  color: var(--text);
+}
+
+.profile-page .profile-section-title {
+  margin: 0;
+
+  color: var(--text-h);
+
+  font-size: 1.2rem;
+  font-weight: 700;
+  line-height: 1.4;
+}
+
+.profile-page .profile-form {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+
+  width: 100%;
+  min-width: 0;
+
+  margin: 0;
+}
+
+.profile-page *,
+.profile-page *::before,
+.profile-page *::after {
+  box-sizing: border-box;
+}
+
+/* ---------------------------------------------------------
+   Profile photo
+--------------------------------------------------------- */
+
+.profile-page .profile-avatar-field {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 10px;
+}
+
+.profile-page .profile-avatar-button {
+  position: relative;
+
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+
+  width: 112px;
+  height: 112px;
+
+  margin: 0;
+  padding: 0;
+
+  border: 0;
+  border-radius: 50%;
+
+  background: transparent;
+
+  cursor: pointer;
+}
+
+.profile-page .profile-avatar-image,
+.profile-page .profile-avatar-placeholder {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  width: 112px;
+  height: 112px;
+
+  border: 2px solid var(--control-border);
+  border-radius: 50%;
+
+  object-fit: cover;
+}
+
+.profile-page .profile-avatar-placeholder {
+  background: var(--hot-pink);
+  color: var(--black);
+
+  font-size: 1.8rem;
+  font-weight: 700;
+}
+
+.profile-page .profile-avatar-camera {
+  position: absolute;
+  right: -3px;
+  bottom: -3px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  width: 36px;
+  height: 36px;
+
+  border: 2px solid var(--surface);
+  border-radius: 50%;
+
+  background: var(--deep-teal);
+  color: var(--success-badge-text);
+
+  transition: background-color 150ms ease;
+}
+
+.profile-page
+  .profile-avatar-button:hover:not(:disabled)
+  .profile-avatar-camera {
+  background: var(--hot-pink);
+  color: var(--black);
+}
+
+/* ---------------------------------------------------------
+   Form grid
+--------------------------------------------------------- */
+
+.profile-page .profile-form-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+
+  width: 100%;
+  min-width: 0;
+}
+
+.profile-page .profile-form-field {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 8px;
+
+  width: 100%;
+  min-width: 0;
+}
+
+.profile-page .profile-form-field > label {
+  margin: 0;
+
+  color: var(--text-h);
+
+  font-size: 0.9rem;
+  font-weight: 500;
+}
+
+/* ---------------------------------------------------------
+   Inputs and textarea
+--------------------------------------------------------- */
+
+.profile-page
+  .profile-form-field
+  :is(input, textarea) {
+  display: block;
+
+  width: 100%;
+  min-width: 0;
+  min-height: 48px;
+
+  margin: 0;
+  padding: 12px 14px;
+
+  border: 1px solid var(--control-border);
+  border-radius: 10px;
+
+  background: var(--bg);
+  color: var(--text-h);
+
+  font: inherit;
+  font-size: 1rem;
+  line-height: 1.5;
+}
+
+.profile-page .profile-form-field textarea {
+  min-height: 120px;
+
+  resize: vertical;
+}
+
+.profile-page .profile-field-hint {
+  margin: 0;
+
+  color: var(--text);
+
+  font-size: 0.8rem;
+  line-height: 1.6;
+}
+
+/* ---------------------------------------------------------
+   Password fields
+--------------------------------------------------------- */
+
+.profile-page .profile-password-input {
+  position: relative;
+
+  width: 100%;
+  min-width: 0;
+}
+
+.profile-page .profile-password-input input {
+  padding-right: 54px;
+}
+
+.profile-page .profile-password-toggle {
+  position: absolute;
+  top: 50%;
+  right: 4px;
+
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+
+  width: 44px;
+  height: 44px;
+
+  margin: 0;
+  padding: 0;
+
+  border: 0;
+  border-radius: 8px;
+
+  background: transparent;
+  color: var(--text);
+
+  transform: translateY(-50%);
+
+  cursor: pointer;
+}
+
+.profile-page .profile-password-toggle:hover:not(:disabled) {
+  color: var(--link-color);
+}
+
+/* ---------------------------------------------------------
+   Form actions
+--------------------------------------------------------- */
+
+.profile-page .profile-form-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 12px;
+
+  padding-top: 4px;
+}
+
+.profile-page .profile-primary-button {
+  min-height: 48px;
+
+  margin: 0;
+  padding: 12px 20px;
+
+  border: 2px solid transparent;
+  border-radius: 12px;
+
+  background: var(--hot-pink);
+  color: var(--black);
+
+  font: inherit;
+  font-size: 0.95rem;
+  font-weight: 700;
+
+  cursor: pointer;
+
+  transition: box-shadow 150ms ease;
+}
+
+.profile-page .profile-primary-button:hover:not(:disabled) {
+  box-shadow: 0 0 0 2px var(--text-h);
+}
+
+.profile-page :is(input, textarea, button):disabled {
+  opacity: 0.6;
+
+  cursor: not-allowed;
+}
+
+/* ---------------------------------------------------------
+   Validation and success messages
+--------------------------------------------------------- */
+
+.profile-page
+  :is(
+    .profile-form-error,
+    .profile-form-success
+  ) {
+  margin: 0;
+  padding: 12px 14px;
+
+  border: 1px solid currentColor;
+  border-radius: 10px;
+
+  background: var(--bg);
+
+  font-size: 0.85rem;
+  line-height: 1.6;
+
+  overflow-wrap: anywhere;
+}
+
+.profile-page .profile-form-error {
+  color: var(--error-text);
+}
+
+.profile-page .profile-form-success {
+  color: var(--success-text);
+}
+
+/* ---------------------------------------------------------
+   Keyboard accessibility
+--------------------------------------------------------- */
+
+.profile-page
+  :is(a, input, textarea, button):focus-visible {
+  outline: 3px solid var(--focus-ring);
+  outline-offset: 3px;
+}
+
+.profile-page .profile-password-toggle:focus-visible {
+  outline-offset: -3px;
+}
+
+/* ---------------------------------------------------------
+   Dark mode
+--------------------------------------------------------- */
+
+@media (prefers-color-scheme: dark) {
+
+  .profile-page .profile-avatar-camera {
+    border-color: var(--midnight-blue);
+
+    background: var(--antique-white);
+  }
+
+  .profile-page .profile-form-success {
+    color: var(--antique-white);
+  }
+}
+
+/* ---------------------------------------------------------
+   Mobile layout
+--------------------------------------------------------- */
+
+@media (max-width: 600px) {
+
+  .profile-page .profile-form-section {
+    gap: 16px;
+    padding: 16px;
+  }
+
+  .profile-page .profile-form {
+    gap: 16px;
+  }
+
+  .profile-page .profile-form-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .profile-page .profile-primary-button {
+    width: 100%;
+  }
+}
+
+/* ---------------------------------------------------------
+   Forced colors / high contrast mode
+--------------------------------------------------------- */
+
+@media (forced-colors: active) {
+  .profile-page
+    :is(
+      .profile-form-section,
+      .profile-avatar-image,
+      .profile-avatar-placeholder,
+      .profile-avatar-camera,
+      .profile-primary-button
+    ),
+  .profile-page .profile-form-field :is(input, textarea) {
+    border-color: ButtonText;
+  }
+
+  .profile-page .profile-avatar-camera {
+    background: Canvas;
+    color: CanvasText;
+  }
+
+  .profile-page
+    :is(a, input, textarea, button):focus-visible {
+    outline-color: Highlight;
+  }
+}
+
+/* Profile success feedback */
+
+.profile-page .profile-form-actions {
+  align-items: center;
+  flex-wrap: wrap;
+}
+
+.profile-page .profile-form-success {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+
+  margin: 0 auto 0 0;
+  padding: 0;
+
+  border: 0;
+  border-radius: 0;
+
+  background: transparent;
+  color: var(--success-text);
+
+  font-size: 1rem;
+  font-weight: 700;
+  line-height: 1.5;
+}
+
+.profile-page .profile-form-success span {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+
+  width: 30px;
+  height: 30px;
+
+  border-radius: 50%;
+
+  background: var(--success-badge-bg);
+  color: var(--success-badge-text);
+
+  font-size: 1.1rem;
+  font-weight: 700;
+}
+
+@media (max-width: 600px) {
+  .profile-page .profile-form-success {
+    width: 100%;
+    margin: 0;
+  }
+}
