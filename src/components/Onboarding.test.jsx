@@ -77,7 +77,7 @@ describe("Onboarding", () => {
   afterEach(() => {
     cleanup();
     vi.restoreAllMocks();
-    localStorage.clear();
+    sessionStorage.clear();
   });
 
   it("shows the welcome screen for a new account", () => {
@@ -252,13 +252,13 @@ describe("Onboarding", () => {
   it("logs out without changing saved onboarding progress", async () => {
     const user = userEvent.setup();
 
-    localStorage.setItem("token", "test-token");
+    sessionStorage.setItem("token", "test-token");
 
     const { setCurrentUser, setCurrentAccount } = renderOnboarding(2);
 
     await user.click(screen.getByRole("button", { name: "Log Out" }));
 
-    expect(localStorage.getItem("token")).toBeNull();
+    expect(sessionStorage.getItem("token")).toBeNull();
     expect(setCurrentUser).toHaveBeenCalledWith(null);
     expect(setCurrentAccount).toHaveBeenCalledWith(null);
     expect(apiFetch).not.toHaveBeenCalled();

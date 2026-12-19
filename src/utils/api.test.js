@@ -13,11 +13,11 @@ const jsonResponse = (body, options = {}) =>
 describe("apiFetch", () => {
   afterEach(() => {
     vi.unstubAllGlobals();
-    localStorage.clear();
+    sessionStorage.clear();
   });
 
   it("adds authentication headers and returns JSON", async () => {
-    localStorage.setItem("token", "test-token");
+    sessionStorage.setItem("token", "test-token");
 
     vi.stubGlobal("fetch", vi.fn().mockResolvedValue(jsonResponse({ ok: true })));
 
@@ -33,7 +33,7 @@ describe("apiFetch", () => {
   });
 
   it("allows public requests to omit authentication", async () => {
-    localStorage.setItem("token", "test-token");
+    sessionStorage.setItem("token", "test-token");
 
     vi.stubGlobal("fetch", vi.fn().mockResolvedValue(jsonResponse({ token: "abc" })));
 
@@ -255,7 +255,7 @@ describe("apiFetch", () => {
   });
 
   it("does not set Content-Type manually for avatar uploads", async () => {
-    localStorage.setItem("token", "test-token");
+    sessionStorage.setItem("token", "test-token");
 
     const formData = new FormData();
 
