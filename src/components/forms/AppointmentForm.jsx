@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { useNavigate } from "react-router-dom";
+import { useLocation, useNavigate } from "react-router-dom";
 
 import { apiFetch } from "../../utils/api.js";
 import { toDateTimeLocalValue } from "../../utils/timezone.js";
@@ -57,6 +57,7 @@ export default function AppointmentForm({
   onCancel,
 }) {
   const navigate = useNavigate();
+  const location = useLocation();
   const isEditing = Boolean(existingAppointment);
 
   const [services, setServices] = useState([]);
@@ -309,7 +310,14 @@ export default function AppointmentForm({
       return;
     }
 
-    navigate(-1);
+    // Only step back when the previous history entry belongs to this app.
+    // On a fresh tab (or a direct link) going back would leave the app entirely.
+    if (location.key !== "default") {
+      navigate(-1);
+      return;
+    }
+
+    navigate(initialClientId ? `/clients/${initialClientId}` : "/appointments", { replace: true });
   }
 
   function handleSubmit(event) {
