@@ -105,7 +105,7 @@ function buildAccount(step) {
 }
 
 function mockSession(currentUser, currentAccount) {
-  localStorage.setItem("token", "test-token");
+  sessionStorage.setItem("token", "test-token");
 
   apiFetch.mockImplementation((url) => {
     if (url === "/api/v1/me") {
@@ -170,7 +170,7 @@ function expectRecoveryPage(route) {
 }
 
 beforeEach(() => {
-  localStorage.clear();
+  sessionStorage.clear();
   vi.resetAllMocks();
 
   vi.spyOn(window, "scrollTo").mockImplementation(() => {});
@@ -179,7 +179,7 @@ beforeEach(() => {
 afterEach(() => {
   cleanup();
   vi.restoreAllMocks();
-  localStorage.clear();
+  sessionStorage.clear();
 });
 
 describe("App onboarding routing", () => {
@@ -353,13 +353,13 @@ describe("App public authentication routing", () => {
       })
     ).toBeNull();
 
-    expect(localStorage.getItem("token")).toBe("test-token");
+    expect(sessionStorage.getItem("token")).toBe("test-token");
   });
 
   it.each(recoveryRoutes)("renders $pathname while authentication restoration is pending", async (route) => {
     const request = deferredRequest();
 
-    localStorage.setItem("token", "test-token");
+    sessionStorage.setItem("token", "test-token");
 
     apiFetch.mockImplementation((url) => {
       if (url === "/api/v1/me") {
@@ -391,7 +391,7 @@ describe("App public authentication routing", () => {
   });
 
   it.each(recoveryRoutes)("preserves $pathname when account loading fails", async (route) => {
-    localStorage.setItem("token", "test-token");
+    sessionStorage.setItem("token", "test-token");
 
     apiFetch.mockImplementation((url) => {
       if (url === "/api/v1/me") {

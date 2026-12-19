@@ -7,6 +7,7 @@ import AppointmentForm from "./AppointmentForm.jsx";
 import { apiFetch } from "../../utils/api.js";
 
 const navigate = vi.fn();
+let mockLocation = { key: "default" };
 
 vi.mock("../../utils/api.js", () => ({
   apiFetch: vi.fn(),
@@ -14,6 +15,7 @@ vi.mock("../../utils/api.js", () => ({
 
 vi.mock("react-router-dom", () => ({
   useNavigate: () => navigate,
+  useLocation: () => mockLocation,
 }));
 
 const existingAppointment = {
@@ -89,6 +91,7 @@ describe("AppointmentForm", () => {
 
     appointmentError = null;
     clientError = null;
+    mockLocation = { key: "default" };
 
     apiFetch.mockImplementation((url, options) => {
       if (url === "/api/v1/dashboard") {
@@ -143,6 +146,48 @@ describe("AppointmentForm", () => {
       }
 
       return Promise.resolve({});
+    });
+  });
+
+  describe("cancel", () => {
+    it("goes back when there is earlier in-app history", async () => {
+      const user = userEvent.setup();
+      mockLocation = { key: "abc123" };
+
+      renderAppointmentForm();
+      await user.click(screen.getByRole("button", { name: "Cancel" }));
+
+      expect(navigate).toHaveBeenCalledWith(-1);
+    });
+
+    it("stays in the app instead of leaving it when opened in a fresh tab", async () => {
+      const user = userEvent.setup();
+
+      renderAppointmentForm();
+      await user.click(screen.getByRole("button", { name: "Cancel" }));
+
+      expect(navigate).not.toHaveBeenCalledWith(-1);
+      expect(navigate).toHaveBeenCalledWith("/appointments", { replace: true });
+    });
+
+    it("returns to the client when opened for a client in a fresh tab", async () => {
+      const user = userEvent.setup();
+
+      renderAppointmentForm({ initialClientId: "1" });
+      await user.click(screen.getByRole("button", { name: "Cancel" }));
+
+      expect(navigate).toHaveBeenCalledWith("/clients/1", { replace: true });
+    });
+
+    it("uses the onCancel handler when one is provided", async () => {
+      const user = userEvent.setup();
+      const onCancel = vi.fn();
+
+      renderAppointmentForm({ onCancel });
+      await user.click(screen.getByRole("button", { name: "Cancel" }));
+
+      expect(onCancel).toHaveBeenCalled();
+      expect(navigate).not.toHaveBeenCalled();
     });
   });
 

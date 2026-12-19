@@ -79,12 +79,12 @@ async function fillReset(user, password = validPassword) {
 
 beforeEach(() => {
   apiFetch.mockReset();
-  localStorage.clear();
+  sessionStorage.clear();
 });
 
 afterEach(() => {
   cleanup();
-  localStorage.clear();
+  sessionStorage.clear();
 });
 
 describe("InviteUser", () => {
@@ -619,7 +619,7 @@ describe("Login", () => {
       }),
     });
 
-    expect(localStorage.getItem("token")).toBe("test-token");
+    expect(sessionStorage.getItem("token")).toBe("test-token");
 
     expect(setCurrentUser).toHaveBeenCalledWith(authenticatedUser);
 
@@ -650,7 +650,7 @@ describe("Login", () => {
 
     expect(screen.getByRole("alert").textContent).toBe("Invalid email or password.");
 
-    expect(localStorage.getItem("token")).toBeNull();
+    expect(sessionStorage.getItem("token")).toBeNull();
     expect(setCurrentUser).not.toHaveBeenCalled();
   });
 
